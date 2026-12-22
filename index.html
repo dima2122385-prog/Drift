@@ -288,7 +288,14 @@ function buildTop(L){const{w,h}=L,g=new Uint8Array(w*h),wat=new Uint8Array(w*h),
  for(let x=0;x<w;x++)g[x]=g[(h-1)*w+x]=1;for(let y=0;y<h;y++)g[y*w]=g[y*w+w-1]=1;
  const seen=new Uint8Array(w*h),q=[sy*w+sx];seen[q[0]]=1;for(let i=0;i<q.length;i++){const p=q[i];for(const n of[p-1,p+1,p-w,p+w])if(n>=0&&n<w*h&&!seen[n]&&!g[n]){seen[n]=1;q.push(n)}}
  const free=[];for(let i=0;i<g.length;i++){if(!g[i]&&!seen[i])g[i]=1;else if(!g[i])free.push([i%w,i/w|0])}
- for(let yy=2;yy<=6;yy++)for(let xx=sx-4;xx<=sx+4;xx++)if(xx>0&&yy>0&&xx<w-1&&yy<h-1){g[yy*w+xx]=0;wat[yy*w+xx]=0}const exitFree=free.filter(p=>Math.hypot(p[0]-sx,p[1]-sy)>4.5&&Math.hypot(p[0]-sx,p[1]-4)>3.5);const map=paint(L,g,null,wat,exitFree),mc=map.getContext('2d');mc.save();mc.lineCap='round';mc.lineJoin='round';mc.strokeStyle='rgba(12,9,15,.55)';mc.lineWidth=TS*3.35;mc.beginPath();path.forEach(([px,yy],i)=>i?mc.lineTo(px*TS+8,yy*TS+8):mc.moveTo(px*TS+8,yy*TS+8));mc.stroke();mc.strokeStyle='rgba(74,54,49,.92)';mc.lineWidth=TS*2.7;mc.stroke();mc.strokeStyle='rgba(151,119,91,.62)';mc.lineWidth=TS*1.65;mc.stroke();mc.strokeStyle='rgba(205,176,139,.24)';mc.lineWidth=TS*.18;mc.stroke();mc.restore();
+ for(let yy=2;yy<=6;yy++)for(let xx=sx-4;xx<=sx+4;xx++)if(xx>0&&yy>0&&xx<w-1&&yy<h-1){g[yy*w+xx]=0;wat[yy*w+xx]=0}const exitFree=free.filter(p=>Math.hypot(p[0]-sx,p[1]-sy)>4.5&&Math.hypot(p[0]-sx,p[1]-4)>3.5);const map=paint(L,g,null,wat,exitFree),mc=map.getContext('2d');mc.imageSmoothingEnabled=false;
+ // A genuinely pixel-built cobblestone path: square tile edges, individual worn stones, no soft vector strokes.
+ const roadSeen=new Set();for(let i=0;i<path.length;i++){const [px,yy]=path[i];for(let dx=-1;dx<=1;dx++){const tx=px+dx,ty=yy,key=tx+','+ty;if(roadSeen.has(key))continue;roadSeen.add(key);const x=tx*TS,y=ty*TS,z=(Math.imul(tx+71,73856093)^Math.imul(ty+19,19349663)^L.i*83492791)>>>0;
+  mc.fillStyle='#574238';mc.fillRect(x,y,TS,TS);mc.fillStyle='#715747';mc.fillRect(x+1,y+1,TS-2,TS-2);
+  // Four offset cobbles per tile; seams are irregular, so the path reads as stonework rather than a grid.
+  for(let k=0;k<4;k++){const sx=x+2+(k%2)*7+((z>>>(k*2))&1),sy=y+2+(k>>1)*7+((z>>>(k*2+1))&1),sw=5+((z>>>(k*3+2))&1),sh=4+((z>>>(k*3+3))&1);mc.fillStyle=['#8b7059','#80634f','#927760','#735746'][((z>>>k)&3)];mc.fillRect(sx,sy,sw,sh);mc.fillStyle='rgba(220,194,158,.22)';mc.fillRect(sx+1,sy,Math.max(1,sw-2),1);mc.fillStyle='rgba(24,18,19,.42)';mc.fillRect(sx,sy+sh-1,sw,1)}
+  if(dx!==0){mc.fillStyle='rgba(20,14,16,.55)';mc.fillRect(dx<0?x:x+TS-1,y,1,TS)}if((z%5)===0){mc.fillStyle='#34412e';mc.fillRect(x+2,y+2,2,2)}
+ }}
  // Pixel gravel, worn edges and tiny moss patches add texture without per-frame cost.
  for(let i=2;i<path.length-2;i+=2){const [px,yy]=path[i],seed=(i*17+L.i*13)%7;mc.fillStyle=seed%2?'rgba(26,18,20,.38)':'rgba(224,195,153,.28)';mc.fillRect(px*TS+3+(seed%5),yy*TS+5+(seed%6),2,1);if(i%6===0){mc.fillStyle='rgba(39,77,43,.75)';mc.fillRect((px+(seed<3?-2:2))*TS+6,yy*TS+4,2,2)}}
  return{w,h,g,cave:lay>=3,c:map,free,sx:sx*TS+8,sy:sy*TS+8,px:sx*TS+8,py:4*TS+8}}
@@ -828,6 +835,141 @@ $('#menu').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
  else if(a==='inv'){IS=null;inv()}else if(a==='pause'){ST='play';pause()}else if(a==='eq')invEq();else if(a==='sell')invSell();else if(a&&a[0]==='$')buy(a.slice(1));else if(a==='leave'){ST='play';$('#menu').style.display='none';$('#pz').style.display='block'}});
 $('#pz').addEventListener('pointerdown',e=>{e.preventDefault();pause()});addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p')ST==='play'?pause():0});
 title();
+
+// ===== EMBERFORD: WORLD & COMBAT REBUILD II =====
+// Keep the decorative atlas on clear ground tiles: never paste it over the old obstacle/tree sprites.
+function drawWorldDecor(t){
+ if(!DECOR_READY||!LV||LVD.v!=='t')return;
+ const bi=LVD.vil?9:(LVD.i/6|0),pool=DECOR_BY_BIOME[bi]||DECOR_BY_BIOME[0];
+ const x0=Math.max(1,Math.floor(cam.x/TS)-3),x1=Math.min(LV.w-2,Math.ceil((cam.x+W)/TS)+3),y0=Math.max(1,Math.floor(cam.y/TS)-4),y1=Math.min(LV.h-2,Math.ceil((cam.y+H)/TS)+3),placed=[];
+ // Replace the old 16px block-canopies with larger, transparent pixel-art trees.
+ const treeKind=bi===2?'swamp':bi===3?'cactus':bi===4?'pine':bi===5||bi===8?'dead':bi===7?'pine':bi===1||bi===6||bi===9?'dead':'tree';
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){
+  const idx=ty*LV.w+tx,blocked=LV.g[idx]!==0,seed=(Math.imul(tx+17,73856093)^Math.imul(ty+31,19349663)^Math.imul((LVD.i||0)+1,83492791))>>>0;
+  if(blocked){
+   if(seed%7===0){const wx=tx*TS+8,wy=ty*TS+8,kind=(seed%5===0&&treeKind==='tree')?'pine':treeKind;
+    if(Math.hypot(wx-LV.sx,wy-LV.sy)>58&&Math.hypot(wx-LV.px,wy-LV.py)>58&&!placed.some(p=>Math.hypot(p[0]-wx,p[1]-wy)<48)){
+     placed.push([wx,wy]);const spr=bigTreeSprite(kind,seed%4);cx.save();cx.imageSmoothingEnabled=false;cx.drawImage(spr,Math.round(wx-18),Math.round(wy-39),36,42);cx.restore();
+    }
+   }
+   continue;
+  }
+  // Sparse, deterministic placement. Large canopy assets never touch one another.
+  if(seed%29!==0)continue;
+  const id=pool[(seed>>>5)%pool.length],cell=DECOR_CELLS[id],large=[0,1,2,8,9,10,12,13,14,15].includes(id);
+  const wx=tx*TS+8,wy=ty*TS+8,w=large?38:25,h=large?42:27;
+  if(Math.hypot(wx-LV.sx,wy-LV.sy)<62||Math.hypot(wx-LV.px,wy-LV.py)<62)continue;
+  if(Math.hypot(wx-P.x,wy-P.y)<42)continue;
+  if(placed.some(p=>Math.hypot(p[0]-wx,p[1]-wy)<(large?58:36)))continue;
+  placed.push([wx,wy]);cx.save();cx.imageSmoothingEnabled=false;
+  cx.drawImage(DECOR_ATLAS,cell.sx,cell.sy,cell.sw,cell.sh,Math.round(wx-w/2),Math.round(wy-h+5),w,h);cx.restore();
+ }
+}
+// Darken and harmonize all ten regions; accent colors remain readable for gameplay.
+const EMBER_PALETTES=[
+ {c:['#344b35','#293d2d','#17251f'],bg:['#17251f','#26372a'],h:'#8da66a',d:'#d2a65c'},
+ {c:['#302a3b','#211d2b','#100f19'],bg:['#100d17','#211a2b'],h:'#9679b5',d:'#70aaa4'},
+ {c:['#344238','#28362f','#17251f'],bg:['#18241e','#29352a'],h:'#9aa66a',d:'#6eaaa0'},
+ {c:['#73553b','#57402f','#30251f'],bg:['#33251f','#57402e'],h:'#c39a63',d:'#a44b43'},
+ {c:['#526574','#3b4e60','#202c3b'],bg:['#1b2a3a','#344657'],h:'#c1d0d5',d:'#78a6d0'},
+ {c:['#58352d','#3e2927','#21191d'],bg:['#1d1014','#42231e'],h:'#d28a43',d:'#b84b32'},
+ {c:['#4b5360','#343c4b','#1c222e'],bg:['#171f2b','#303c4b'],h:'#b8b8a8',d:'#d1a85b'},
+ {c:['#3b304d','#29223d','#151222'],bg:['#100d1c','#28203d'],h:'#b39ad3',d:'#70aaa4'},
+ {c:['#29212f','#1b1725','#0d0b14'],bg:['#08070d','#1b1220'],h:'#9b526b',d:'#c04c5d'},
+ {c:['#352a36','#241d2c','#110e18'],bg:['#100b15','#2b1d2b'],h:'#c2a16a',d:'#a64b50'}
+];
+BI.forEach((b,i)=>{const p=EMBER_PALETTES[i];if(p){b.c=p.c;b.bg=p.bg;b.h=p.h;b.d=p.d;b.tn=i===0?'rgba(15,24,18,.16)':i===2?'rgba(95,130,80,.12)':i===4?'rgba(120,160,210,.12)':'rgba(10,8,18,.18)'}});
+// Fully composed armor silhouettes: every set replaces the body silhouette with fitted gear,
+// while retaining the hero's head/face identity and walk-cycle timing.
+function armorSprite(a){
+ const key=(a.n||'')+'|'+(a.c||'')+'|ember-composed';if(ARMART2.has(key))return ARMART2.get(key);
+ const nm=a.n||'',col=a.c||'#9aa4b0',type=/роба|одеяние|жрец/i.test(nm)?'robe':/кож|охотник|тенев/i.test(nm)?'leather':/кольчуг/i.test(nm)?'mail':'plate';
+ const shade=shadeColor(col,.62),deep=shadeColor(col,.38),dark='#171521',edge='#30283a',gold='#d9ad54',hi='#f6ead3',frames=[];
+ for(let f=0;f<4;f++){
+  const base=heroFrame(0,f,P.cl||0),c=document.createElement('canvas');c.width=18;c.height=22;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
+  const q=(v,px,py,w,h)=>{x.fillStyle=v;x.fillRect(px,py,w,h)};
+  // boots and articulated greaves replace cloth legs
+  q(dark,4,15,4,6);q(dark,10,15,4,6);q(type==='robe'?col:deep,5,16,3,4);q(type==='robe'?col:deep,10,16,3,4);
+  q(hi,5,18,2,1);q(hi,11,18,2,1);if(f===1){q(dark,4,18,4,3);q(dark,11,15,3,5)}if(f===2){q(dark,5,15,3,5);q(dark,10,18,4,3)}
+  // torso armor is shaped around a narrow waist, not a square overlay
+  q(edge,4,6,10,10);q(deep,5,7,8,8);
+  if(type==='robe'){
+   q(deep,5,7,8,10);q(col,6,7,6,9);q(shade,5,12,8,5);q(hi,7,8,1,5);q(gold,8,11,2,2);q(edge,8,14,2,3);
+   q(col,3,8,3,6);q(col,12,8,3,6);q(deep,4,12,2,3);q(deep,12,12,2,3);
+  }else if(type==='leather'){
+   q('#493022',5,7,8,9);q(col,6,7,6,8);q(shade,6,8,6,2);q(deep,8,8,2,6);q('#34251f',6,7,1,7);q('#34251f',11,7,1,7);q(gold,8,12,2,2);
+   q(col,2,7,4,5);q(col,12,7,4,5);q(deep,3,11,3,3);q(deep,12,11,3,3);
+  }else{
+   // raised pauldrons, breastplate bevel, central ridge and segmented arms
+   q(edge,2,6,5,6);q(deep,3,6,4,4);q(col,3,6,3,3);q(hi,3,6,2,1);q(shade,2,10,4,2);
+   q(edge,11,6,5,6);q(deep,11,6,4,4);q(col,12,6,3,3);q(hi,12,6,2,1);q(shade,12,10,4,2);
+   q(deep,5,7,8,7);q(col,6,7,6,6);q(hi,6,7,5,1);q(shade,6,9,6,1);q(deep,8,8,2,5);q(hi,8,9,1,3);
+   q(edge,5,13,8,2);q(gold,7,13,4,2);q(hi,8,13,2,1);
+   if(type==='mail'){for(let yy=8;yy<13;yy+=2)for(let xx=6;xx<13;xx+=2){q(hi,xx,yy,1,1);q(deep,xx+1,yy+1,1,1)}}
+  }
+  // helmet/hood with a visible face slit, not a colored head square
+  if(type==='robe'){q(deep,5,1,8,5);q(col,6,1,6,4);q(hi,7,1,4,1);q(gold,8,5,2,2)}
+  else{q(edge,5,0,8,7);q(deep,6,1,6,5);q(col,6,1,6,3);q(hi,7,1,4,1);q(dark,7,4,4,2);q('#8ec1cf',8,4,2,1);q(deep,5,5,2,2);q(deep,11,5,2,2);if(/берсерк/i.test(nm)){q('#8f2a3c',4,1,3,4);q('#8f2a3c',11,1,3,4)}}
+  // tiny rivets and directional highlights
+  q('rgba(255,255,255,.55)',5,7,1,1);q('rgba(255,255,255,.45)',12,7,1,1);
+  frames.push(c);
+ }
+ const out={c:frames[0],frames,type};ARMART2.set(key,out);return out;
+}
+// One visible quick-slot. Tap the icon to cycle through owned weapons; no row of loot icons.
+function wbar(){const el=$('#wbar');el.style.display=ST==='play'?'flex':'none';if(!P||!P.ws||!P.ws.length){el.innerHTML='';return}
+ const ranged=!!WP[P.ws[P.wi]].ranged;$('#btns b[data-k=a]').title=ranged?'Выстрел':'Атака';$('#btns b[data-k=h]').title=ranged?'Супервыстрел':'Сильная атака';el.innerHTML='';
+ const id=P.ws[P.wi],w=WP[id],c=document.createElement('canvas');c.width=c.height=34;c.className='on';const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.translate(17,17);x.rotate(.78);x.scale(1.15,1.15);x.drawImage(wsp(w),-3.5,-8);
+ c.title=w.n+' · нажми для смены';c.addEventListener('pointerdown',ev=>{ev.preventDefault();if(P.ws.length>1){P.wi=(P.wi+1)%P.ws.length;wbar();BN={t:1.1,a:WP[P.ws[P.wi]].n,b:'Быстрая смена оружия'}}});el.appendChild(c);
+}
+// Manual ranged fire; the homing assist only steers toward a nearby target, never across the map.
+function playerRanged(superShot){
+ const wp=WP[P.ws[P.wi]];if(!wp||!wp.ranged||P.roll>0)return;
+ if((P.rt||0)>0){BN={t:.55,a:'Перезарядка',b:(P.rt).toFixed(1)+' сек.'};return}
+ if(superShot&&P.st<20){BN={t:.7,a:'Недостаточно выносливости',b:'Для супервыстрела нужно 20'};return}
+ const maxR=Math.min(150,wp.rc||150);let target=null,bd=maxR;
+ for(const e of enemies){const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;target=e}}
+ if(!target){BN={t:.55,a:'Нет цели в радиусе',b:'Подойди ближе к противнику'};return}
+ const dx=target.x-P.x,dy=target.y-P.y,d=Math.hypot(dx,dy)||1;P.fx=dx/d;P.fy=LVD.v==='s'?0:dy/d;
+ const speed=wp.k==='crossbow'?190:wp.k==='wand'?145:165;
+ const mult=superShot?1.02:.62,damage=Math.max(1,Math.round(wp.d*P.dm*mult));
+ proj(P.x+P.fx*5,P.y-3+P.fy*3,P.fx*speed,P.fy*speed,wp.c,1,damage,target);
+ projs[projs.length-1].homing=wp.k==='wand'?1.0:.55;
+ P.rt=Math.max(.35,wp.s+.5+(superShot?.7:0));if(superShot)P.st-=20;P.sd=.35;
+ spark(P.x+P.fx*5,P.y-4,wp.c,superShot?6:3);snd(superShot?620:wp.k==='wand'?520:340,superShot?.13:.07,'triangle',superShot?.05:.03,superShot?180:80);
+ BN={t:.65,a:superShot?'Супервыстрел':'Выстрел',b:'Автонаведение · '+Math.round(bd)+' м'};
+}
+// Directional wind-cut arc. The trail is centered in front of the hero and follows the facing vector.
+function weapon(){
+ const wp=WP[P.ws[P.wi]],att=P.atkT>0,side=LVD.v==='s',base=Math.atan2(P.fy,P.fx),art=weaponArt(wp);let ang=base+(side?0:Math.PI/2);
+ const handX=P.x+P.fx*4+(side?0:2),handY=P.y-5+(side?1:0);
+ if(att&&!wp.ranged){const prog=1-P.atkT/P.atkD,reach=Math.min(27,Math.max(12,wp.rc+3)),spread=.72,center=base;
+  cx.save();cx.lineCap='round';cx.strokeStyle='rgba(190,202,214,'+(.18+.34*(1-prog))+')';cx.lineWidth=2;cx.beginPath();cx.arc(P.x+Math.cos(center)*5,P.y+Math.sin(center)*5,reach,center-spread,center+spread);cx.stroke();
+  cx.strokeStyle='rgba(230,237,242,'+(.12+.26*(1-prog))+')';cx.lineWidth=1;cx.beginPath();cx.arc(P.x+Math.cos(center)*5,P.y+Math.sin(center)*5,reach-4,center-spread*.72,center+spread*.72);cx.stroke();
+  for(let k=0;k<3;k++){const a=center+(k-1)*.25,rr=reach*(.62+k*.08);cx.globalAlpha=.22*(1-prog);cx.strokeStyle='#d9e1e8';cx.beginPath();cx.moveTo(P.x+Math.cos(a)*rr,P.y+Math.sin(a)*rr);cx.lineTo(P.x+Math.cos(a)* (rr+5),P.y+Math.sin(a)*(rr+5));cx.stroke()}cx.restore();
+  ang+=((prog-.35)*(P.ci%2?-1:1))*(P.kind===3?1.5:1.05);
+ }
+ if(!wp.ranged){cx.save();cx.translate(Math.round(handX),Math.round(handY));cx.rotate(ang);const sc=wp.k==='dagger'?.48:wp.k==='spear'?.58:wp.k==='hammer'?.55:wp.k==='axe'?.56:wp.k==='scythe'?.58:.52;cx.scale(sc,sc);cx.drawImage(art,-8,-18);cx.restore()}
+ else{cx.save();cx.translate(Math.round(handX),Math.round(handY));cx.rotate(ang);const sc=wp.k==='bow'?.43:wp.k==='crossbow'?.5:.48;cx.scale(sc,sc);cx.drawImage(art,-8,-18);cx.restore();if(wp.k==='bow'){cx.save();cx.translate(Math.round(handX),Math.round(handY));cx.rotate(ang);cx.strokeStyle='#e7d8bd';cx.lineWidth=1;cx.beginPath();cx.moveTo(-2,-13);cx.lineTo(1,-2);cx.lineTo(-2,9);cx.stroke();cx.restore()}}
+}
+// ===== END REBUILD II =====
+
+
+// Boss presentation pass: larger silhouettes, grounded shadows and readable phase aura.
+function drawBoss(e,t){
+ const im=bossArt(e.k,Math.floor(t/150)%2),sc=(e.d.sc||2)*1.08,w=im.width*sc,h=im.height*sc,bob=Math.sin(t*.004+e.wt)*1.7;
+ cx.save();cx.imageSmoothingEnabled=false;
+ cx.fillStyle='rgba(0,0,0,.48)';cx.beginPath();cx.ellipse(e.x,e.y+e.r-1,w*.48,Math.max(4,sc*2.5),0,0,6.283);cx.fill();
+ const aura=e.ph>=2?'rgba(217,69,90,.18)':e.ph===1?'rgba(255,211,90,.15)':(e.d.tn||'rgba(140,120,190,.12)');
+ cx.globalAlpha=.9;cx.fillStyle=aura;cx.beginPath();cx.ellipse(e.x,e.y-5,w*.62,h*.48,0,0,6.283);cx.fill();
+ cx.globalAlpha=e.fl>0?.68:1;cx.drawImage(im,Math.round(e.x-w/2),Math.round(e.y+e.r-h+bob),Math.round(w),Math.round(h));
+ // orbiting pixel runes accelerate in later phases; low-cost rectangles, no blur.
+ const count=e.ph>=2?7:e.ph===1?5:3,spin=t*(e.ph>=2?.0028:.0017);
+ for(let j=0;j<count;j++){const a=spin+j*6.283/count,rx=w*.43,ry=h*.23;cx.globalAlpha=.55+.25*Math.sin(t*.006+j);cx.fillStyle=e.ph>=2?'#e65a72':e.ph===1?'#ffd35a':(e.d.tn||'#b99aff');cx.fillRect(Math.round(e.x+Math.cos(a)*rx)-1,Math.round(e.y-h*.42+Math.sin(a)*ry+bob)-1,3,3);}
+ if(e.ph>0){cx.globalAlpha=.42;cx.strokeStyle=e.ph===1?'#ffd35a':'#e65a72';cx.lineWidth=2;cx.beginPath();cx.ellipse(e.x,e.y-5,w*.58,h*.58,0,0,6.283);cx.stroke()}
+ cx.restore();
+}
+
 let last=0;function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;if(ST==='play'){if(HS>0)HS-=dt;else upd(dt)}draw(t);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 globalThis.__G=()=>({go:i=>{HC=+(globalThis.__HC||0);P=newP();recalc();P.hp=P.mhp;startLevel(i)},kill:()=>enemies.forEach(e=>e.hp=0),toPortal:()=>{if(portal){P.x=portal.x;P.y=portal.y}},st:()=>ST+' L'+(LI+1)+' en'+enemies.length+' hp'+P.hp,reach:()=>{const side=LVD.v==='s';return enemies.filter(e=>!e.d.fly).length}});
