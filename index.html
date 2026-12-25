@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Эмберфорд: Пепел короны — v23</title>
+<title>Эмберфорд: Пепел короны — v24</title>
 <meta name="claude:search" content="Пиксельная экшен-RPG с забегом на девяносто уровней: три сердца, никаких чекпоинтов, виды сверху и сбоку, десять биомов и десять боссов с уникальными атаками и оружием, ручной выстрел и супервыстрел для дальнобойного оружия, анимации ходьбы и ударов. Играется пальцами на телефоне вертикально и горизонтально, а также с клавиатуры.">
 <style>
 :root{--bg:#0d0b14;--ui:#f2e9d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2080,7 +2080,7 @@ function coverArt(){if(cover9)return cover9;const[c,x]=cvs(320,180),r=sr(211);co
  return cover9=c}
 const drawOld9=draw;draw=function(t){if(ST!=='menu')return drawOld9(t);cx.fillStyle='#192b31';cx.fillRect(0,0,W,H);const c=coverArt(),scale=Math.max(W/c.width,H*.62/c.height),ww=c.width*scale,hh=c.height*scale;cx.drawImage(c,Math.round((W-ww)/2),0,Math.round(ww),Math.round(hh));cx.fillStyle='#131c1e';cx.fillRect(0,hh,W,H-hh)};
 const oldMenu9=menu;menu=function(t,s,b){$('#menu').classList.remove('home');oldMenu9(t,s,b)};
-title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 23<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
+title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 24<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
  CL.forEach((cl,i)=>{let b=document.createElement('button');b.className='cc'+(SEL.c===i?' on':'');b.dataset.c=i;let im=document.createElement('canvas');im.width=16;im.height=21;im.getContext('2d').drawImage(PFC[i].d[0],0,0);b.append(im);b.insertAdjacentHTML('beforeend','<strong>'+cl.n+'</strong><small>'+cl.d.split('.')[0]+'</small>');m.querySelector('.classes').append(b)})};
 // Clearer path and scenery without oversized mixed-resolution stickers.
 forestDecor=function(t,vil){const g=LV.g,w=LV.w,h=LV.h,bi=theme23(LVD.i);let x0=Math.max(1,cam.x/TS|0),x1=Math.min(w-2,(cam.x+W)/TS+2|0),y0=Math.max(1,(cam.y/TS|0)-2),y1=Math.min(h-2,(cam.y+H)/TS+2|0);
@@ -2282,7 +2282,7 @@ forestDecor=function(t,vil){if(vil||!LV||!texReady10)return;const w=LV.w,h=LV.h,
  if(g[i]===1&&r%9===0&&[g[i-1],g[i+1],g[i-w],g[i+w]].filter(v=>v===1).length<=2){const n=bi===0||bi===2?(r%3===0?'oak2':'oak'):bi===3?'rock':bi===4||bi===7?'pine':bi===5||bi===8?'rock':'fir';stamp10(cx,n,wx-18,wy-33,36,37)}
  else if(g[i]===0&&r%53===0&&(!LV.path||!LV.path.has(i))){const n=bi===0||bi===2?['bush','flowerpink','flowerwhite','rock'][r%4]:['rock','stump','bush2'][r%3];stamp10(cx,n,wx-5,wy-9,11,11)}
  }};
-const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 23 · WASD / J / K / F'};
+const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / F'};
 const oldCover10=coverArt;coverArt=function(){const c=oldCover10();if(texReady10&&!c._v10){const x=c.getContext('2d');x.fillStyle='#192d2e';x.fillRect(141,118,40,44);stamp10(x,'hero_0_0',143,118,38,44);c._v10=true}return c};
 // Faster, wider weapons with genuine build roles. Low stamina still matters.
 const P10={sword:[.28,.40,7,30,.83],dagger:[.18,.38,5,25,.75],axe:[.38,.47,10,32,1],
@@ -2422,7 +2422,7 @@ function stamp11(ctx,key,x,y,w,h){const im=asset11(key);if(!im)return false;cons
 const classKeys11=['hero','female','berserk'];
 function baseHero11(cls,row,frame){let cl=clampClass11(cls),im=cl===0?asset10('hero_'+row+'_'+frame):asset11(classKeys11[cl]+'_'+row+'_'+frame);return im||PFC[cl].d[frame%3]}
 function clampClass11(i){return Math.max(0,Math.min(2,Number(i)||0))}
-const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 23 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
+const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 24 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
 const baseCover11=coverArt;coverArt=function(){const c=baseCover11();if(ready11&&c._class11!==SEL.c){const x=c.getContext('2d'),im=baseHero11(SEL.c,0,0);x.fillStyle='#192d2e';x.fillRect(141,118,40,44);const h=43,w=h*im.width/im.height;x.drawImage(im,161-w/2,119,w,h);c._class11=SEL.c}return c};
 // Restore the textured grass/cobblestone from v9. The original atlas now
 // supplements terrain again, while real tree sprites occupy obstacle tiles.
@@ -3395,7 +3395,7 @@ fit12();
 function layout12(){const b=$('#btns');if(!b)return;if(LVD?.v==='s')b.classList.add('side12');else b.classList.remove('side12')}
 const oldHudHero12=hud;hud=function(){layout12();oldHudHero12()};const oldBarHero12=wbar;wbar=function(){oldBarHero12();layout12()};
 // The class picker never shows the provisional idle asset if the proper frame atlas is still decoding.
-const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 23 · WASD / J / K / F'};
+const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / F'};
 // Directional original villagers; the two roaming villagers retain their
 // native articulated walk sprites from the expansion module.
 function hasNpcArt12(k){return heroReady12&&k!=='huntress12'&&k!=='chronicler12'&&!!HERO_MAP12['npc12_'+k+'_0']}
@@ -4297,7 +4297,7 @@ function drawProjectile13(p,t){const kind=p.kind13||p.w10?.k||(p.f?'magic':'enem
  else if(kind==='wand'||kind==='magic'){cx.globalAlpha=.34;pixPoly13(cx,p.c||'#a6caf0',[[4,0],[0,-3],[-5,0],[0,3]]);cx.globalAlpha=1;pixPoly13(cx,p.c||'#a6caf0',[[3,0],[0,-2.3],[-3,0],[0,2.3]]);pixPoly13(cx,'#f3edc8',[[1.5,0],[0,-1],[-1.5,0],[0,1]])}
  else{cx.fillStyle='#633d35';cx.fillRect(-4,-2,7,4);cx.fillStyle=p.c||'#e6a16c';cx.fillRect(-2,-1.4,5,2.8);cx.fillStyle='#f1d0ab';cx.fillRect(1,-.6,2,1.2)}
  cx.restore()}
-const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // ===== Emberford 13: separate quick-select potion slot and healing-first loot =====
 // A native button is distinct from the flask action: switching never consumes a dose.
@@ -4809,7 +4809,7 @@ function drawCombatHero15(t){const wp=WP[P.ws[P.wi]],a=P.action,w=a?.w||wp;if(!w
  if(back){equip();renderBody()}else{renderBody();equip();cx.fillStyle='#594337';cx.fillRect(q13(grip.x-.5),q13(grip.y-.5),1,1);cx.fillStyle=P.ar?'#b09a80':'#c8a07b';cx.fillRect(q13(grip.x),q13(grip.y-.5),.5,.5)}cx.restore();if(a)detailTrail15(w,s,a,ph,aim,px,P.y,dir)
 }
 drawHero10=drawCombatHero15;
-const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // EMBERFORD v14: voluntary, sandboxed session test mode. Never stored in a save.
 let testMode14=false,testRun14=false,testSafe14=null;
@@ -6134,7 +6134,7 @@ function drawCombatHero16(t){
  cx.restore();if(a)weaponTrail16(w,s,a,ph,aim,side,sign,r,px,P.y);
 }
 drawHero10=drawCombatHero16;
-const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // Extracted from owner-supplied sprite sheet; native opaque pixel art and original animation frames.
 const H17PAL=["#000000","#f8eed8","#e7dac1","#e2cfb2","#d7cdb2","#d2c1a7","#b5a692","#a79e8d","#a09581","#9a8f7a","#928572","#7c756b","#6f675b","#6e5e4a","#665c4d","#5e5a59","#5e5847","#5f513e","#54504a","#554a3b","#53422d","#4a4749","#4a4439","#483d37","#483920","#403e40","#403c2f","#3c383a","#3f3829","#3c3436","#343334","#403420","#373324","#3f2d1a","#382c20","#342d2f","#342b1b","#2f2d2e","#2c292d","#2e2b1f","#2c271e","#342413","#2c241c","#282426","#282317","#2e1f0e","#271f17","#2a1b0b","#291504","#232320","#221f1d","#201d20","#211d12","#211a1b","#211909","#1a191b","#1a180f","#1d1413","#201402","#161417","#16130a","#190f08","#190b04","#0f0d0b","#0b0504"];
@@ -7418,7 +7418,7 @@ const staminaPlayer17=player;player=function(dt){if(ST!=='play'||!P)return stami
 // The top boss UI is a single compact DOM bar. On boss maps other counters
 // move down just enough to avoid overlap. Actual boss HP and poise untouched.
 const previousHUD17=hud;hud=function(){previousHUD17();if(ST!=='play')return;const el=$('#hud10'),boss=enemies.find(e=>e.boss&&e.hp>0);if(el)el.classList.toggle('boss17active',!!boss);if(boss){const toast=$('#toast10');if(toast)toast.style.top='95px';const fill=$('#bossfill10');if(fill)fill.style.width=(100*cl(boss.hp/boss.mhp,0,1))+'%';const st=$('#bossstance10');if(st)st.style.transform='scaleX('+cl(boss.pz/(boss.pzmax17||boss.mhp*.14),0,1)+')'}};
-const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // Emberford XVII — one canonical price list, applied before shop UI and purchase checks.
 // A player pays for convenience: stronger healing NEVER undercuts its constituent small potions.
@@ -8259,7 +8259,7 @@ drawHero10=drawCombatHero18;
 // User asked for a modest real boss HP increase as well as a wider display.
 // Retain the progression/attack scripts and all poise/recovery windows.
 for(let i=0;i<BS.length;i++)BS[i].hp=Math.ceil(BS[i].hp*1.10);
-const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // EMBERFORD XVIII: persistent, physically small village revival shrine.
 // A death is committed after the combat tick. Keep the failed encounter's
@@ -9198,7 +9198,7 @@ function drawCombatHero19(t){
  cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
 }
 drawHero10=drawCombatHero19;
-const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 23 · WASD / J / K / E / F'};
+const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
 
 // Emberford v19 · one captured pointer owns each action. Existing keyboard
 // bindings remain untouched, and the original pr/hold10 input contract is
@@ -11848,7 +11848,7 @@ draw=function(t){const res=cover22DrawPrev(t);if(ST==='menu'){
  cx.save();cx.globalAlpha=.68;
  for(let i=0;i<24;i++){let xx=((i*43.791+Math.sin(t*.00065+i)*14+t*.003*(i%3+1))%W+W)%W, yy=H*.53-((t*.007*(i%3+1)+i*17.82)%(H*.52));cx.fillStyle=i%4===0?'#e7cb8e':i%3===0?'#a36749':'#6e735c';cx.fillRect(Math.floor(xx),Math.floor(yy),i%8===0?2:1,1)}cx.restore();}return res;};
 const cover22TitlePrev=title;
-title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 23';m.classList.add('cover22-home')}return result};
+title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 24';m.classList.add('cover22-home')}return result};
 const cover22MenuPrev=menu;
 menu=function(...args){$('#menu').classList.remove('cover22-home');return cover22MenuPrev(...args)};
 
@@ -13749,6 +13749,751 @@ upd=function(dt){
  return r;
 };
 
+
+// XXIV: local retouch of the original native 48x46 directional hero atlas.
+// Keep the authored head, torso, hair, garment palettes and foot anchor; edit
+// only eyes and the lower six pixels of the moving legs. Armor still uses the
+// exact native tailoring pipeline, so its identity/cape/face semantics survive.
+const HERO24_SOURCE=new Map();
+function hero24Eyes(p,row){
+ // The old down-diagonals place hair and pupil pixels in one horizontal dark
+ // run. Two compact irises, with skin separating them from both the hairline
+ // and one another, restore the readable original light face. Front view is
+ // treated the same; side/back retain their original profiles and hair.
+ const x=row===0?23:row===1?20:row===4?21:-1;if(x<0)return p;
+ const outer='#a09581',skin='#d7cdb2',light='#e7dac1',iris='#372b21',shade='#b5a692';
+ for(let k=0;k<6;k++){
+  const xx=x+k;if(h17alpha(p,xx,19))h17pix(p,xx,19,k===0||k===5?outer:k===1||k===4?iris:k===2?light:skin);
+  if(h17alpha(p,xx,20)){
+   if(k===1||k===4)h17pix(p,xx,20,shade);else if(k===2||k===3)h17pix(p,xx,20,k===2?skin:light);
+   else h17pix(p,xx,20,outer);
+  }
+ }
+ return p;
+}
+const H24_LEG=[
+ {o:'#201e23',s:'#333039',m:'#514b4c',h:'#817968',boot:'#363239',edge:'#5e584d',lit:'#888071'},
+ {o:'#201e23',s:'#38333a',m:'#51474a',h:'#756e60',boot:'#3c3537',edge:'#6e675a',lit:'#928772'}
+];
+function hero24Leg(p,hip,foot,ground,toe,near){
+ const q=h17ras(p),c=H24_LEG[near?1:0],top=37,ankle=ground-2,knee=Math.min(39,ankle),kx=Math.round((2*hip+foot)/3),
+ pos=y=>y<=knee?Math.round(hip+(kx-hip)*(y-top)/Math.max(1,knee-top)):Math.round(kx+(foot-kx)*(y-knee)/Math.max(1,ankle-knee));
+ // A connected fitted trouser leg bends at its actual knee, never translating
+ // the entire bottom half. Far leg is one palette step cooler/darker.
+ for(let y=top;y<=ankle;y++){
+  const x=pos(y),wide=y===top?5:4,left=x-(wide===5?2:1);
+  q.box(left,y,wide,1,c.o);q.box(left+1,y,wide-2,1,y<39?c.s:c.boot);q.dot(left+1,y,y===knee?c.h:c.m);
+ }
+ // Short stepped toe and a dark sole, connected to the lower seam. Lifted
+ // feet retain a 3-pixel height instead of being clipped to a single stripe.
+ const start=foot-2+(toe<0?-1:0),end=foot+2+(toe>0?1:0);
+ q.box(foot-1,ground-2,3,1,c.o);q.dot(foot,ground-2,c.edge);
+ q.box(start,ground-1,end-start+1,1,c.o);q.box(start+1,ground-1,end-start-1,1,c.edge);
+ q.dot(toe<0?start+1:toe>0?end-1:foot,ground-1,c.lit);
+ q.box(start+1,ground,end-start-1,1,c.o);q.dot(foot,ground,c.boot);
+}
+function hero24Legs(p,row,pose,frame){
+ const idle=h19raw(row,0),side=row===6||row===7,back=row===2||row===3||row===5,sign=[1,-1,-1,1,0,0,1,-1][row],
+ moving=pose==='walk',air=pose==='jump'||pose==='fall'||pose==='jumpbow',
+ contact=pose==='thrust'||pose==='sweep'||pose==='attack',aim=pose==='windup'||pose==='overhead'||pose==='ready'||pose==='bowdraw'||pose==='bowrelease';
+ // No leg translation for stationary idle/roll. The original resting sprite
+ // preserves its full authored boots. Combat uses a planted two-foot brace.
+ if(!moving&&!air&&!contact&&!aim&&!['recover','land'].includes(pose))return p;
+ // Source upper body through row 36 is already identical across the four
+ // moving frames. Keep idle belt and hem row 37, not the old shifted strip.
+ for(let y=37;y<44;y++)p.fill(0,y*H17W*4,(y+1)*H17W*4);
+ const f=((frame|0)%4+4)%4;
+ let legs=[];
+ if(side){
+  // In profile the far hip sits just behind the near one (not two separate
+  // torso-width hips). Alternating heel contact / passing poses keep weight
+  // over one planted foot. At contact only a compact 3px stride is used.
+  const x=24,farHip=x-sign,nearHip=x+sign;
+  if(moving){const seq=[[-3,3,43,43],[-1,1,43,41],[3,-3,43,43],[1,-1,41,43]][f];legs=[{hip:farHip,foot:x+sign*seq[0],y:seq[2],near:false},{hip:nearHip,foot:x+sign*seq[1],y:seq[3],near:true}]}
+  else if(air){legs=[{hip:farHip,foot:x-sign*2,y:40,near:false},{hip:nearHip,foot:x+sign,y:41,near:true}]}
+  else{let k=contact?3:2;legs=[{hip:farHip,foot:x-sign*k,y:43,near:false},{hip:nearHip,foot:x+sign*k,y:43,near:true}]}
+ }else{
+  // Frontal/diagonal views retain the same two hip sockets. The projected
+  // feet move at most one horizontal pixel per phase, lifting one foot while
+  // the other remains at the fixed 44px ground anchor. Diagonals turn the
+  // stepping direction, rather than reusing the unmapped front sprites.
+  let hipL=row===1?20:21,hipR=row===0?27:26;
+  if(row===2||row===3||row===5){hipL=21;hipR=26}
+  const depth=back?-1:1,nearL=sign<0||row===4;
+  if(moving){
+   const lead=f<2?0:1,lift=f%2===0?1:2;
+   const order=[0,1].map(j=>{let front=j===lead,hip=j?hipR:hipL,dx=sign?(front?sign:-sign):0,y=front?(depth>0?43:43-lift):(depth>0?43-lift:43);if(!sign)dx=0;return{hip,foot:hip+dx,y,near:sign?(j===0?nearL:!nearL):(back?j!==lead:j===lead)}});
+   legs=order.sort((a,b)=>(a.near?1:0)-(b.near?1:0)||a.y-b.y);
+  }else if(air)legs=[{hip:hipL,foot:hipL+1,y:40,near:nearL},{hip:hipR,foot:hipR-1,y:41,near:!nearL}];
+  else {let step=contact?1:0;legs=[{hip:hipL,foot:hipL-step,y:back?42:43,near:nearL},{hip:hipR,foot:hipR+step,y:43,near:!nearL}]}
+ }
+ for(const a of legs)hero24Leg(p,a.hip,a.foot,a.y,side?sign:0,a.near);
+ // Re-overlay exactly the authentic waist hem and, on rear orientations, the
+ // down-hanging cloak panel. The new legs live behind this cloth, not on it.
+ for(let x=0;x<H17W;x++)if(h17alpha(idle,x,37))h17pix(p,x,37,h17color(idle,x,37));
+ if(back)for(let y=38;y<=39;y++)for(let x=0;x<H17W;x++)if(h17alpha(idle,x,y))h17pix(p,x,y,h17color(idle,x,y));
+ if(side)for(let y=38;y<=39;y++)for(let x=0;x<H17W;x++)if((x-24)*sign<=-2&&h17alpha(idle,x,y))h17pix(p,x,y,h17color(idle,x,y));
+ return h17clean(p);
+}
+const hero24SourcePrev=h19source;
+h19source=function(row,pose,frame){
+ row=Math.max(0,Math.min(7,row|0));frame=((frame|0)%4+4)%4;const k=[row,pose,frame].join('|');
+ if(HERO24_SOURCE.has(k))return HERO24_SOURCE.get(k).slice();
+ const p=hero24Eyes(hero24Legs(hero24SourcePrev(row,pose,frame),row,pose,frame),row);
+ HERO24_SOURCE.set(k,p);return p.slice();
+};
+// Articulated side attacks formerly erased the whole rear half below the
+// shoulder (the generic lower-arm mask mistook warm cape folds for gloves).
+// The existing rig draws its far arm BEFORE the bare body, so masking the
+// front arm only while restoring the exact native rear silhouette guarantees
+// correct occlusion with no floating glove. Preserve all original material
+// colors, including tailored cloth and armor, without repainting the sprite.
+const hero24BarePrev=h17bare;
+h17bare=function(p,origin,row,top,cx0,sh,osh,style){
+ let bare=hero24BarePrev(p,origin,row,top,cx0,sh,osh,style);if(row!==6&&row!==7)return bare;
+ const sign=row===6?1:-1;
+ for(let y=top+13;y<=39;y++)for(let x=0;x<H17W;x++){
+  if((x-cx0)*sign<0&&h17alpha(p,x,y))h17pix(bare,x,y,h17color(p,x,y));
+  else if(y>=top+18&&y<=38&&(x-cx0)*sign>(y>=36?5:4))h17erase(bare,x,y);
+ }
+ // Keep both planted / lifted feet under the garment. On profiles the far
+ // ankle can legitimately project behind the waist; cover it with the cloak
+ // rather than trimming the connected source shape a second time.
+ return h17clean(bare);
+};
+H19CACHE.clear();
+
+// XXIV — all people share the actual eight-view hero source, including its
+// direction-specific profile and gait. Costumes are tailored on that raster.
+const N24EXTRA={
+ forester:['square','fringe','#6d8265','warden','#c6a37d','#604733','#59634a','#baaa76','stubble'],
+ sexton:['thin','baldbeard','#74828a','scholar','#c0a08a','#766963','#4e4d59','#b8ac84','beard'],
+ caravan:['square','hood','#775b4c','merchant','#a98261','#4c3630','#996240','#dfb679','moustache'],
+ icewarden:['square','fringe','#658ba0','guard','#c9a98e','#c3b5a0','#4a667e','#b9d1da','scar'],
+ skyguard:['square','guardcap','#607787','guard','#c3a78c','#594737','#45677e','#e1c798','stubble'],
+ crystalkeeper:['narrow','longhair','#7992a9','scholar','#dab49a','#85729a','#5c497b','#ded4eb','cheek'],
+ nun:['narrow','veil','#7d8277','healer','#dbbc9b','#726053','#565561','#e0d6b7','freckle'],
+ witness:['thin','hood','#9d8b7b','traveler','#b89378','#4c403b','#6c4a59','#cbaa83','brow'],
+ selena:['narrow','longhair','#7992a9','scholar','#d5aa8b','#735a42','#4c7581','#d5c6a0','glasses'],
+ livia:['child','braid','#78875f','traveler','#e2bfa0','#a6784d','#7a754d','#d5ba89','freckle'],
+ irsa:['narrow','longhair','#7e9875','alchemy','#ba997c','#48352f','#5b6953','#b7c59a','scar']
+};
+Object.assign(N23,N24EXTRA);
+N23.astronomer=['thin','baldbeard','#748b9a','scholar','#c9ad8b','#b0ada3','#495675','#bfb49b','beard'];
+N23ALIAS.selena='selena';Object.assign(C23ROLE,{livia:'child23',irsa:'healer',selena:'astronomer23'});
+const N24FEMALE=new Set(['cartographer12','huntress12','alchemist','healer','inn','archivist22','wanderer','adela','abbess','selena','crystalkeeper','nun','livia','irsa']);
+const N24CHILD=new Set(['adela','child','livia']);
+const N24CACHE=new Map();
+const n24material=(src,dest,t=.88)=>h17hex(h17mat(src,dest,t));
+function n24head(p,src,s,row,key){
+ const d=h17ras(p),top=10,sign=[1,-1,-1,1,1,-1,1,-1][row],back=[2,3,5].includes(row),side=row>=6,diag=row<4,front=row===4;
+ const female=N24FEMALE.has(key),hair=s.n23.hair,detail=s.n23.detail,ink='#232128',hc=s.hair,hs=h17hex(h17mix(hc,ink,.5)),hl=h17hex(h17mix(hc,'#d7bd99',.4)),hh=h17hex(h17mix(hc,'#f1deb2',.58)),sk=s.skin,ss=h17hex(h17mix(sk,'#735449',.35)),sl=h17hex(h17mix(sk,'#fff0c8',.43)),pal=h17palette(s);
+ const cx=h17mean(src,12,16),fx=front?cx:cx+sign*2;
+ // Keep the actual original head mask and every directional outline. Convert
+ // the source's native hair/skin clusters without inflating the profile.
+ for(let y=10;y<=23;y++)for(let x=10;x<38;x++)if(h17alpha(src,x,y)){
+   const c=h17color(src,x,y),l=h17lum(c);
+   if(l<37){h17pix(p,x,y,c);continue;}
+   const face=!back&&y>=16&&y<=22&&Math.abs(x-fx)<=(front?5:4)&&h17face(c)&&l>=94;
+   h17pix(p,x,y,n24material(c,face?sk:hc,face?.82:.94));
+ }
+ const poly=(col,pts)=>d.poly(pts,col),line=(col,a,b,c,e,w=1)=>d.line(a,b,c,e,col,w),dot=(col,x,y)=>d.dot(x,y,col),box=(col,x,y,w,h)=>d.box(x,y,w,h,col);
+ const px=front?cx:fx;
+ // Directional expressions are in the same compact native face area as hero.
+ // No bars across the face, no oversized rectangular head or large nose.
+ if(!back){
+   if(front||diag){
+      const x0=row===0?23:row===1?20:21,eyeInk=h17hex(h17mix(s.n23.eye,'#211d24',.78));
+      for(let j=0;j<6;j++){
+       const x=x0+j;if(h17alpha(src,x,19))dot(j===0||j===5?ss:j===1||j===4?eyeInk:j===2?sl:sk,x,19);
+       if(h17alpha(src,x,20))dot(j===1||j===4?h17hex(h17mix(s.n23.eye,ink,.38)):j===2||j===3?sl:ss,x,20);
+      }
+      if(female&&h17alpha(src,px,22))dot('#bb816c',px,22);
+   }else{
+      const ex=sign>0?26:22,eyeInk=h17hex(h17mix(s.n23.eye,'#211d24',.72));
+      if(h17alpha(src,ex,19))dot(eyeInk,ex,19);
+      if(h17alpha(src,ex-sign,19))dot(sl,ex-sign,19);
+      if(h17alpha(src,ex,20))dot(s.n23.eye,ex,20);
+      if(h17alpha(src,ex+sign,20))dot(sl,ex+sign,20);
+      if(female&&h17alpha(src,ex+sign,21))dot('#bb816c',ex+sign,21);
+   }
+   if(detail==='freckle'&&h17alpha(src,px-2,21))dot('#a77460',px-2,21);
+   if(detail==='scar')line('#8e5e51',px-sign*2,17,px-sign,20);
+   if(detail==='glasses'){
+     const e=front?cx+2:sign>0?26:22;
+     if(front){line('#4b4039',cx-4,18,cx+4,18);dot('#bfaa7f',cx,19);dot('#c7bba2',cx-3,19);dot('#c7bba2',cx+3,19)}
+     else{line('#4b4039',e-sign*2,18,e+sign,18);dot('#c7bba2',e+sign,19)}
+   }
+   if(!female&&['beard','stubble','moustache'].includes(detail)){
+     const beard=detail==='beard';
+     if(beard){poly(ink,[[px-3,21],[px+3,21],[px+2,25],[px,26],[px-2,24]]);poly(hs,[[px-2,22],[px+2,22],[px+1,25],[px-1,24]]);line(hl,px-2,22,px-1,24);dot(hc,px+1,23)}
+     else if(detail==='moustache'){line(hs,px-2,21,px+2,21);dot(hl,px-1,21)}
+     else{dot(hs,px-sign*2,22);dot(hs,px+sign,22);}
+   }
+ }
+ // The actual hero's hair silhouette stays the head. All accessories are
+ // small rooted native additions, varying the roles without a replacement face.
+ let rear=side||diag?cx-sign*4:cx-4;
+ if(female&&['braid','hoodbraid','longhair','sidepart','bob','bun','topknot','curly'].includes(hair)){
+   if(['braid','hoodbraid','longhair','sidepart'].includes(hair)||back&&hair==='bob'){
+     const a=back?cx+2:rear,b=back?cx+3:rear-sign*1,end=hair==='bob'?25:hair==='sidepart'?26:hair==='longhair'?30:29;
+     line(ink,a,18,b,end,4);line(hs,a,18,b,end-1,3);line(hc,a,19,b,end-1,2);
+     line(hl,a-1,19,b-1,end-3);if(['braid','hoodbraid'].includes(hair)){for(let y=21;y<=end-2;y+=3)dot(hl,b,y);dot(s.trim,b,end-1)}
+     if(hair==='longhair'&&front){line(ink,cx+5,18,cx+4,28,3);line(hc,cx+5,18,cx+4,27,2);dot(hl,cx+5,20)}
+   }else if(hair==='bun'||hair==='topknot'){const a=hair==='topknot'?cx:rear,b=hair==='topknot'?9:13;poly(ink,[[a-2,b],[a,b-2],[a+2,b-1],[a+3,b+1],[a+1,b+3],[a-2,b+2]]);box(hc,a-1,b-1,3,3);dot(hl,a-1,b-1);dot(s.trim,a,b+2);}
+   else{line(ink,rear,17,rear,24,3);line(hc,rear,17,rear,23,2);dot(hl,rear-1,19);}
+ }
+ if(!female&&hair==='baldbeard'){poly(ss,[[cx-2,12],[cx+2,12],[cx+3,14],[cx+1,15],[cx-2,14]]);line(sl,cx-1,12,cx+1,13);dot(hs,cx-4,16);}
+ if(['merchantcap','eldercap','guardcap'].includes(hair)){
+   poly(ink,[[cx-6,14],[cx-4,10],[cx+2,9],[cx+5,12],[cx+6,15],[cx-6,15]]);poly(pal.t,[[cx-5,13],[cx-3,11],[cx+2,10],[cx+4,12],[cx+5,14],[cx-5,14]]);line(pal.u,cx-4,12,cx+1,11);line(pal.g,cx-5,14,cx+5,14);if(hair==='guardcap')dot(pal.d,cx+1,12);
+ }
+ if(['hood','hoodbraid','bonnet','veil'].includes(hair)){
+   const cloth=hair==='bonnet'||hair==='veil'?s.metal:s.cloth,lite=h17hex(h17mix(cloth,'#e3dbbe',.42));
+   // Hood adapted over the native skull, keeping near profile/eye exposed.
+   poly(ink,[[cx-7,17],[cx-6,13],[cx-4,9],[cx+1,9],[cx+5,12],[cx+6,16],[cx+4,14],[cx+1,12],[cx-3,12],[cx-5,15]]);
+   line(cloth,cx-5,14,cx-3,11,2);line(cloth,cx-3,11,cx+2,11,2);line(cloth,cx+2,11,cx+5,15,2);line(lite,cx-4,12,cx-1,10);
+   if(back){poly(cloth,[[cx-4,13],[cx+3,13],[cx+5,18],[cx+4,22],[cx-4,22],[cx-5,17]]);line(lite,cx-3,13,cx-4,20);line(h17hex(h17mix(cloth,ink,.55)),cx+3,15,cx+4,21)}
+   if(hair==='veil'||hair==='bonnet'){line(ink,rear-1,15,rear,25,3);line(cloth,rear-1,16,rear,24,2);dot(lite,rear-1,19);}
+ }
+ if(hair==='goggles'){line(ink,cx-5,13,cx+5,13,2);for(let dx of side?[sign*2]:[-3,3]){box(ink,cx+dx-1,11,4,4);box(pal.b,cx+dx,12,2,2);dot(pal.e,cx+dx,12);}}
+ if(hair==='crown'){poly(ink,[[cx-5,12],[cx-6,7],[cx-3,9],[cx-1,6],[cx+1,9],[cx+4,7],[cx+5,12]]);poly('#aa8c50',[[cx-4,11],[cx-5,8],[cx-3,10],[cx-1,7],[cx+1,10],[cx+4,8],[cx+4,11]]);line('#d7ba77',cx-4,11,cx+4,11);dot('#e9c980',cx-1,8);dot('#ac6959',cx,10);}
+}
+function n24style(s,key){
+ const body=N24FEMALE.has(key)?(['healer','innkeeper','alchemy','scholar'].includes(s.body)?'robe':'scout'):['artisan','innkeeper','merchant'].includes(s.body)?'apron':['guard','royalplate'].includes(s.body)?'plate':['scholar','healer','alchemy'].includes(s.body)?'robe':'coat';
+ return {...s,head:'open',body,detail:s.motif,kind:'npc-'+key,npc:true};
+}
+function n24outfit(p,src,s,key,row){
+ const d=h17ras(p),pal=h17palette(s),cx=h17mean(src,25,32),sign=[1,-1,-1,1,1,-1,1,-1][row],back=[2,3,5].includes(row),side=row>=6,near=side?3:4,far=cx-sign*(near+1),h=N24FEMALE.has(key),q=(col,x,y,u,v)=>d.box(x,y,u,v,col),line=(col,x,y,u,v,w=1)=>d.line(x,y,u,v,col,w),dot=(col,x,y)=>d.dot(x,y,col);
+ const leather=h17hex(h17mix(s.cloth,'#513c2e',.58)),lit=h17hex(h17mix(leather,'#bda17a',.42));
+ if(['cartographer12','archivist22','traveler12','wanderer','caravan','refugee','witness'].includes(key)){
+   line(pal.x,far,29,far-sign,37,5);line(leather,far,30,far-sign,36,3);line(lit,far-1,31,far-sign-1,35);dot(pal.g,far-sign,34);
+   if(!back){line(pal.k,cx-3,26,cx+2,33,2);line(pal.g,cx-3,26,cx+1,31);}
+ }
+ if(['artificer12','smith','craftsman'].includes(key)){
+   const x=cx+sign*near;line(pal.x,cx-4,34,cx+4,34,2);line(lit,cx-3,34,cx+3,34);line(pal.x,x,33,x+sign,38,3);line(pal.d,x,33,x+sign,36);dot(pal.c,x+sign,38);dot(pal.g,cx,34);}
+ if(['healer','alchemist','doctor','nun','irsa'].includes(key)){
+   const x=cx+sign*near;line(pal.x,x,31,x,36,3);line('#b9bc90',x,32,x,33);q(key==='doctor'?'#9e7a5d':'#527e7e',x-1,34,3,2);dot('#d5d9bb',x-1,34);
+   if(!back){line(pal.g,cx-2,29,cx+2,29);dot(pal.v,cx,28);}
+ }
+ if(['warden','sexton','forester','huntress12','pilgrim','abbess','skyguard','icewarden'].includes(key)){
+   line(pal.x,far,26,far-sign,37,3);line(pal.t,far,27,far-sign,36,2);line(pal.u,far,27,far-sign,32);dot(pal.g,far-sign,34);
+ }
+ if(['chronicler12','astronomer','crystalkeeper','selena'].includes(key)){
+   const x=side?cx-sign*3:cx-4;line(pal.x,x,31,x,36,5);line(leather,x,31,x,35,3);line(pal.g,x-1,31,x-1,35);dot(pal.v,x,33);
+ }
+ if(h&&['inn','healer','nun','abbess','alchemist','adela','selena','crystalkeeper','livia','irsa'].includes(key)){
+   const w=side?3:4;line(pal.k,cx-w,37,cx+w,37);line(pal.g,cx-w+1,38,cx+w-1,38);dot(pal.v,cx,37);
+ }
+}
+npc23Frame=function(role,row=4,pose='idle',frame=0){
+ const key=npc23Key(role);if(!N23[key])return null;row=Math.max(0,Math.min(7,row|0));frame=((frame|0)%4+4)%4;if(pose!=='walk'&&pose!=='rise')frame=0;
+ const id=[key,row,pose,frame].join('|');if(N24CACHE.has(id))return N24CACHE.get(id);
+ const s=n23spec(key),walking=pose==='walk',src=h19source(row,walking?'walk':'idle',frame),base=heroBody19(0,null,row,walking?'walk':'idle',frame),style=n24style(s,key);
+ const hx=h17mean(src,10,19),cx=h17mean(src,25,31);
+ let p=h17wear(src.slice(),style,row,10,hx,cx,walking?'walk':'idle');
+ // Equipment tailors the real torso, but its head is the native class face.
+ p.set(src.subarray(0,24*H17W*4),0);
+ n24outfit(p,src,s,key,row);n24head(p,src,s,row,key);
+ // Preserve both actual walking boots, exactly aligned to the source stance.
+ for(let y=40;y<=43;y++)for(let x=0;x<H17W;x++){if(!h17alpha(src,x,y))h17erase(p,x,y);else{let c=h17color(src,x,y);h17pix(p,x,y,h17lum(c)<35?c:n24material(c,'#615043',.88));}}
+ p=h17clean(p);
+ if(N24CHILD.has(key)){
+   // Discrete child silhouette: six fewer body rows, same native pixel size.
+   let a=new Uint8ClampedArray(p.length);for(let y=0;y<H17H;y++){if(y>=27&&y<33)continue;for(let x=0;x<H17W;x++)n23pxcopy(p,a,x,y,x,y<27?y+6:y)}p=a;
+ }
+ const isChild=N24CHILD.has(key),sg=[1,-1,-1,1,1,-1,1,-1][row],pal=h17palette(style),ry=isChild?31:26;
+ const shoulder=h17anchor(p,cx+sg*(row>=6?4:6),ry),offShoulder=h17anchor(p,cx-sg*(row>=6?3:6),ry),hand=h17anchor(p,cx+sg*(row>=6?5:7),33),off=h17anchor(p,cx-sg*(row>=6?4:7),33),bare=h17bare(p,src,row,isChild?13:10,cx,shoulder,offShoulder,style);
+ const metal=style.body==='plate',body={...base,im:h17canvas(p),bare:h17canvas(bare),role:key,shoulder,offShoulder,hand,off,scale:H17S,foot:{x:24,y:44},seat:{x:24,y:36},bed:{x:24,y:28},armPalette:{outline:pal.x,shadow:metal?pal.a:pal.r,main:metal?pal.c:pal.t,light:metal?pal.d:pal.u,glove:s.skin,gloveLight:h17hex(h17mix(s.skin,'#e6d1b3',.4))}};
+ const out=n23pose(body,pose,row,s,frame);if(N24CACHE.size>=720)N24CACHE.delete(N24CACHE.keys().next().value);N24CACHE.set(id,out);return out;
+};
+// Seated/kneeling sprite uses the real upper torso and narrow bent limbs
+// traced in the same 48px raster. Small boot profiles, never square shoes.
+const n24OldPose=n23pose;
+n23pose=function(body,pose,row,spec=null,frame=0){
+ if(!body)return body;
+ if(pose==='rise')pose=frame<=0?'lie':frame===1?'kneel':'idle';
+ if(pose!=='sit'&&pose!=='kneel')return n24OldPose(body,pose,row,spec,frame);
+ const src=body.im.getContext('2d').getImageData(0,0,H17W,H17H).data;
+ let dst=new Uint8ClampedArray(src.length),d=h17ras(dst),sign=[1,-1,-1,1,1,-1,1,-1][row],side=row>=6,back=[2,3,5].includes(row),diag=row<4;
+ const child=body.role&&N24CHILD.has(body.role),shift=pose==='sit'?(child?2:4):(child?3:6),last=child?35:33;
+ for(let y=0;y<=last;y++)for(let x=0;x<H17W;x++)n23pxcopy(src,dst,x,y,x,y+shift);
+ const mid=h17mean(src,29,34,24),cloth=spec?.cloth||body.armPalette?.main||'#514b49',ink='#242127',sh=h17hex(h17mix(cloth,ink,.50)),lit=h17hex(h17mix(cloth,'#c2af93',.39)),boot='#514338',bootSh='#302b28',bootLt='#a28c70';
+ const poly=(c,p)=>d.poly(p,c),ln=(c,x,y,u,v,w=1)=>d.line(x,y,u,v,c,w),dot=(c,x,y)=>d.dot(x,y,c);
+ function leg(hx,hy,kx,ky,fx,fy,far=false){
+   ln(ink,hx,hy,kx,ky,5);ln(far?sh:cloth,hx,hy+1,kx,ky,3);
+   ln(far?cloth:lit,hx-1,hy,kx-1,ky-1);
+   ln(ink,kx,ky,fx,fy-1,4);ln(sh,kx,ky,fx,fy-1,2);
+   const sg=side||diag?sign:fx>=mid?1:-1;
+   poly(ink,[[fx-2,fy-2],[fx+2,fy-2],[fx+sg*3,fy],[fx+sg*3,fy+1],[fx-2,fy+1]]);
+   ln(boot,fx-1,fy-1,fx+sg*2,fy,2);dot(bootLt,fx+sg,fy-1);ln(bootSh,fx-1,fy+1,fx+sg*2,fy+1);
+ }
+ if(pose==='sit'){
+   if(side||diag){leg(mid-sign*3,35,mid+sign*4,37,mid+sign*4,41,true);leg(mid,36,mid+sign*6,39,mid+sign*6,42);}
+   else{leg(mid-2,35,mid-4,38,mid-4,42,true);leg(mid+2,35,mid+4,38,mid+4,42);}
+ }else{
+   if(side||diag){leg(mid-sign*3,37,mid+sign*1,40,mid-sign*4,42,true);leg(mid,38,mid+sign*4,41,mid-sign*1,42);}
+   else{leg(mid-2,37,mid-4,41,mid-3,42,true);leg(mid+2,37,mid+4,41,mid+3,42);}
+ }
+ return {...body,poseShift:shift,im:h17canvas(h17clean(dst)),foot:{x:24,y:44},seat:{x:24,y:36},bed:{x:24,y:28},hand:{x:body.hand?.x??29,y:Math.min(39,(body.hand?.y??30)+shift)},off:{x:body.off?.x??18,y:Math.min(39,(body.off?.y??30)+shift)},pose};
+};
+
+// Emberford XXIV — game-scale cinematic staging. The camera no longer
+// magnifies dialogue shots: human sprites use the same .5 native scale as
+// traversal, while the actual tile art, doors, trees and furniture keep scale.
+const C24SETS=new Map(),C24ARMS=new Map(),C24PROPS=new Map();
+const C24PEOPLE={
+ forester:{skin:'#c8ab8b',hair:'#685343',coat:'#4d694e',trim:'#b39a69',pants:'#5b5144',head:'bearded',cut:'jacket',prop:'',w:7},
+ sexton:{skin:'#c6b19a',hair:'#b4b1a2',coat:'#65594e',trim:'#b09b75',pants:'#4e4c4a',head:'elder',cut:'robe',prop:'',w:6},
+ caravan:{skin:'#c09b76',hair:'#503e35',coat:'#946d48',trim:'#c5a06b',pants:'#584737',head:'cap',cut:'coat',prop:'',w:7},
+ icewarden:{skin:'#ccbaa7',hair:'#8e9694',coat:'#677d86',trim:'#b6c4bd',pants:'#4d5960',head:'elder',cut:'coat',prop:'',w:8},
+ skyguard:{skin:'#cfb28f',hair:'#665a51',coat:'#657487',trim:'#ccbb93',pants:'#515461',head:'cap',cut:'coat',prop:'',w:7},
+ crystalkeeper:{skin:'#c7b1a3',hair:'#8c7c97',coat:'#70617f',trim:'#b8a4c4',pants:'#55465d',head:'hood',cut:'robe',prop:'',w:6},
+ nun:{skin:'#d3b99e',hair:'#6e625b',coat:'#646467',trim:'#b8aa8a',pants:'#51494b',head:'hood',cut:'robe',prop:'',w:6},
+ witness:{skin:'#c1a28e',hair:'#66534c',coat:'#74626e',trim:'#ab9b88',pants:'#4d4955',head:'bearded',cut:'coat',prop:'',w:6},
+ selena:{skin:'#ddbf9e',hair:'#8c5c4d',coat:'#77846c',trim:'#cbbb97',pants:'#69604e',head:'braid',cut:'robe',prop:'',w:6}
+};
+for(let [k,d] of Object.entries(C24PEOPLE)){C23ROLE[k]=k+'24';V22NPC[k+'24']=d;}
+C23ROLE.abbess=C23ROLE.nun;
+const C24ENV={
+ forest:{sky:['#859b8f','#b4b89d'],far:['#677e6c','#536c58','#435b48'],earth:['#354934','#435639','#4d6041','#596b48','#71805a'],road:['#6d6552','#8c816b','#988b74','#a49881','#b7ab8e'],pal:0},
+ village:{sky:['#9aa8a5','#d0c3a0'],far:['#81968a','#677d6d','#4e6655'],earth:['#354634','#43563b','#4d6144','#596b4b','#71815a'],road:['#6f6859','#918775','#9b917e','#a49784','#b7aa91'],pal:0},
+ capital:{sky:['#252f3c','#4f5960'],far:['#4c5c60','#435159','#354750'],earth:['#39433d','#48534a','#556055','#626d60','#758171'],road:['#5c6058','#74776a','#7f8172','#8b8b7d','#9d9a85'],pal:0},
+ swamp:{sky:['#586b65','#939b82'],far:['#536b5f','#455e55','#354f47'],earth:['#2d4135','#3b5140','#465c46','#53674b','#687c56'],road:['#55594a','#777760','#858268','#938f75','#a6a084'],pal:2},
+ desert:{sky:['#a5a18e','#ddbe90'],far:['#b5a389','#a68f72','#8e765d'],earth:['#807154','#998561','#aa9470','#b6a07c','#c9b48c'],road:['#867156','#a48b69','#b19773','#bd9f7b','#cdb18a'],pal:3},
+ ice:{sky:['#819ba7','#c0d0cc'],far:['#a1b5b8','#819ca4','#6c8b96'],earth:['#536c79','#81989e','#91a9ad','#a4bbbc','#b8c9c7'],road:['#71878d','#91a9ab','#9fb5b6','#b0c2c0','#c8d6d0'],pal:4},
+ sky:{sky:['#748fa5','#b4c7c2'],far:['#aec1c5','#91a8b1','#78939e'],earth:['#48555b','#617173','#708480','#83938b','#9da99c'],road:['#626c6e','#84918d','#92a29a','#9fa99e','#b9c3b4'],pal:6},
+ cavern:{sky:['#252939','#413b51'],far:['#3b3e50','#343548','#2b3042'],earth:['#323343','#47475a','#54536a','#63617b','#807d92'],road:['#49485a','#686779','#777489','#807d93','#aaa1b0'],pal:7}
+};
+const c24R=(g,c,x,y,w,h)=>c23q(g,c,x,y,w,h),c24P=(g,c,p)=>c23p(g,c,p),c24L=(g,c,x,y,a,b,w=1)=>c23l(g,c,x,y,a,b,w),c24O=(g,c,x,y,a,b)=>c23o(g,c,x,y,a,b);
+function c24Terrain(g,w,h,top,p,seed){const hh=Math.max(1,h-top),im=g.createImageData(w,hh),d=im.data,pal=p.earth.map(w12rgb);for(let y=0;y<hh;y++)for(let x=0;x<w;x++){let z=c23hash(x>>2,y>>2,seed),f=c22cl(2.0+Math.sin(x*.025+seed)*.52+Math.cos(y*.028-seed*.2)*.49+Math.sin((x+y)*.043)*.28+(z%17-8)*.021,0,3.98),i=Math.floor(f),a=pal[i],b=pal[i+1],j=(y*w+x)*4;for(let k=0;k<3;k++)d[j+k]=Math.round((a[k]+(b[k]-a[k])*(f-i))/3)*3;d[j+3]=255}g.putImageData(im,0,top);for(let y=top+3;y<h-3;y+=3)for(let x=3;x<w-3;x+=3){let z=c23hash(x,y,seed+7);if(z%29===0)c24R(g,p.earth[1],x,y,3,1);if(z%41===0){c24R(g,p.earth[3],x,y-1,1,2);c24R(g,p.earth[2],x-1,y,3,1)}if(z%113===0)c24R(g,p.earth[4],x,y,2,1)}}
+function c24Path(g,w,h,m,top,p,seed,wide=30){let r=c22R(seed+143);for(let y=top,j=0;y<h;j++){let hh=5+Math.floor(r()*3),ww=wide+Math.round(Math.sin((y-top)*.035)*5),mid=m+Math.round(Math.sin((y-top)*.02)*13),left=mid-ww-(j%3===0?1:0),right=mid+ww+(j%4===0?2:0);c24R(g,p.road[0],left,y,right-left+1,hh);for(let x=left-Math.floor(r()*7);x<right;){let span=7+Math.floor(r()*8),xx=Math.max(left,x),sw=Math.min(right,x+span-1)-xx;if(sw>=5){let z=c23hash(x,y,seed);if(z%31!==0)vg16stone(g,xx,y,sw,hh-1,z,p.road)}x+=span}if(j%7===0){c24R(g,p.earth[2],left,y+hh-2,3,2);c24R(g,p.earth[3],right-1,y+1,2,1)}y+=hh}}
+function c24House(g,x,feet,key,night){let im=v22house(key,10,night?'cycle':'dawn',5),f=im._foot||{x:im.width/2,y:im.height-4};g.drawImage(im,Math.round(x-f.x),Math.round(feet-f.y))}
+function c24Tree(g,p,x,y,i,kind='oak',s=1){let im=w12tree(p,kind,i%7),sp=c23Native(im,im.width*s,im.height*s);w12shadow(g,x,y,sp.width*.33,3,.18);g.drawImage(sp,Math.round(x-sp.width/2),Math.round(y-51*sp.height/im.height))}
+function c24Rock(g,p,x,y,n=0,kind='rock'){let im=w12stone(p,kind,n%7),s=.85,sp=c23Native(im,im.width*s,im.height*s);g.drawImage(sp,Math.round(x-sp.width/2),Math.round(y-sp.height+6));}
+function c24Wagon(g,x,y,side=1){let d='#493c30',m='#866647',l='#b18b5d';w12shadow(g,x,y+3,20,4,.28);for(let xx of [x-12,x+11]){c24O(g,d,xx,y-1,6,6);c24O(g,'#aa8c63',xx,y-1,4,4);c24L(g,d,xx-3,y-1,xx+3,y-1);c24L(g,d,xx,y-4,xx,y+2)}c24R(g,d,x-18,y-16,36,13);c24R(g,m,x-17,y-15,34,11);c24R(g,l,x-16,y-14,32,1);for(let k=-13;k<=13;k+=6)c24R(g,'#69523b',x+k,y-12,1,8);c24P(g,'#59564b',[[x-17,y-16],[x-13,y-25],[x+15,y-25],[x+18,y-16]]);c24P(g,'#aa9c7f',[[x-15,y-17],[x-11,y-23],[x+13,y-23],[x+16,y-17]]);c24L(g,'#ccbb96',x-11,y-23,x+13,y-23);c24L(g,'#806347',x+side*17,y-8,x+side*31,y-4,2)}
+function c24Pool(g,x,y,rx,ry,p,seed){c24O(g,p.earth[0],x,y,rx+2,ry+2);c24O(g,'#455b58',x,y,rx,ry);c24O(g,'#526e6b',x-1,y-1,Math.max(3,rx-3),Math.max(3,ry-3));for(let j=0;j<7;j++){let z=c23hash(j,seed,19),xx=x-rx*.7+(z%Math.max(1,Math.floor(rx*1.4))),yy=y-ry*.55+((z>>>8)%Math.max(1,Math.floor(ry*1.1)));c24R(g,'#627e75',xx,yy,4+z%5,1)}for(let i=0;i<5;i++){let a=i*2.39;w12plant(g,W12PAL[2],x+Math.cos(a)*(rx-2),y+Math.sin(a)*(ry+1),'reed',i)}}
+function c24Crystal(g,x,y,s=1,col='#7f80a0'){const a=(v)=>Math.round(v*s);w12shadow(g,x,y+1,10*s,3*s,.25);c24P(g,'#333344',[[x-a(8),y],[x-a(10),y-a(15)],[x-a(4),y-a(28)],[x+a(3),y-a(20)],[x+a(8),y-a(8)],[x+a(6),y]]);c24P(g,col,[[x-a(6),y-a(2)],[x-a(8),y-a(14)],[x-a(4),y-a(25)],[x+a(2),y-a(19)],[x+a(5),y-a(7)],[x+a(4),y-a(2)]]);c24P(g,'#aaa7c5',[[x-a(6),y-a(15)],[x-a(4),y-a(25)],[x+a(1),y-a(18)],[x-a(1),y-a(4)]]);c24L(g,'#cec6dc',x-a(5),y-a(16),x-a(4),y-a(24));}
+function c24Landscape(g,w,h,scene){
+ let m=Math.round(w/2),village=['dawn','cycle','chronicle','capital','capitalDawn'].includes(scene),night=scene==='capital'||scene==='cycle',key=village?(night?'capital':'village'):scene,p=C24ENV[key]||C24ENV.forest,pal=village?V22PAL:W12PAL[p.pal]||W12PAL[0],base=Math.round(h*(h>w?.26:.27)),sunX=m+Math.round(w*.22),sunY=Math.max(14,base-23),benchY=Math.round(h*.66),benchX=m+37,heroY=benchY+7,wellY=benchY-21;
+ c22Gradient(g,w,h,p.sky[0],p.sky[1]);
+ if(scene!=='cavern')c24O(g,night?'#a1b2b1':scene==='desert'?'#f0d7a3':'#e5d6b3',sunX,sunY,night?7:11,night?7:11);
+ for(let layer=0;layer<3;layer++){let pts=[[0,base+6]];for(let x=0;x<=w+7;x+=5){let y=base-18+layer*7+Math.round(Math.sin(x*.022+layer*2)*8+Math.sin(x*.069+layer*.6)*4);pts.push([x,y])}pts.push([w,base+6]);c24P(g,p.far[layer],pts)}
+ for(let i=0;i<4;i++){let x=Math.round((i+.3)*w/4),y=Math.max(8,sunY-9+(i%2)*18);if(scene!=='cavern')c24P(g,w12mix(p.sky[0],p.sky[1],.5),[[x-17,y],[x-8,y-3],[x+2,y-2],[x+10,y-5],[x+23,y],[x+16,y+2],[x-12,y+2]])}
+ if(village||scene==='forest'||scene==='ice'||scene==='swamp'){for(let i=0;i<w/11;i++){let x=i*11+3,z=c23hash(i,base,scene.length),y=base+Math.round(Math.sin(i*.48)*3),hh=8+z%9;if(village&&night&&i%5===0){c24R(g,p.far[2],x-3,y-hh-9,7,hh+9);c24P(g,p.far[1],[[x-4,y-hh-7],[x,y-hh-13],[x+4,y-hh-7]]);c24R(g,p.far[0],x-1,y-hh-4,2,3)}else{c24P(g,p.far[2],[[x-5,y],[x-6,y-hh+4],[x,y-hh],[x+6,y-hh+4],[x+6,y]]);c24L(g,p.far[1],x-3,y-hh+4,x,y-hh+1)}}}
+ 
+ c24Terrain(g,w,h,base,p,scene.length*11);
+ if(scene==='sky'){
+  // Floating stone platforms with clouds beneath, a real narrow bridge.
+  for(let sg of [-1,1]){let x=m+sg*(w*.27),y=Math.round(h*.68),rx=Math.max(35,w*.18),ry=27;c24O(g,'#4a555e',x,y+9,rx+3,ry+7);c24O(g,'#72847f',x,y,rx,ry);for(let j=0;j<5;j++)c24P(g,'#59636a',[[x-rx+j*rx*.34,y+10],[x-rx+(j+1)*rx*.34,y+10],[x-rx+(j+.5)*rx*.34,y+42]]);c24O(g,'#84948c',x,y-1,rx-5,ry-5)}
+  let deckY=Math.round(h*.68),a=Math.round(w*.10),d=Math.round(w*.89);c24R(g,'#493f35',a,deckY-8,d-a,18);for(let x=a+1;x<d-1;x+=7){c24R(g,'#9b825d',x,deckY-6,6,14);c24R(g,'#c1a780',x,deckY-6,6,1)}c24L(g,'#766c54',a,deckY-9,d,deckY-9,2);c24L(g,'#766c54',a,deckY+10,d,deckY+10,2);
+  for(let i=0;i<5;i++){let x=(i*67+23)%w,y=Math.round(h*.88)+i*4;c24O(g,'#9aafb1',x,y,22,6);c24O(g,'#b3c2bf',x-5,y-3,17,5)}
+  for(let sg of [-1,1]){let x=m+sg*65,y=Math.round(h*.58);c23Arch(g,x,y,28,42,C23P.wall,'#738e98');vg16ironLamp(g,pal,x+sg*19,y+13,true)}
+ }else if(scene==='swamp'){
+  for(let sg of [-1,1])for(let i=0;i<3;i++){let x=m+sg*(47+i*37),y=base+24+i*34;if(x>-40&&x<w+40)c24Pool(g,x,y,25+i*4,13+i*3,p,i+sg*7)}
+  c24Path(g,w,h,m,base,p,27,19);
+  for(let i=0;i<14;i++){let y=base+11+i*6,x=m-15+Math.round(Math.sin(i*.22)*3);c24R(g,'#594e3c',x,y,33,5);c24R(g,'#8a7959',x+1,y+1,31,3);c24R(g,'#b19b73',x+3,y+1,23,1)}
+  for(let i=0;i<7;i++){let sg=i%2?-1:1,x=m+sg*(43+(i>>1)*39),y=base+12+(i>>1)*31;if(x>-25&&x<w+25)c24Tree(g,pal,x,y,i,i%2?'dead':'swamp',.9)}
+  c24Wagon(g,m-64,base+19,-1);vg16crate(g,pal,m+45,base+30,11,10);
+ }else if(scene==='desert'){
+  for(let i=0;i<11;i++){let sg=i%2?-1:1,x=m+sg*(48+(i>>1)*31),y=base+15+(i>>1)*24;if(x>-20&&x<w+20){c24P(g,p.earth[2],[[x-24,y-6],[x-6,y-17],[x+13,y-10],[x+23,y],[x-17,y+3]]);c24L(g,p.earth[4],x-19,y-5,x+6,y-13);}}
+  c24Path(g,w,h,m,base,p,38,20);for(let i=0;i<3;i++)c24Wagon(g,m+(i%2?-1:1)*(41+i*24),base+17+i*10,i%2?-1:1);
+  for(let i=0;i<3;i++){let x=m+(i%2?-1:1)*(75+i*26),y=base+22+i*23;if(x<8||x>w-8)continue;c24P(g,'#6f614d',[[x-18,y],[x-5,y-25],[x+15,y-26],[x+23,y]]);c24P(g,'#a28b67',[[x-16,y-1],[x-4,y-23],[x+13,y-24],[x+20,y-1]]);c24L(g,'#dfc59a',x-3,y-23,x+13,y-24);c24P(g,'#51453a',[[x-4,y],[x+1,y-16],[x+8,y]])}
+  for(let sg of [-1,1]){let x=m+sg*62,y=base+37;vg16crate(g,pal,x-6,y,14,12);vg16barrel(g,pal,x+9,y+3,12,16)}
+ }else if(scene==='ice'){
+  // Frozen water sheet, snow-packed banks, cold ruin and torch.
+  for(let y=base;y<h;y+=9){let x=m-70+Math.round(Math.sin(y*.025)*8);c24R(g,'#78969f',x,y,25,9);c24L(g,'#a9c2c5',x+5,y+2,x+19,y+2);if(y%3===0)c24L(g,'#66878f',x+5,y+3,x+13,y+7)}c24Path(g,w,h,m,base,p,41,23);
+  for(let i=0;i<8;i++){let sg=i%2?-1:1,x=m+sg*(58+(i>>1)*41),y=base+20+(i>>1)*31;if(x>-23&&x<w+23)c24Tree(g,pal,x,y,i,'snow',.92)}
+  c23Arch(g,m+37,base+31,31,43,C23P.wall,'#a7c7cf');for(let i=0;i<4;i++)c24Crystal(g,m+(i%2?-1:1)*(34+i*22),base+32+i*5,.66,'#9aafb6');vg16ironLamp(g,pal,m-43,base+39,false);
+ }else if(scene==='cavern'){
+  // Crystal seams emerge from the cavern floor at varied depths; no copied
+  // protagonists as a reflection. A real narrow stone path has low contrast.
+  c24Path(g,w,h,m,base,p,73,24);for(let i=0;i<11;i++){let sg=i%2?-1:1,x=m+sg*(41+(i>>1)*31),y=base+10+(i>>1)*12;if(x>-10&&x<w+10){c24Crystal(g,x,y,.8+(i%3)*.10,i%3?'#777a9d':'#8d7395');c24Crystal(g,x+8,y+5,.55,'#8e8aad')}}for(let sg of [-1,1]){let x=m+sg*54,y=heroY-28;c23Col(g,x,Math.max(4,base-25),y,13,C23P.wall);vg16ironLamp(g,pal,x+sg*12,y+10,true)}
+ }else{
+  c24Path(g,w,h,m,base,p,scene.length*9,scene==='forest'?22:25);
+  let obs=[];if(village){const ks=['smith','inn','healer','trader','cottage0','cottage2'];for(let i=0;i<4;i++){let sg=i%2?-1:1,z=i>>1,x=m+sg*(z===0?79:142),y=base+Math.round((z===0?.37:.64)*(h-base));if(x>-40&&x<w+40)obs.push({x,y,key:ks[i]})}if(w>330){obs.push({x:m-194,y:base+90,key:ks[4]},{x:m+198,y:base+97,key:ks[5]})}}
+  for(let i=0;i<9;i++){let sg=i%2?-1:1,z=i>>1,x=m+sg*((village?126:43)+z*34),y=base+12+z*Math.max(24,Math.round((h-base)*.16));if(x>-26&&x<w+26){if(!village&&y>h*.55&&y<h*.83)y=Math.round(base+9+(z%3)*12);obs.push({x,y,tree:i})}}
+  obs.sort((a,b)=>a.y-b.y);for(let o of obs)if(o.key){c24House(g,o.x,o.y,o.key,night);vg16crate(g,pal,o.x-23,o.y+5,10,9);vg16pot(g,pal,o.x+19,o.y+4,o.x|0,true)}else c24Tree(g,pal,o.x,o.y,o.tree,o.tree%4===0?'pine':'oak');
+  if(village){if(scene!=='capital'&&scene!=='capitalDawn'){v22well(g,pal,m-39,wellY,10,night?'cycle':'dawn');vg16bench(g,benchX-21,benchY,42);vg16flowers(g,pal,benchX+15,benchY+10,20,9,5);vg16pot(g,pal,m-32,wellY+12,3,true)}else{c23Arch(g,m,base+22,36,46,C23P.wall,'#566268');c24O(g,'#4a433a',m,base-21,9,7);c24R(g,'#9c8156',m-2,base-28,4,8);c24R(g,'#cbb17c',m-4,base-23,8,2)}for(let sg of [-1,1]){let x=m+sg*46,y=base+36;vg16ironLamp(g,pal,x,y,true)}}
+  else{if(scene==='refugeCamp'){for(let sg of [-1,1]){let x=m+sg*Math.min(75,Math.round(w*.29)),y=base+33;c24P(g,'#55483b',[[x-17,y],[x,y-24],[x+17,y]]);c24P(g,'#ada180',[[x-15,y-1],[x,y-22],[x+15,y-1]]);c24P(g,'#51453a',[[x-4,y],[x,y-13],[x+4,y]]);vg16crate(g,pal,x+19,y,12,10)}}else c24Wagon(g,m-35,base+35,-1);for(let i=0;i<4;i++)w12plant(g,pal,m+(i%2?-1:1)*(25+i*5),heroY+i*7,'fern',i);c24Rock(g,pal,m+33,base+33,3);vg16crate(g,pal,m+45,base+34,12,10)}
+ }
+ // Finished foreground: foliage, narrow fences, natural stones and restrained
+ // flowers continue behind the cast. Never a single giant flat background.
+ for(let i=0;i<31;i++){let z=c23hash(i,base,scene.length),x=z%w,y=base+((z>>>9)%Math.max(1,h-base));if(Math.abs(x-m)>41){if(scene==='desert'){if(i%4===0)c24Rock(g,pal,x,y,i);else c24R(g,p.earth[3],x,y,3,1)}else if(scene==='ice'){if(i%6===0)c24O(g,'#b8c9c7',x,y,5,2)}else if(scene==='cavern'){if(i%6===0)c24Crystal(g,x,y,.45,'#8485a4');else c24R(g,p.earth[3],x,y,2,1)}else if(scene==='sky'){if(i%5===0)c24O(g,'#93a9a9',x,y,7,2)}else{w12plant(g,pal,x,y,i%4===0?'flower':scene==='swamp'?'reed':'grass',i%4);if(i%7===0)w12bush(g,pal,x,y,.75,i%3)}}}
+ if(village||scene==='forest')for(let sg of [-1,1]){let x=m+sg*Math.min(79,Math.round(w*.36)),y=Math.min(h-15,benchY+55);vg16flowers(g,pal,x-14,y,28,12,9+sg);w12bush(g,pal,x+sg*8,y+5,1,2);if(village&&x>30&&x<w-30){for(let j=0;j<4;j++)c24R(g,'#6c583e',x-18+j*10,y+4,2,13);c24L(g,'#8b7250',x-18,y+8,x+14,y+8,2);c24L(g,'#af9063',x-18,y+7,x+14,y+7)}}
+ return{mid:m,base,heroY,benchX,benchY,wellY,sunX,sunY};
+}
+// Fixed native scale for all panoramic sets. Smaller support surfaces match
+// the human sprite's feet/hips (body ≈17 world pixels, door ≥20 pixels).
+c23Bed=function(g,x,y,blanket='#7b6377'){vg16bed(g,x-17,y-11,34,16,blanket);c24R(g,'#513d32',x-19,y-14,4,23);c24R(g,'#a08060',x-18,y-13,1,21);c24R(g,'#513d32',x+16,y-14,4,23);c24R(g,'#a08060',x+17,y-13,1,21);for(let i=0;i<11;i+=4)c24L(g,w12mix(blanket,'#d1bdb5',.25),x+2+i,y-7,x+3+i,y-1)};
+function c24Indoor(g,w,h,scene,variant){
+ const m=Math.round(w/2),base=Math.round(h*.46),wall=scene==='lazar'?['#33393a','#4c5753','#64706a','#717771','#91978a']:scene==='monastery'?['#292f32','#415053','#4e6060','#62706b','#838d80']:scene==='observatory'?['#232733','#373e50','#444d60','#50586b','#777d8e']:scene==='forge'?['#2b292a','#4a403a','#625247','#6d5b50','#8d735e']:C23P.wall;
+ c23q(g,wall[0],0,0,w,h);c23Brick(g,0,0,w,base+8,wall,23);c23Floor(g,w,h,base+5,scene==='lazar'?['#323735','#4d5953','#5c655c','#657167','#879083']:C23P.floor,scene.length*19);
+ const top=Math.max(5,Math.round(base*.10)),windows=Math.max(2,Math.floor(w/108));for(let i=0;i<windows;i++){let x=Math.round((i+.5)*w/windows);if(Math.abs(x-m)<30)x+=i<windows/2?-34:34;c23Arch(g,x,base-7,35,Math.min(base-10,Math.max(58,Math.round(base*.79))),wall,scene==='observatory'?'#424e77':scene==='lazar'?'#687c74':'#586576');}
+ for(let x=m-90;x>=-15;x-=95)c23Col(g,x,top-4,base+22,15,wall);for(let x=m+90;x<=w+10;x+=95)c23Col(g,x,top-4,base+22,15,wall);
+ let bedY=base+39,benchY=Math.min(h-32,base+57),seatY=base+15,heroY=Math.min(h-25,base+70),kingY=base+23;
+ // A deep, shaded masonry cornice and timber arch supports at the actual room boundary.
+ c23q(g,wall[0],0,base-3,w,4);c23q(g,wall[3],0,base-4,w,1);for(let x=14;x<w-10;x+=58){c23q(g,wall[0],x-2,0,4,Math.max(8,top));c23q(g,wall[2],x-1,0,1,Math.max(8,top));}
+ if(scene!=='palace'&&h-base>75){vg16rug(g,m-38,base+42,76,Math.max(24,Math.min(86,h-base-53)),scene==='observatory'?'#4b5364':scene==='monastery'?'#52615b':'#67625a','#9a8b72');}
+ for(let sg of [-1,1]){let x=m+sg*Math.min(113,Math.round(w*.43)),fy=Math.min(h-9,base+120);if(x>10&&x<w-10){vg16crate(g,V22PAL,x-8,fy,15,12);vg16barrel(g,V22PAL,x+9,fy+2,11,15);}}
+ if(scene==='palace'){
+  // Royal bedroom and final audience hall are separate layouts, never a bed
+  // with the dead child behind the player's final decision.
+  if(variant==='bedroom'){c23Tapestry(g,m-18,Math.max(top+2,base-113),36,Math.min(83,Math.max(43,base-27)),'#67515f');vg16rug(g,m-58,base+8,116,Math.max(35,Math.min(h-base-15,108)),'#69535a','#9b846c');c23Bed(g,m+26,bedY,'#8d7286');vg16table(g,m-52,base+18,24,17,'wood');c23q(g,'#d2be99',m-48,base+17,10,5);vg16shelf(g,Math.max(2,m-86),base-33,25,32,'alchemy');c23Curtain(g,m-66,Math.max(4,base-68),20,62,'#725660');c23Curtain(g,m+47,Math.max(4,base-68),20,62,'#725660');c23Chest(g,m+44,bedY+20,22);vg16pot(g,V22PAL,m-48,bedY+11,3,true);vg16bottle(g,m-47,base+15,'#96a39d',3);c23q(g,'#cdbb98',m-43,base+15,2,4);kingY=bedY+5;heroY=bedY+20}
+  else{c23Tapestry(g,m-72,Math.max(top+2,base-101),30,Math.min(79,Math.max(46,base-17)));c23Tapestry(g,m+42,Math.max(top+2,base-101),30,Math.min(79,Math.max(46,base-17)));c23p(g,'#342b32',[[m-30,base],[m+30,base],[m+67,h],[m-67,h]]);c23p(g,'#69444c',[[m-27,base+1],[m+27,base+1],[m+62,h],[m-62,h]]);c23l(g,'#a27e60',m-25,base+2,m-60,h,2);c23l(g,'#a27e60',m+25,base+2,m+60,h,2);for(let yy=base+12;yy<h;yy+=14){let i=Math.min(25,(yy-base)*.4);c23p(g,'#82505a',[[m,yy-3],[m+i,yy+1],[m,yy+5],[m-i,yy+1]])}c23Throne(g,m,base+20);seatY=base+20;kingY=base+36;heroY=Math.min(h-20,base+67);c23Curtain(g,m-96,Math.max(3,base-70),26,64);c23Curtain(g,m+70,Math.max(3,base-70),26,64);for(let sg of [-1,1]){c23Chest(g,m+sg*65-10,base+44,23);vg16ironLamp(g,V22PAL,m+sg*56,base+52,false);c23q(g,'#b5a27c',m+sg*61,base+38,5,4);} }
+  for(const sg of [-1,1]){let x=m+sg*(variant==='bedroom'?65:42),y=base+24;vg16ironLamp(g,V22PAL,x,y,true);c22Glow(g,x,y-20,23,'#de9d63',.13)}
+ }else if(scene==='monastery'||scene==='crypt'){
+  c23p(g,'#343c39',[[m-45,base+17],[m+45,base+17],[m+45,base+69],[m-45,base+69]]);for(let i=0;i<5;i++){let y=base+20+i*9;c23q(g,'#465650',m-43,y,86,1)}
+  for(let sg of [-1,1])for(let i=0;i<3;i++){let x=m+sg*(64+i*30);if(x<12||x>w-12)continue;vg16bench(g,x-14,base+15+i*5,28)}
+  c23q(g,'#292b2d',m-22,base-21,44,26);c23q(g,'#756e5b',m-20,base-19,40,22);c23q(g,'#b5a68b',m-19,base-20,38,2);c23q(g,'#444a43',m-13,base-13,26,10);c23o(g,'#b19461',m,base-18,8,7);c23q(g,'#d7bf8f',m-2,base-23,2,7);for(let x=m-15;x<m+16;x+=10)c23q(g,'#d2b47b',x,base-5,2,4);c23Altar(g,m,base+12,42);if(scene==='crypt'){for(let sg of [-1,1]){c23Sarcophagus(g,m+sg*80,base+22);c23Sarcophagus(g,m+sg*126,base+43);vg16ironLamp(g,V22PAL,m+sg*30,base+33,true)}}else{c23Tapestry(g,m-42,Math.max(top+2,base-60),22,48,'#6a6251');c23Tapestry(g,m+20,Math.max(top+2,base-60),22,48,'#6a6251');for(let sg of [-1,1]){vg16shelf(g,m+sg*51-12,base-28,24,27,'books');c23Altar(g,m+sg*57,base+31,24)}}
+ }else if(scene==='lazar'||scene==='refuge'){
+  for(let i=0;i<4;i++){let x=m+(i%2?-1:1)*(35+Math.floor(i/2)*58),y=base+25+Math.floor(i/2)*30;if(x>20&&x<w-20)c23Bed(g,x,y,i%2?'#7b867d':'#827b69')}
+  vg16table(g,m-15,base+7,30,17,'alchemy');for(let i=0;i<6;i++)vg16bottle(g,m-13+i*5,base+5,['#698c85','#95a97c','#ba886f'][i%3],i);vg16shelf(g,Math.max(3,m-86),base-40,25,36,'alchemy');vg16shelf(g,Math.min(w-28,m+61),base-40,25,36,'alchemy');c23Screen(g,m-67,base+41,25,31);c23Screen(g,m+54,base+40,25,31);c23Chest(g,m-50,base+67,20);vg16table(g,m+35,base+58,18,12,'alchemy');for(let j=0;j<4;j++)vg16bottle(g,m+37+j*4,base+57,['#90a8a0','#b6c591','#8ca8a3','#ad8370'][j],j);
+ }else if(scene==='observatory'){
+  // An optical instrument, star-chart desks and a brass meridian set.
+  c23o(g,'#2a303d',m,base+15,32,15);c23o(g,'#706c61',m,base+12,30,14);c23o(g,'#424b59',m,base+10,26,11);c23o(g,'#82774f',m,base+10,16,6);c23o(g,'#4b5665',m,base+10,14,5);
+  c23l(g,'#564e40',m-13,base+10,m+5,base-33,5);c23l(g,'#ac9464',m-12,base+8,m+5,base-33,2);c23l(g,'#312f39',m+5,base-30,m+32,base-53,13);c23l(g,'#a28c62',m+4,base-32,m+31,base-54,9);c23l(g,'#d6bf89',m+5,base-34,m+30,base-56,2);c23o(g,'#313b4b',m+31,base-54,5,7);c23o(g,'#7292a1',m+31,base-55,3,5);
+  c23Gear(g,m-43,base+2,10);c23Gear(g,m-29,base-12,7);c23Gear(g,m+34,base+2,9);for(let i=-56;i<=56;i+=8){c23q(g,'#9a8055',m+i,base+15,2,8);c23q(g,'#b09a6b',m+i,base+14,3,1)}c23l(g,'#897857',m-56,base+15,m+56,base+15,2);for(let sg of [-1,1]){let x=m+sg*55;vg16table(g,x-11,base+22,22,14,'wood');c23q(g,'#b5a589',x-7,base+20,14,9);c23l(g,'#635a4d',x-5,base+23,x+4,base+25);c23q(g,'#776c58',x+2,base+22,2,2)}
+ }else if(scene==='forge'){
+  vg16forge(g,m-28,base-25,56,36,false);vg16anvil(g,m-14,base+24,28,12);vg16crate(g,V22PAL,m+40,base+25,17,15);vg16barrel(g,V22PAL,m-52,base+30,13,16);c23Chest(g,m-56,base+51,23);c23q(g,'#2b2b2b',m-53,base+42,17,5);for(let i=0;i<6;i++)c23o(g,['#514b43','#3b3a36','#726353'][i%3],m-51+i*3,base+44-i%2,2,2);c23q(g,'#514239',m+39,base-35,25,29);for(let j=0;j<4;j++){let x=m+43+j*5;c23l(g,'#96938e',x,base-30,x,base-10,2);c23q(g,'#c3b7a0',x-1,base-30,3+(j%2),3);c23q(g,'#6b4c37',x,base-17,2,7);}c23q(g,'#8d7659',m+40,base-35,23,2);
+ }else{vg16table(g,m-14,base+17,28,16,'wood');vg16shelf(g,m-56,base-35,27,34,'books');vg16bench(g,m+27,base+35,32)}
+ // Footing cracks, chips, tools and dry leaves are placed just once and kept
+ // subdued so the eye follows the characters rather than raster noise.
+ for(let j=0;j<20;j++){let a=c23hash(j,scene.length,23),x=a%Math.max(1,w-4),y=base+8+((a>>>9)%Math.max(1,h-base-12));if(Math.abs(x-m)>48)c23q(g,wall[1],x,y,2+(a%3),1)}
+ return{mid:m,base,heroY,kingY,bedY,benchY,seatY};
+}
+
+function c24Set(scene,variant){let key=[scene,variant,W,H].join('|');if(C24SETS.has(key))return C24SETS.get(key);let [im,g]=w12canvas(W,H),a=['capital','capitalDawn','forest','dawn','cycle','chronicle','swamp','desert','ice','sky','cavern','refugeCamp'].includes(scene)?c24Landscape(g,W,H,scene):scene==='memory'||scene==='abyss'?c23Void(g,W,H,scene):c24Indoor(g,W,H,scene,variant),o={...a,im};C24SETS.set(key,o);if(C24SETS.size>15)C24SETS.delete(C24SETS.keys().next().value);return o;}
+function c24PropArt(k){if(C24PROPS.has(k))return C24PROPS.get(k);let [im,g]=w12canvas(32,32),x=16,y=16;const q=(c,a,b,w,h)=>c24R(g,c,x+a,y+b,w,h),l=(c,a,b,d,e,w=1)=>c24L(g,c,x+a,y+b,x+d,y+e,w),o=(c,a,b,rx,ry)=>c24O(g,c,x+a,y+b,rx,ry),p=(c,a)=>c24P(g,c,a.map(z=>[x+z[0],y+z[1]]));
+ switch(k){
+  case'hammer':l('#45352e',-5,6,6,-6,3);l('#b38a58',-4,5,5,-5,1);p('#48484b',[[1,-8],[6,-12],[10,-7],[6,-3]]);p('#a6a4a0',[[2,-8],[6,-11],[9,-7],[6,-4]]);l('#e2d9c7',3,-8,6,-10);break;
+  case'shovel':l('#584432',-4,8,4,-7,3);l('#ae8558',-3,7,5,-7);p('#45494b',[[2,-9],[6,-13],[11,-9],[8,-4],[4,-5]]);p('#9fa6a3',[[4,-9],[6,-11],[9,-9],[7,-5],[5,-6]]);break;
+  case'spear':case'staff':case'torch':l('#46352c',-4,12,4,-11,3);l('#a48654',-3,11,4,-10);if(k==='spear'){p('#66676a',[[3,-9],[5,-15],[8,-15],[8,-8],[5,-6]]);q('#d9dbcf',5,-14,2,4)}else if(k==='torch'){p('#9f5938',[[2,-10],[1,-15],[4,-17],[7,-12],[6,-8]]);p('#efba6f',[[3,-10],[3,-14],[5,-12],[5,-9]])}else{o('#a08a69',5,-12,3,3);o('#d2b88b',5,-13,1,1)}break;
+  case'seed':o('#69563b',1,0,3,4);o('#bc9c66',0,-1,2,2);l('#75824f',1,-2,3,-6);q('#9aa06a',3,-6,3,2);break;
+  case'vial':q('#774d46',-2,-7,4,3);p('#394b4b',[[-2,-4],[-5,0],[-5,5],[5,5],[5,0],[2,-4]]);p('#839b94',[[-1,-3],[-3,0],[-3,3],[3,3],[3,0],[1,-3]]);q('#9bc394',-2,1,5,2);q('#d4e5d6',-2,-1,1,3);break;
+  case'bell':p('#584633',[[-5,3],[-3,-5],[-1,-7],[2,-7],[4,-4],[6,3]]);p('#b59b63',[[-4,2],[-2,-5],[2,-5],[3,-2],[5,2]]);q('#dfc993',-2,-4,1,4);q('#493c2d',-5,3,11,2);q('#b49d67',0,4,2,2);break;
+  case'compass':o('#56483c',0,0,7,6);o('#c2a876',0,-1,5,4);o('#706858',0,0,3,3);l('#d1c6a9',-1,2,2,-3,2);l('#b65f50',1,-1,2,-3);break;
+  case'rope':for(let i=0;i<4;i++){o('#644d34',i%2,i-2,6,4);o('#b49762',i%2,i-2,4,2);o('#554331',i%2,i-2,2,1)}l('#cbb07a',3,2,7,6,2);break;
+  case'bread':o('#785034',0,1,6,4);o('#bc8f55',0,0,5,3);l('#e4bf79',-3,-1,-1,1);l('#e4bf79',0,-2,2,0);break;
+  case'blanket':p('#655861',[[-6,-4],[4,-5],[7,-1],[6,5],[-6,5]]);p('#9e8a91',[[-5,-3],[3,-4],[5,-1],[4,4],[-5,4]]);l('#d1bdb4',-4,-2,4,-3);l('#74616d',-2,-2,-2,3);break;
+  case'crystal':p('#414050',[[-4,4],[-6,-4],[0,-11],[5,-3],[5,4]]);p('#9496b3',[[-3,3],[-4,-3],[0,-9],[3,-3],[3,3]]);p('#d1cee1',[[-3,-3],[0,-9],[1,-2],[0,2]]);break;
+  default:c23Prop(g,k,x,y);
+ }
+ let sp=c23Native(im,16,16);C24PROPS.set(k,sp);return sp;
+}
+function c24Held(g,k,hx,hy){const im=c24PropArt(k);g.drawImage(im,Math.round(hx-im.width/2),Math.round(hy-im.height/2));}
+const C24ACTIONS=new Set(['work','write','pray','carry','strike','gesture']);
+const C24MOTION={work:[[0,-3],[2,-8],[6,2],[4,0]],write:[[2,1],[4,0],[3,0],[2,1]],pray:[[0,-3],[1,-4],[0,-4],[-1,-3]],carry:[[5,-1],[5,0],[4,-1],[5,0]],strike:[[1,-4],[0,-6],[8,-1],[5,1]],gesture:[[0,-2],[4,-4],[6,-2],[2,-1]]};
+function c24ArmBody(role,row,pose,action,frame){let b=c23Pose(role,row,pose,0);if(!b||!C24ACTIONS.has(action)||pose==='lie')return b;let sig=[role,row,pose,action,frame,role==='hero'?P?.cl:0,role==='hero'?P?.ar?.n:'',role==='hero'?P?.ar?.c:'',role==='hero'?P?.ar?.gear15?.id:''].join('|');if(C24ARMS.has(sig))return C24ARMS.get(sig);
+ const im=b.im,w=im.width,h=im.height,[out,g]=w12canvas(w,h),sign=[1,2,7].includes(row)?-1:1,center=b.foot.x,old=b.hand||{x:center+sign*7,y:b.foot.y-12},p=b.armPalette||{outline:'#2c2728',shadow:'#66574b',main:'#9a846e',light:'#b99e82',glove:'#b28c67'},dx=C24MOTION[action][frame%4][0],dy=C24MOTION[action][frame%4][1],sh=b.shoulder||{x:center+sign*5,y:b.foot.y-17},shift=b.poseShift||0,sx=Math.round(Math.max(3,Math.min(w-4,sh.x))),sy=Math.round(Math.max(3,Math.min(h-6,sh.y+shift))),hx=Math.round(Math.max(3,Math.min(w-4,old.x+sign*dx))),hy=Math.round(Math.max(4,Math.min(h-5,old.y+dy))),ex=Math.round((sx+hx)/2+sign*2),ey=Math.round((sy+hy)/2+2);
+ g.drawImage(im,0,0);
+ // The native hero/NPC bare-arm mask removes only the moving near sleeve
+ // pixels, preserving the original head, hair and torso. It never warps the
+ // character. Seated forks use adjusted bare-mask coordinates.
+ if(b.bare&&b.bare.width===w&&b.bare.height===h){let d=g.getImageData(0,0,w,h),bare=b.bare.getContext('2d').getImageData(0,0,w,h).data;for(let yy=Math.max(sy-1,0);yy<Math.min(h,old.y+4);yy++)for(let xx=0;xx<w;xx++){let by=yy-shift;if(by<0||by>=h)continue;if((xx-center)*sign<3||([2,3,5].includes(row)&&Math.abs(xx-center)<6))continue;let i=(yy*w+xx)*4,j=(by*w+xx)*4;if(d.data[i+3]&&bare[j+3]===0&&Math.abs(xx-old.x)<13){d.data[i]=d.data[i+1]=d.data[i+2]=d.data[i+3]=0}}g.putImageData(d,0,0)}
+ c24L(g,p.outline||'#2c2728',sx,sy,ex,ey,5);c24L(g,p.outline||'#2c2728',ex,ey,hx,hy,5);c24L(g,p.shadow||'#5e5147',sx,sy,ex,ey,3);c24L(g,p.main||'#8a7966',ex,ey,hx,hy,3);c24L(g,p.light||'#b7a38b',sx,sy-1,ex,ey-1,1);c24O(g,p.outline||'#292727',hx,hy,2,2);c24O(g,p.glove||p.main||'#b39172',hx,hy,1,1);
+ let r={...b,im:out,hand:{x:hx,y:hy}};if(C24ARMS.size>=280)C24ARMS.delete(C24ARMS.keys().next().value);C24ARMS.set(sig,r);return r;
+}
+function c24Norm(q){return Array.isArray(q)&&q.length>=2&&q.every(Number.isFinite)?[Math.round(q[0]*W),Math.round(q[1]*H)]:null}
+function c24Timed(a,p,clock){let start=Number.isFinite(a.start)?c22cl(a.start,0,.98):0,end=Number.isFinite(a.end)?c22cl(a.end,start+.02,1):1,pr=c22cl((p-start)/(end-start),0,1),move=pr>0&&pr<1,x=a.x,y=a.y,dir=a.row??4,pose=a.pose||'idle',act=a.action;
+ let path=Array.isArray(a.path)&&a.path.length>1?a.path:a.from&&a.to?[a.from,a.to]:null;if(path){let lengths=[],total=0;for(let i=1;i<path.length;i++){let d=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);lengths.push(d);total+=d}let n=c22ease(pr)*total,index=0;while(index<lengths.length-1&&n>lengths[index]){n-=lengths[index];index++}let from=path[index],to=path[index+1],q=lengths[index]>0?n/lengths[index]:1;x=c22mix(from[0],to[0],q);y=c22mix(from[1],to[1],q);if(move&&Math.hypot(to[0]-from[0],to[1]-from[1])>1&&a.autoFace!==false)dir=direction19(to[0]-from[0],to[1]-from[1],false,1);if(move&&!['kneel','lie','sit','rise','fall'].includes(pose)&&!C24ACTIONS.has(pose))pose='walk';if(pr>=1)pose=a.endPose||((pose==='walk')?'idle':pose)}
+ if(pose==='rise')pose=pr<.25?'lie':pr<.62?'kneel':'idle';if(pose==='fall')pose=pr<.32?'idle':pr<.65?'kneel':'lie';if(C24ACTIONS.has(pose)){act=pose;pose=a.anchor==='seat'?'sit':'idle'}if(pr>=1&&a.endPose)pose=a.endPose;let opacity=c22cl(a.opacity??1,0,1);if(a.fade)opacity*=1-c22ease(pr);
+ return{...a,x:Math.round(c22cl(x,7,W-7)),y:Math.round(c22cl(y,19,H-9)),row:dir,pose,action:act,progress:pr,opacity,clock};}
+function c24Cast(c,art,scene,variant){let s=c.shot;if(!Array.isArray(s.cast))return c23Cast(c,art,scene,variant);let arr=[],seen=new Set();for(let q of s.cast){if(!q||!Object.prototype.hasOwnProperty.call(C23ROLE,q.role))continue;let k=q.role==='hero'?'hero':q.id||q.role;if(seen.has(k))continue;seen.add(k);let x=Number(q.x),y=Number(q.y),a={...q,id:k,x:Number.isFinite(x)?Math.round(x*W):art.mid,y:Number.isFinite(y)?Math.round(y*H):art.heroY,from:c24Norm(q.from),to:c24Norm(q.to),path:Array.isArray(q.path)?q.path.map(c24Norm).filter(Boolean):null};
+ if(scene==='palace'&&variant==='bedroom'&&q.role==='adela'&&q.pose==='lie'){a.x=art.mid+26;a.y=art.bedY-5;a.anchor='bed';a.noShadow=true;a.from=a.to=a.path=null}
+ if(scene==='palace'&&variant==='bedroom'&&q.role==='king'&&s.action==='daughter'){a.x=art.mid-6;a.y=art.bedY+6;a.row=6;a.from=a.to=a.path=null}
+ if(scene==='palace'&&variant==='throne'&&q.pose==='sit'){a.x=art.mid;a.y=art.seatY-13;a.anchor='seat';a.noShadow=true;a.from=a.to=a.path=null;if(q.role==='king'||s.speaker==='Новый король')a.crown=true;a.prop=null}
+ if((scene==='lazar'||scene==='refuge')&&q.pose==='lie'){a.x=art.mid+35;a.y=art.base+20;a.anchor='bed';a.noShadow=true;a.from=a.to=a.path=null}
+ if(['dawn','cycle','chronicle'].includes(scene)&&q.pose==='sit'&&q.role==='mira'){a.x=art.benchX+12;a.y=art.benchY-4;a.anchor='seat';a.noShadow=true;a.from=a.to=a.path=null}
+ if(q.pose==='sit'&&!a.anchor){a.anchor='seat';a.support='stool';a.noShadow=true}if(q.pose==='write'&&!a.anchor){a.anchor='seat';a.support='stool';a.noShadow=true}
+ if(scene==='forge'&&q.role==='garran'&&!a.path?.length){a.x=art.mid-16;a.y=art.base+43}if(scene==='forge'&&q.role==='oren'&&!a.path?.length){a.x=art.mid+30;a.y=art.base+46}if(scene==='sky'){let dy=v=>Math.round(H*.68+(v/H-.68)*25);a.y=dy(a.y);if(a.from)a.from[1]=dy(a.from[1]);if(a.to)a.to[1]=dy(a.to[1]);if(a.path)a.path=a.path.map(z=>[z[0],dy(z[1])])}if(s.action==='departure'&&q.role==='mira')a.fade=true;arr.push(a)}return arr;
+}
+// All character actions are real pose frames, not translated standing images.
+// A human stays ~17px tall in a 20px doorway, and every hand prop is anchored.
+c23DrawActor=function(g,a,clock,progress,world=false){if(!a||a.hide||!Object.prototype.hasOwnProperty.call(C23ROLE,a.role))return;let q=c24Timed(a,progress,clock),role=q.role,pose=q.pose,row=q.row,act=q.action,frame=pose==='walk'?Math.floor(clock*6.5)%4:Math.floor(clock*(act==='work'?5.8:4.7))%4,b=C24ACTIONS.has(act)?c24ArmBody(role,row,pose,act,frame):c23Pose(role,row,pose,frame);if(!b)return;
+ let scale=.5,im=c23Native(b.im,b.im.width*scale,b.im.height*scale),anchor=q.anchor==='seat'?(b.seat||{x:b.foot.x,y:b.foot.y-7}):q.anchor==='bed'?(b.bed||{x:b.foot.x,y:b.foot.y-5}):b.foot,fx=Math.round(anchor.x*im.width/b.im.width),fy=Math.round(anchor.y*im.height/b.im.height),x=q.x,y=q.y,alpha=q.opacity;if(alpha<=.001)return;
+ // A world actor uses world coordinates directly rather than viewport clamp.
+ if(world){x=Math.round(a.x);y=Math.round(a.y)}
+ g.save();g.globalAlpha=alpha;if(!b.lay&&!a.noShadow)c24O(g,'rgba(19,22,25,.32)',x,y,4,1.5);g.drawImage(im,x-fx,y-fy);
+ if(a.crown&&role!=='king'){let top=role==='hero'?10:5,delta=pose==='sit'?5:pose==='kneel'?7:0;c24Held(g,'crown',x,y-fy+Math.round((top+delta-3)*scale))}
+ if(a.prop&&!(role==='king'&&a.prop==='crown')){let hand=b.hand||{x:b.foot.x+5,y:b.foot.y-11},hx=x-fx+Math.round(hand.x*im.width/b.im.width),hy=y-fy+Math.round(hand.y*im.height/b.im.height);c24Held(g,a.prop,hx,hy)}g.restore();
+};
+function c24ActionFx(g,c,art,scene,cast){let s=c.shot,act=s.action||'',p=c22cl(c.time/c.seconds,0,1),t=c.time,m=art.mid,b=art.base,a=cast.find(q=>q.action==='work'||q.pose==='work'||q.pose==='write'||q.prop==='vial'||q.prop==='hammer')||cast[0],x=a?.x??m,y=a?.y??art.heroY;
+ // All effects are localized and low contrast. No camera scale animation,
+ // no fullscreen strobing, no random noise tied to display frame rate.
+ if(act==='mixture'||act==='forge'||act==='work'){let co=act==='mixture'?'#9ab7a1':'#d7aa74';for(let i=0;i<6;i++){let z=((i*.17+t*.32)%1),xx=x+5+Math.round(Math.sin(i*2.39)*(3+z*4)),yy=y-9-Math.round(z*10);g.save();g.globalAlpha=.35*(1-z);c24R(g,co,xx,yy,1,1);g.restore()}}
+ else if(act==='flood'||act==='crossing'){let co='#789a99';for(let i=0;i<4;i++){let q=((p+i*.21)%1),xx=m-25+q*50,yy=b+27+i*9;g.save();g.globalAlpha=.21;c24L(g,co,xx,yy,xx+9,yy,1);g.restore()}}
+ else if(act==='freeze'||act==='collapse'){for(let i=0;i<8;i++){let z=((i*.13+t*.15)%1),xx=m+Math.cos(i*2.39)*(22+z*10),yy=b+25+Math.sin(i*2.39)*9+z*10;g.save();g.globalAlpha=.23;c24R(g,act==='freeze'?'#c3d6d1':'#b0a38b',xx,yy,2,1);g.restore()}}
+ else if(act==='reflection'){for(let i=0;i<3;i++){let xx=m-40+i*40,yy=b+19+Math.round(4*Math.sin(t*.8+i));g.save();g.globalAlpha=.14;c24L(g,'#b7b2cf',xx-9,yy-2,xx+9,yy+1,1);g.restore()}}
+ else if(act==='clock'){let a0=Math.floor(t*4)*Math.PI/8,xx=m,yy=b+10;c24L(g,'#d2b980',xx,yy,xx+Math.round(Math.cos(a0)*8),yy+Math.round(Math.sin(a0)*4),1);c24R(g,'#bc9c67',xx,yy,1,1)}
+ else if(act==='bell'){let dx=[-1,0,1,0][Math.floor(t*2)%4];if(scene==='monastery'){c24R(g,'#c7aa72',m+dx,b-8,2,2)}}
+ if(['dawn','cycle','chronicle'].includes(scene)&&s.action==='departure'){let q=c22ease(p);for(let i=0;i<5;i++){g.save();g.globalAlpha=.25*(1-q);c24R(g,'#d9bc86',art.benchX+12+Math.sin(i*2.39)*5,art.benchY-7-q*12-i,1,1);g.restore()}}
+}
+c22Custom=function(c,t){let s=c.shot,scene=s.scene||'memory',id=String(c.id),isEnding=id.includes('ending'),variant=s.variant||'';if(['lazar','lazaret','hospital'].includes(scene))scene='lazar';if(scene==='dawn'&&s.mood==='dark')scene='cycle';if(scene==='palace'&&!variant)variant=!isEnding&&!/^intro9|^outro9/.test(id)&&(s.action==='daughter'||s.cast?.some(a=>a.role==='adela'))?'bedroom':'throne';
+ const art=c24Set(scene==='capital'&&s.mood==='dawn'?'capitalDawn':scene==='refuge'&&s.action==='evacuation'?'refugeCamp':scene,variant),p=c22cl(c.time/c.seconds,0,1),cast=c24Cast(c,art,scene,variant),positions=cast.map(a=>c24Timed(a,p,c.time));cx.save();cx.imageSmoothingEnabled=false;
+ // The full logical framebuffer is rendered exactly once. No 2x crop, no
+ // changing transform, no camera zoom that makes people as tall as houses.
+ cx.drawImage(art.im,0,0);c23CustomDetail(cx,c,art,scene,variant);c24ActionFx(cx,c,art,scene,positions);
+ for(let a of positions)if(a.support==='stool')vg16bench(cx,a.x-8,a.y+5,16);
+ let seq=cast.map((a,i)=>({a,q:positions[i]})).sort((u,v)=>u.q.y-v.q.y),seen=new Set();for(let {a} of seq){let id=a.role==='hero'?'hero':a.id||a.role;if(seen.has(id))continue;seen.add(id);c23DrawActor(cx,a,c.time,p)}cx.restore();};
+const c24ShotBefore=cinema22Shot;
+cinema22Shot=function(){c24ShotBefore();if(C22UI&&C22){let s=C22.shot;C22UI.kick.textContent=s.scene==='world'?'ЭМБЕРФОРД · ИСТОРИЯ':/intro|outro/.test(String(C22.id))?'ЭМБЕРФОРД · ВОСПОМИНАНИЕ':'ЭМБЕРФОРД · ХРОНИКА';}};
+
+// EMBERFORD XXIV — Thirteen acted guardian memories, each tied to its oath.
+// This layer replaces only boss cinematography; the stage, loot, save and
+// one-time approach triggers from story23 remain the sole authority.
+const story24A=(role,pose,x,y,extra={})=>({role,pose,x,y,...extra});
+const story24Walk=(role,path,prop,row=6,extra={})=>story24A(role,'walk',path[0][0],path[0][1],{path,from:path[0],to:path.at(-1),row,prop,...extra});
+const story24F=(scene,speaker,text,seconds,mood,action,cast,title='')=>s22shot(scene,speaker,text,seconds,mood,'center',{action,cast,title});
+const STORY24_PAST={
+ // The forest guardian: Livia and the forest refuge, the abandoned promise.
+ 0:()=>[
+  story24F('forest','Лесник','Ливия, держись тропы. За этим лесом есть сухой дом. Я обещал, что мы дойдём.',6,'rain','shelter',[
+   story24Walk('forester',[[.25,.68],[.38,.67],[.53,.61]],'lantern',6,{endPose:'gesture'}),story24Walk('livia',[[.17,.71],[.31,.69],[.45,.64]],'blanket',6,{start:.12,endPose:'idle'})], 'ВОСПОМИНАНИЕ · Дорога домой'),
+  story24F('forest','Ливия','Папа, я устала. Когда дождь кончится, я нарисую наш дом.',6,'rain','shelter',[
+   story24A('livia','sit',.53,.68,{prop:'blanket',row:7}),story24A('forester','kneel',.43,.68,{prop:'bread',row:6})]),
+  story24F('forest','Летопись','Утром девочка уже не проснулась. Лесник выкопал могилу у старого дуба и повесил на ветви её колокольчик.',7,'mist','funeral',[
+   story24A('forester','work',.42,.69,{prop:'shovel',row:6,endPose:'kneel',end:.62}),story24A('livia','lie',.56,.68,{prop:'blanket',opacity:.8})]),
+  story24F('forest','Лесник','Других я всё равно выведу. Пока они слышат мой звон — ни один ребёнок не останется один.',6,'dark','prayer',[
+   story24A('forester','pray',.48,.67,{prop:'bell',row:5,endPose:'kneel'})])],
+ // The burial keeper: names were lost not through war, but the Crown itself.
+ 1:()=>[
+  story24F('crypt','Авель','Назови её имя. Я записываю каждого, даже если на камень уже не хватает места.',6,'mist','funeral',[
+   story24A('sexton','write',.42,.66,{prop:'book',row:6}),story24A('pilgrim','kneel',.6,.68,{row:7,prop:'lantern'}),story24A('child','lie',.66,.61,{opacity:.78})], 'ВОСПОМИНАНИЕ · Последняя запись'),
+  story24F('crypt','Летопись','В ночь Короны мёртвые поднялись. Авель пошёл от плиты к плите и понял: буквы исчезают, а люди не знают, кого ищут.',7,'dark','reflection',[
+   story24Walk('sexton',[[.22,.7],[.39,.68],[.58,.65]],'lantern',6,{endPose:'kneel'}),story24A('pilgrim','rise',.68,.64,{start:.36,endPose:'idle'})]),
+  story24F('crypt','Авель','Я не закрою книгу. Если мне сотрут лицо, рука всё равно будет искать последнее имя.',6,'mist','write',[
+   story24A('sexton','write',.5,.67,{prop:'book',row:5,endPose:'kneel'})])],
+ // Irsa's failed treatment: she knowingly tests it on herself, not the sick.
+ 2:()=>[
+  story24F('swamp','Ирса','Подай чистую воду. Лихорадка спала, но она опять забыла, кто её сын.',6,'mist','mixture',[
+   story24A('irsa','work',.44,.65,{prop:'vial',row:6}),story24A('pilgrim','sit',.62,.68,{row:7}),story24A('child','idle',.7,.68,{row:7,prop:'lantern'})], 'ВОСПОМИНАНИЕ · Горький настой'),
+  story24F('lazaret','Ирса','Я выварю противоядие из живого осадка. Больше не буду давать больным неизвестный настой — проверю его на себе.',7,'mist','mixture',[
+   story24A('irsa','work',.4,.67,{prop:'vial',row:6,endPose:'gesture'}),story24A('child','lie',.66,.61,{anchor:'bed'})]),
+  story24F('swamp','Летопись','Ирса выпила настой. Руки покрылись чешуёй; она спряталась под затопленными окнами. Но лампа лаборатории продолжала гореть.',7,'dark','collapse',[
+   story24A('irsa','fall',.48,.67,{prop:'vial',endPose:'kneel',row:4}),story24Walk('child',[[.64,.7],[.75,.71]],'lantern',6,{start:.48,endPose:'idle'})])],
+ // A caravan guide repeats an abandoned journey in a deadly sandstorm.
+ 3:()=>[
+  story24F('desert','Матео','Сорок три! Держите верёвку. У следующего колодца сделаем привал; не сходите с тропы.',6,'wind','crossing',[
+   story24Walk('caravan',[[.24,.67],[.42,.65],[.63,.65]],'rope',6),story24Walk('pilgrim',[[.14,.72],[.30,.71],[.51,.69]],'lantern',6,{start:.10}),story24Walk('child',[[.09,.75],[.23,.74],[.43,.72]],null,6,{start:.2})], 'ВОСПОМИНАНИЕ · Последняя стоянка'),
+  story24F('desert','Путница','Матео! Колодец засыпало. Последняя повозка сорвалась в песок. Мы не можем идти дальше.',6,'wind','collapse',[
+   story24A('caravan','kneel',.45,.68,{prop:'compass',row:6}),story24A('pilgrim','fall',.62,.70,{endPose:'kneel'}),story24A('child','lie',.70,.69,{prop:'blanket'})]),
+  story24F('desert','Матео','Я обещал довести вас до моря. На каждый рассвет отмечу маршрут заново, пока не найду всех.',7,'dark','crossing',[
+   story24Walk('caravan',[[.37,.68],[.57,.62],[.68,.70],[.47,.73]],'compass',6,{endPose:'kneel'})])],
+ // The northern commander freezes a district under a royal order.
+ 4:()=>[
+  story24F('ice','Ледяной владыка','Из столицы приказ: запереть северный город. Пусть лёд сохранит тех, кого Корона ещё не сумела вернуть.',6,'snow','quarantine',[
+   story24A('icewarden','gesture',.44,.67,{prop:'book',row:6}),story24Walk('pilgrim',[[.71,.70],[.59,.70]],'lantern',7,{endPose:'kneel'})], 'ВОСПОМИНАНИЕ · Замёрзший приказ'),
+  story24F('refuge','Мать','Прошу, оставьте огонь хотя бы до утра. Ребёнок ещё говорит со мной.',6,'snow','ward',[
+   story24A('pilgrim','kneel',.49,.72,{prop:'blanket',row:6}),story24A('child','lie',.66,.61,{anchor:'bed'}),story24A('icewarden','idle',.32,.68,{row:6,prop:'lantern'})]),
+  story24F('ice','Летопись','Владыка закрыл последнюю печь и разжёг заклятие. Лёд покрывал окна, пока он сам не перестал двигаться.',7,'snow','freeze',[
+   story24A('icewarden','kneel',.5,.68,{prop:'lantern',endPose:'idle'}),story24A('pilgrim','lie',.65,.71,{opacity:.76}),story24A('child','lie',.72,.70,{opacity:.76})]),
+  story24F('ice','Ледяной владыка','Если никто не проснётся, никто больше не будет страдать. Я подожду вместе с ними.',5,'dark','freeze',[
+   story24A('icewarden','kneel',.50,.68,{prop:'lantern',row:5})])],
+ // Garran and Oren: the error in the actual forge, the final hammer blows.
+ 5:()=>[
+  story24F('forge','Орен','Мастер, металл поёт как живой. Что мы сделали? Люди вернулись, но забыли друг друга.',6,'ash','forge',[
+   story24A('garran','work',.46,.65,{prop:'hammer',row:6}),story24A('oren','gesture',.65,.7,{prop:'crown',row:7})], 'ВОСПОМИНАНИЕ · Последний горн'),
+  story24F('forge','Гарран','Мы выковали цепь вместо спасения. Вынеси клеймо из огня. Оставь Корону мне.',6,'gold','forge',[
+   story24A('garran','gesture',.47,.65,{prop:'key',row:6}),story24A('oren','kneel',.65,.7,{row:7,prop:'book'})]),
+  story24F('forge','Летопись','Орен отступил от жара. Мастер остался у наковальни и ударил по заклятию, пока раскалённый металл не сомкнулся вокруг него.',7,'ash','forge',[
+   story24A('garran','strike',.5,.65,{prop:'hammer',row:6,endPose:'kneel',end:.8}),story24Walk('oren',[[.68,.7],[.78,.74],[.86,.75]],'key',6,{endPose:'idle'})])],
+ // The bridge keeper sacrifices the return route to send children away.
+ 6:()=>[
+  story24F('sky','Эрин','Держите детей между взрослыми. Не оглядывайтесь вниз. Я прикрою переход до последнего человека.',6,'wind','evacuation',[
+   story24A('skyguard','gesture',.37,.66,{prop:'spear',row:6}),story24Walk('mira',[[.25,.73],[.48,.69],[.7,.66]],'map',6),story24Walk('child',[[.15,.75],[.39,.71],[.61,.68]],null,6,{start:.12})], 'ВОСПОМИНАНИЕ · Последний мост'),
+  story24F('sky','Летопись','За последней группой обрушился пролёт. Эрин увидел внизу огни, но спуститься к ним уже не мог.',6,'wind','collapse',[
+   story24A('skyguard','kneel',.47,.68,{prop:'lantern',row:5}),story24A('mira','idle',.68,.62,{prop:'map',opacity:.72})]),
+  story24F('sky','Эрин','Я буду ждать здесь. Даже если они не придут сегодня, завтра путь должен быть открыт.',7,'dark','prayer',[
+   story24A('skyguard','pray',.5,.68,{prop:'spear',row:5,endPose:'kneel'})])],
+ // The crystal keeper witnesses the final unclosed vow. Mira's true death
+ // is deliberately withheld for the actual farewell after the fight.
+ 7:()=>[
+  story24F('cavern','Хранитель отражений','Не позволяйте именам исчезнуть. В кристалле можно сохранить последнее слово, если оставить ему свет.',6,'gold','reflection',[
+   story24A('crystalkeeper','work',.43,.66,{prop:'crystal',row:6}),story24A('witness','kneel',.62,.70,{prop:'book',row:7})], 'ВОСПОМИНАНИЕ · Незамкнутая клятва'),
+  story24F('memory','Летопись','Во время ритуала последнее звено осталось бесхозным. На поверхности камня проступила метка; безликое отражение тянулось к ней.',7,'mist','reflection',[
+   story24A('crystalkeeper','gesture',.4,.70,{prop:'crystal',row:6}),story24A('witness','rise',.62,.68,{opacity:.65,endPose:'idle',row:7})]),
+  story24F('cavern','Хранитель отражений','Если свет украдёт моё лицо, я буду искать того, кто сможет разомкнуть печать. Пусть он увидит себя и вспомнит.',7,'gold','reflection',[
+   story24A('crystalkeeper','pray',.5,.67,{prop:'crystal',row:5,endPose:'kneel'})])],
+ // The Eye was never a human. It grew around the theft of Neri's identity.
+ 8:()=>[
+  story24F('abyss','Нери','Я дошёл до дна. Здесь столько голосов… Они знают имена, которые я не помню.',6,'dark','temptation',[
+   story24Walk('witness',[[.31,.7],[.5,.66]],'lantern',6,{endPose:'kneel'})], 'ВОСПОМИНАНИЕ · Цена возвращения'),
+  story24F('memory','Голос Бездны','Отдай ещё одно воспоминание. Я верну тебе лицо близкого. Всего одно — что может случиться?',7,'mist','temptation',[
+   story24A('witness','gesture',.41,.7,{prop:'book',row:6}),story24A('pilgrim','idle',.63,.66,{opacity:.57,fade:true,row:7})]),
+  story24F('abyss','Летопись','Фонарь Нери погас после последнего имени. Бездна сомкнулась над обрывками памяти; в темноте раскрылось око.',7,'dark','collapse',[
+   story24A('witness','fall',.5,.68,{prop:'lantern',endPose:'lie',fade:true})])],
+ // Aldar: not the first prologue again; the ruler's deliberate later choice
+ // and adviser witnessing his refusal to release the dead.
+ 9:()=>[
+  story24F('palace','Терен','Ваше величество, врачи предупреждают: Корона стирает имена. Разрешите прекратить ритуал. Люди не узнают собственных детей.',7,'dark','quarantine',[
+   story24A('king','sit',.5,.64,{row:4,anchor:'seat'}),story24A('teren','kneel',.42,.75,{prop:'book',row:6})], 'ВОСПОМИНАНИЕ · Приказ, который не отменили'),
+  story24F('capital','Летопись','Под королевской печатью закрыли ворота лазарета и отправили приказ на север. На площади остались семьи, которых некому было принять.',6,'mist','quarantine',[
+   story24A('icewarden','gesture',.46,.67,{prop:'book',row:6}),story24A('pilgrim','kneel',.64,.71,{prop:'blanket',row:7}),story24A('child','idle',.72,.72,{row:7})]),
+  story24F('palace','Альдар','Я не сниму Корону. Ещё день. Ещё одна ночь. Если я позволю им уйти, значит, всё это было напрасно.',7,'gold','crown',[
+   story24A('king','rise',.5,.66,{row:4,prop:'crown',endPose:'idle'}),story24Walk('teren',[[.42,.75],[.28,.75]],'book',7,{endPose:'idle'})]),
+  story24F('palace','Летопись','Ночь повторялась снова и снова. Король оставил детское кресло у трона, но уже не мог вспомнить голос сидевшей в нём дочери.',7,'dark','farewell',[
+   story24A('king','kneel',.50,.71,{prop:'crown',row:5})])],
+ // The added monastery: Agatha stays below the bell while Mira saves two
+ // children. This scene precedes the later full revelation of Mira's death.
+ 10:()=>[
+  story24F('monastery','Агата','Вода уже у ступеней. Мира, веди детей к переправе. Я буду звонить, пока вы не услышите сухой берег.',6,'mist','bell',[
+   story24A('nun','work',.4,.63,{prop:'bell',row:6}),story24A('mira','gesture',.6,.68,{prop:'lantern',row:7}),story24A('child','idle',.7,.7,{prop:'blanket'})], 'ВОСПОМИНАНИЕ · Оставшаяся у колокола'),
+  story24F('refuge','Мира','Не отпускай мою руку. Слышишь колокол? Он показывает дорогу. Мы вернёмся за той, кто осталась.',6,'rain','evacuation',[
+   story24Walk('mira',[[.25,.7],[.46,.67],[.69,.66]],'lantern',6,{endPose:'gesture'}),story24Walk('child',[[.15,.73],[.36,.7],[.59,.69]],null,6,{start:.12})]),
+  story24F('monastery','Летопись','Агата продолжала тянуть верёвку. Вода поднялась выше последнего окна; она привязала колокол к руке, чтобы не потерять его.',7,'mist','flood',[
+   story24A('nun','work',.5,.66,{prop:'rope',row:5,endPose:'kneel',end:.72})])],
+ // The doctor Lazarus chose to exchange his name for the patients' memory.
+ 11:()=>[
+  story24F('lazaret','Лазарь','Эта палата не номер семь. Здесь Анна и её сын. Запишите имена до того, как Корона заберёт и их.',6,'mist','ward',[
+   story24A('doctor','write',.42,.68,{prop:'book',row:6}),story24A('pilgrim','kneel',.59,.72,{prop:'blanket',row:6}),story24A('child','lie',.69,.61,{anchor:'bed'})], 'ВОСПОМИНАНИЕ · Врач без имени'),
+  story24F('capital','Страж','Приказ Альдара: никого из карантина не выпускать. Лекарь, вернитесь к своим больным.',6,'dark','quarantine',[
+   story24A('icewarden','gesture',.43,.66,{prop:'book',row:6}),story24A('doctor','kneel',.62,.71,{prop:'book',row:7})]),
+  story24F('lazaret','Лазарь','Пусть заклятие возьмёт моё имя вместо их имён. Лишь бы ребёнок помнил лицо матери.',7,'mist','ward',[
+   story24A('doctor','write',.43,.68,{prop:'book',endPose:'kneel',end:.58,row:6}),story24A('child','lie',.68,.61,{anchor:'bed'})]),
+  story24F('lazaret','Летопись','Он открыл глаза без памяти. Увидел детей и снова пошёл к лекарствам, не зная, кто он и какой настой держит.',6,'dark','collapse',[
+   story24A('doctor','rise',.46,.68,{prop:'vial',endPose:'gesture',row:6}),story24A('pilgrim','sit',.65,.7,{row:7})])],
+ // Celestial observer and the night the sky stopped; mechanics vs. oath.
+ 12:()=>[
+  story24F('observatory','Селена','Пять часов сорок семь минут. Рассвет должен начаться сейчас. Почему не движутся стрелки?',6,'gold','clock',[
+   story24A('selena','write',.43,.65,{prop:'book',row:6}),story24A('astronomer','work',.62,.68,{prop:'key',row:7})], 'ВОСПОМИНАНИЕ · Утро, которого не было'),
+  story24F('observatory','Хранитель неба','Мы заменили противовес, проверили линзу, перевели меридиан. Ночь не отступает. Это не поломка — что-то удерживает свет.',7,'dark','clock',[
+   story24A('astronomer','work',.49,.66,{prop:'key',row:6,endPose:'gesture'}),story24A('selena','gesture',.65,.70,{prop:'book',row:7})]),
+  story24F('observatory','Летопись','Последняя поправка замкнула механизм на живом человеке. Хранитель пытался освободить утро, пока его руки не стали звеньями остановленных часов.',7,'gold','collapse',[
+   story24A('astronomer','fall',.50,.68,{prop:'key',endPose:'kneel',row:5}),story24A('selena','kneel',.65,.7,{prop:'book',row:7})])]
+};
+// One live reveal per guardian. The backstory has already conveyed their
+// history; the camera now returns to the real arena and actual boss sprite.
+story22BossIntro=function(b){const d=STORY22_CHAPTERS[b],z=STORY23_INTRO[b],past=STORY24_PAST[b];if(!d||!z||!past)return [];
+ const shots=past();shots.push(s22world(d.boss,d.guardian,6,d.mood,'boss',{title:d.boss,from:'hero',action:z[1]}));
+ if(b===9)shots.push(s22world('Герой','Ты не спас их. Ты не позволил им уйти. Теперь я разомкну Корону.',5,'dark','hero',{action:'arrival'}));
+ return shots;
+};
+// Final farewells use one floor-death animation in the live arena, then
+// a brief glimpse of the human history or the object left behind. Never
+// regenerate an upright boss, stage number, portal caption or seal count.
+const STORY24_AFTER={
+ 0:()=>[story24F('forest','Летопись',STORY22_CHAPTERS[0].reveal,7,'mist','departure',[story24A('forester','kneel',.43,.68,{prop:'bell',fade:true,row:6}),story24A('livia','walk',.60,.67,{path:[[.60,.67],[.71,.62]],opacity:.82,fade:true})])],
+ 1:()=>[story24F('crypt','Летопись',STORY22_CHAPTERS[1].reveal,7,'mist','write',[story24A('sexton','write',.47,.67,{prop:'book',fade:true,row:5})]),story24F('crypt','Герой','Мира? Откуда это имя среди мёртвых?',5,'mist','arrival',[story24A('hero','kneel',.50,.69,{prop:'book',row:5})])],
+ 2:()=>[story24F('swamp','Летопись',STORY22_CHAPTERS[2].reveal,7,'mist','departure',[story24A('irsa','kneel',.45,.68,{prop:'vial',fade:true,row:6}),story24A('hero','idle',.63,.7,{row:7})])],
+ 3:()=>[story24F('desert','Летопись',STORY22_CHAPTERS[3].reveal,7,'wind','departure',[story24A('caravan','kneel',.45,.68,{prop:'compass',fade:true,row:6}),story24A('hero','idle',.62,.7,{row:7})])],
+ 4:()=>[story24F('ice','Летопись',STORY22_CHAPTERS[4].reveal,7,'snow','departure',[story24A('icewarden','kneel',.47,.68,{prop:'lantern',fade:true,row:5}),story24A('hero','idle',.63,.7,{prop:'book',row:7})])],
+ 5:()=>[story24F('forge','Летопись',STORY22_CHAPTERS[5].reveal,7,'ash','departure',[story24A('garran','kneel',.47,.65,{prop:'hammer',fade:true,row:5}),story24A('hero','kneel',.65,.7,{prop:'key',row:7})])],
+ 6:()=>[story24F('sky','Летопись',STORY22_CHAPTERS[6].reveal,7,'wind','departure',[story24A('skyguard','kneel',.43,.68,{prop:'spear',fade:true,row:6}),story24Walk('hero',[[.55,.72],[.69,.65]],'lantern',6,{endPose:'idle'})])],
+ 7:()=>[story24F('cavern','Летопись',STORY22_CHAPTERS[7].reveal,8,'gold','reflection',[story24A('hero','kneel',.48,.7,{prop:'crystal',row:5}),story24A('crystalkeeper','kneel',.65,.68,{fade:true,opacity:.75,row:7})]),story24F('refuge','Память','Мира ведёт детей из столицы. Она отдаёт им карту и возвращается за последним ребёнком. Её больше никто не видел.',8,'gold','evacuation',[story24Walk('mira',[[.46,.72],[.32,.72],[.20,.72]],'map',7,{endPose:'idle'}),story24Walk('child',[[.55,.72],[.68,.72],[.78,.72]],null,6)])],
+ 8:()=>[story24F('abyss','Летопись',STORY22_CHAPTERS[8].reveal,7,'dark','departure',[story24A('witness','kneel',.42,.69,{prop:'lantern',fade:true}),story24A('hero','idle',.62,.71,{row:7})]),story24F('abyss','Герой','Нет. Снова отнимать у них память ради ещё одной ночи — не спасение.',5,'dark','farewell',[story24A('hero','idle',.50,.72,{prop:'key',row:5})])],
+ 9:()=>[story24F('palace','Летопись',STORY22_CHAPTERS[9].reveal,7,'gold','break',[story24A('king','lie',.61,.68,{opacity:.8,fade:true}),story24A('hero','kneel',.43,.73,{prop:'crown',row:6})])],
+ 10:()=>[story24F('monastery','Летопись',STORY22_CHAPTERS[10].reveal,8,'mist','departure',[story24A('nun','kneel',.45,.66,{prop:'rope',fade:true,row:6}),story24A('hero','kneel',.62,.7,{prop:'bell',row:7})]),story24F('refuge','Память','У затопленной переправы девушка держит руки двух детей. Настоятельница остаётся у колокола, пока они исчезают в тумане.',7,'mist','evacuation',[story24Walk('mira',[[.28,.74],[.47,.72],[.63,.7]],'lantern',6),story24Walk('child',[[.20,.75],[.37,.73],[.54,.71]],null,6,{start:.12})])],
+ 11:()=>[story24F('lazaret','Летопись',STORY22_CHAPTERS[11].reveal,8,'mist','ward',[story24A('doctor','kneel',.44,.68,{prop:'book',fade:true,row:6}),story24A('child','lie',.68,.61,{anchor:'bed'})])],
+ 12:()=>[story24F('observatory','Летопись',STORY22_CHAPTERS[12].reveal,8,'gold','clock',[story24A('selena','write',.42,.67,{prop:'book',row:6}),story24A('astronomer','kneel',.60,.69,{prop:'key',fade:true,row:7})])]
+};
+story22BossOutro=function(b){const d=STORY22_CHAPTERS[b],p=story22State()?.bossPos?.[b],line=STORY23_OUTRO[b],after=STORY24_AFTER[b];if(!d||!line||!after)return [];
+ const focus=p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?[p.x,p.y]:'hero',ghost=p?{id:p.k,x:p.x,y:p.y}:null;
+ const shots=[];if(ghost)shots.push(s22world(line[0],line[1],5,d.mood,focus,{ghostBoss:ghost,action:'fade'}));
+ else {const fallback=after()[0];shots.push({...fallback,speaker:line[0],text:line[1],seconds:5});}
+ return shots.concat(after());
+};
+
+// EMBERFORD XXIV · real corpse continuity. The defeated entity is never
+// resurrected for a cutscene, and there is exactly one representation of it.
+// Install after the story/cinematic modules. No map collision, loot, portal,
+// enemy AI or save-format dependencies are changed.
+const B24_TRACKED=new WeakMap(),B24_REWARDED=new WeakSet();
+const b24FramePrev=boss19Frame;
+boss19Frame=function(id,pose=0,variant=0){
+ // In the legacy ten guardians, old poses 29 and 30 were standing recovery
+ // frames (b19Death used B19Draw at t<.25). The genuinely collapsed native
+ // frames begin at 31. Progress monotonically through them. The 3 new bosses
+ // already have authored fallen anatomy from 29 onward.
+ if(id>=0&&id<10&&pose>=29&&pose<=34)pose=[31,31,32,32,33,34][pose-29|0];
+ return b24FramePrev(id,pose,variant);
+};
+function boss24Corpse(){
+ if(!P||!LV||!LVD||LVD.vil||!LVD.boss||LI<0||LI>=90)return null;
+ const id=region23(LI),live=enemies.find(e=>e.boss&&e.hp>0);if(live)return null;
+ const dead=enemies.find(e=>e.boss&&e.hp<=0),s=P.story22,b=P.boss24;
+ let z=null;
+ // A projectile can cross the lethal threshold during a frame before kill()
+ // removes the enemy. Draw the corpse immediately, never the upright foe.
+ if(dead&&dead.k===id)z={id:dead.k,x:dead.x,y:dead.y,r:dead.r,flip:dead.face<0};
+ else if(b&&b.li===LI&&b.id===id)z=b;
+ // Portable old XXII/XXIII saves did not have a dedicated corpse record;
+ // their actual story death position is still authoritative on cleared maps.
+ else if(s?.seals?.[id]&&s.bossPos?.[id]){const v=s.bossPos[id];z={id,x:v.x,y:v.y,r:BS[id]?.r||12,flip:false}}
+ // Guard corrupted/imported data. Missing historical coordinates means
+ // simply no corpse, not a fictional live replacement near the portal.
+ if(!z||!Number.isFinite(z.x)||!Number.isFinite(z.y)||z.x<0||z.y<0||z.x>=LV.w*TS||z.y>=LV.h*TS)return null;
+ return {id,x:z.x,y:z.y,r:Math.max(3,Number(z.r)||BS[id]?.r||12),flip:!!z.flip};
+}
+function boss24CorpsePose(z,t){
+ if(!z)return 34;
+ const c=typeof C22==='object'?C22:null;
+ if(c){const track=B24_TRACKED.get(LV);if(track)track.done=true;const ghost=c.shot?.ghostBoss;
+  if(ghost&&ghost.id===z.id){
+   // First outro shot: actual fallen frames advance at real elapsed time.
+   // Other shots use the final shape; a skipped shot never restarts death.
+   return 29+Math.min(5,Math.floor(Math.max(0,c.time||0)*6));
+  }
+  return 34;
+ }
+ const d=B24_TRACKED.get(LV);if(!d||d.id!==z.id||d.done||!Number.isFinite(t))return 34;
+ if(d.start==null||!Number.isFinite(d.start))d.start=t;
+ return 29+Math.min(5,Math.floor(Math.max(0,t-d.start)/140));
+}
+const b24KillPrev=kill;
+kill=function(e){
+ if(!e?.boss)return b24KillPrev(e);
+ if(B24_REWARDED.has(e))return;
+ const correctScene=!!P&&!!LV&&!!LVD&&!LVD.vil&&LVD.boss&&e.k===region23(LI),record={li:LI,id:e.k|0,x:e.x,y:e.y,r:e.r,flip:e.face<0};
+ // Record position before delegating, so the existing story pre-scene save
+ // sees the exact defeated entity even if its cutscene starts this tick.
+ if(correctScene){P.boss24=record;
+  // Re-entering an already-sealed boss in the isolated test atlas can produce
+  // a different arena position. The story camera must follow this latest
+  // real death, not the first encounter's stored coordinates.
+  const s=P.story22;if(s?.seals?.[e.k]&&s.bossPos)s.bossPos[e.k]={x:e.x,y:e.y,k:e.k};
+ }
+ const ret=b24KillPrev(e);B24_REWARDED.add(e);
+ if(correctScene){B24_TRACKED.set(LV,{id:e.k,start:null});
+  // Old b19Kill put a short-lived death marker into ghosts. In a cutscene
+  // that array never ticks down, and the same marker later stood back up.
+  // The actual corpse is instead drawn from the single persistent record.
+  ghosts=ghosts.filter(g=>g.im?.boss19Death===undefined);
+  // Do not allow old damage/opening indicators to hang above the corpse.
+  nums=nums.filter(n=>!Number.isFinite(n.x)||!Number.isFinite(n.y)||Math.hypot(n.x-record.x,n.y-record.y)>70);
+ }
+ return ret;
+};
+const b24DsprPrev=dspr;
+dspr=function(im,...args){if(im?.boss19Death!==undefined)return;return b24DsprPrev(im,...args)};
+const b24LiveDrawPrev=drawBoss;
+drawBoss=function(e,t){if(!e||e.hp<=0)return;return b24LiveDrawPrev(e,t)};
+// One native corpse goes into the actual world ground layer (under actors,
+// not on top of the player or interface). The scene's explicit ghostBoss
+// call is deliberately ignored when this very corpse is already present.
+const b24PaintNative=c23BossFrame;
+c23BossFrame=function(g,id,pose,x,y,r,flip=false,alpha=1,lift=0){
+ if(pose>=29&&typeof C22==='object'&&C22&&(!C22.shot?.scene||C22.shot.scene==='world')&&boss24Corpse()?.id===id)return;
+ return b24PaintNative(g,id,pose,x,y,r,flip,alpha,lift);
+};
+const b24DecorPrev=drawWorldDecor;
+drawWorldDecor=function(t){const res=b24DecorPrev(t),z=boss24Corpse();if(z)b24PaintNative(cx,z.id,boss24CorpsePose(z,t),z.x,z.y,z.r,z.flip,1,0);return res};
+// Cinematic text lives in the accessible HTML subtitle, not the world HUD.
+// Hide all combat labels, interaction prompts and floating damage in the
+// frozen world shots, without changing their gameplay values or lifetimes.
+const b24TxPrev=tx;
+function boss24SuppressText(){return typeof C22==='object'&&!!C22&&(!C22.shot?.scene||C22.shot.scene==='world')}
+tx=function(s,x,y,c,al){if(boss24SuppressText())return;return b24TxPrev(s,x,y,c,al)};
+
+// The portal still exists in game, including during save snapshots. Hide only
+// its rendered marker (and frozen combat residue) for a world shot, unless
+// the authored composition deliberately focuses on the portal. Restore the
+// original object/array references synchronously, even if a renderer faults.
+const b24DrawPrev=draw;
+draw=function(t){
+ if(!boss24SuppressText())return b24DrawPrev(t);
+ const p0=portal,n0=nums,f0=parts,q0=projs,s=C22.shot||{};
+ try{if(s.focus!=='portal'&&s.showPortal!==true)portal=null;nums=[];parts=[];projs=[];return b24DrawPrev(t)}finally{portal=p0;nums=n0;parts=f0;projs=q0}
+};
 
 let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=last?Math.min(.075,Math.max(0,(t-last)/1000||0)):.016;last=t;try{if(cinema22Active())cinema22Frame(t);else{if(ST==='play')runFrame21(dt);if(cinema22Active())cinema22Frame(t);else draw(t)}}catch(e){showFault(e)}requestAnimationFrame(loop)}
 try{title()}catch(e){showFault(e)}requestAnimationFrame(loop);window.addEventListener('error',e=>showFault(e.error||e.message));window.addEventListener('unhandledrejection',e=>showFault(e.reason));
