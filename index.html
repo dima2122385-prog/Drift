@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Эмберфорд: Пепел короны — v20</title>
+<title>Эмберфорд: Пепел короны — v21</title>
 <meta name="claude:search" content="Пиксельная экшен-RPG с забегом на шестьдесят уровней: три сердца, никаких чекпоинтов, виды сверху и сбоку, десять биомов и десять боссов с уникальными атаками и оружием, ручной выстрел и супервыстрел для дальнобойного оружия, анимации ходьбы и ударов. Играется пальцами на телефоне вертикально и горизонтально, а также с клавиатуры.">
 <style>
 :root{--bg:#0d0b14;--ui:#f2e9d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -445,6 +445,223 @@ html.inv20-open,html.inv20-open body{touch-action:pan-y}
  #nav20-atlas .nav20-footer-note small{font-size:10px}
 }
 
+/* Native parchment-dark quest panels with compact readable choices. */
+#menu.quest21{padding:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-right,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 10px) calc(env(safe-area-inset-left,0px) + 10px);box-sizing:border-box;overflow:auto;background:radial-gradient(ellipse at 48% 12%,#344034,#161c1c 72%);text-align:left;align-items:center;justify-content:center;touch-action:pan-y}
+#menu.quest21 .q21-panel{width:min(100%,520px);box-sizing:border-box;max-height:100%;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid #857552;background:#202927;box-shadow:inset 0 0 0 3px #16211f,0 12px 40px #0e1514;border-radius:6px;overflow:auto}
+#menu.quest21 .q21-kicker{font:650 10px/1.3 system-ui,sans-serif;letter-spacing:1.45px;color:#c7b98c}
+#menu.quest21 h1.q21-title{font:700 clamp(23px,6vw,32px)/1.15 Georgia,serif;color:#f1dfb8;margin:0;text-shadow:0 2px #151c1b}
+#menu.quest21 .q21-body{font:400 15px/1.5 system-ui,sans-serif;color:#d9d6c6;margin:0;max-width:none;overflow-wrap:anywhere}
+#menu.quest21 .q21-progress{align-self:start;padding:5px 8px;font:650 11px/1.25 system-ui,sans-serif;background:#1a2220;border:1px solid #66715d;color:var(--q21-accent,#c9aa72);border-radius:3px}
+#menu.quest21 .q21-choices{display:grid;grid-template-columns:1fr;gap:8px;flex-shrink:0}
+#menu .q21-action{min-height:44px;font:650 13px/1.25 system-ui,sans-serif;padding:10px 12px;white-space:normal;overflow-wrap:anywhere}
+#menu.quest21 .q21-action{background:#394437;border:1px solid #8e916c;color:#f0e2bf;border-radius:3px;box-shadow:none;width:100%;max-width:none;text-align:left;justify-content:flex-start}
+#menu.quest21 .q21-action:last-child{background:#282f2c;color:#d1c9b3;border-color:#565e50}
+#menu.quest21 .q21-action:active{background:#545c42}
+#menu.quest21 .q21-list{min-height:0;overflow:auto;display:grid;gap:7px;overscroll-behavior:contain}
+#menu.quest21 .q21-entry{display:grid;gap:4px;padding:10px;border:1px solid #414a3e;border-left:3px solid var(--q21-accent);background:#26302c}
+#menu.quest21 .q21-region{font:650 10px/1.2 system-ui,sans-serif;color:var(--q21-accent);letter-spacing:.3px}
+#menu.quest21 .q21-n{font:650 14px/1.3 system-ui,sans-serif;color:#eadac0}
+#menu.quest21 .q21-note{font:400 12px/1.35 system-ui,sans-serif;color:#c4c0b1;margin:0;max-width:none}
+@media (orientation:landscape) and (max-height:480px){#menu.quest21 .q21-panel{width:min(100%,720px);padding:11px;gap:8px}#menu.quest21 h1.q21-title{font-size:23px}#menu.quest21 .q21-body{font-size:13px}#menu.quest21 .q21-choices{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:5px}#menu.quest21 .q21-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* EMBERFORD XXI · The Ember Archive. A coherent ink, iron, gilt and parchment UI.
+   Existing game controls, inventory and Atlas event semantics stay unchanged. */
+:root{--u21-ink:#111719;--u21-surface:#202728;--u21-panel:#272b29;--u21-line:#5d5547;--u21-brass:#e0bb7a;--u21-paper:#f4e9d4;--u21-muted:#b8b2a1;--u21-accent:#a67845;--u21-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#menu:not(.inv20):not(.quest21){color:var(--u21-paper);font-family:var(--u21-font);box-sizing:border-box;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 14px);background:radial-gradient(ellipse at 50% 0%,#34382f,#171f20 55%,#111719);text-align:center;align-items:center;justify-content:flex-start;overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#786547 #1b2221;overscroll-behavior:contain}
+#menu:not(.inv20):not(.quest21) *{box-sizing:border-box;min-width:0}
+#menu:not(.home):not(.inv20):not(.quest21)::before{content:'◆   ЭМБЕРФОРД   ◆';color:#b69a67;font:700 10px/1.2 var(--u21-font);letter-spacing:.18em;margin:2px 0 2px}
+#menu:not(.home):not(.inv20):not(.quest21)>h1{font:650 clamp(25px,6.6vw,35px)/1.13 Georgia,'Times New Roman',serif;color:#f2deb0;text-shadow:0 2px 0 #111719;margin:0;letter-spacing:.025em;max-width:min(100%,720px)}
+#menu:not(.home):not(.inv20):not(.quest21)>h1::after{content:'';display:block;width:52px;margin:9px auto 0;height:1px;background:linear-gradient(90deg,transparent,#e0bb7a,transparent)}
+#menu:not(.inv20):not(.quest21)>p{font:450 13px/1.5 var(--u21-font);color:#cbc5b6;width:min(100%,540px);max-width:none;overflow-wrap:anywhere;margin:0 0 2px}
+#menu:not(.inv20):not(.quest21) button{font:650 13px/1.25 var(--u21-font);border:1px solid #62594b;border-radius:4px;background:linear-gradient(180deg,#313630,#242c2b);color:var(--u21-paper);min-width:0;width:min(100%,390px);max-width:none;min-height:44px;padding:10px 12px;box-shadow:inset 0 1px #ffffff12;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;transition:none;touch-action:manipulation;flex:0 0 auto}
+#menu:not(.inv20):not(.quest21) button:focus-visible,#nav20-atlas button:focus-visible{outline:2px solid #e7c585;outline-offset:1px}
+#menu:not(.inv20):not(.quest21) button:active{transform:none;background:#423b2d;border-color:#d6ae6e;box-shadow:inset 0 0 0 1px #e8ca8b}
+#menu:not(.inv20):not(.quest21) button:disabled{opacity:.52;filter:none;cursor:default}
+#menu:not(.inv20):not(.quest21) button[data-a="start"],#menu:not(.inv20):not(.quest21) button[data-a="resume"],#menu:not(.inv20):not(.quest21) button[data-a="cont"],#menu:not(.inv20):not(.quest21) button[data-a="cp"],#menu:not(.inv20):not(.quest21) button[data-a="$claim"]{background:linear-gradient(180deg,#886238,#60472d);border-color:#d0aa6b;color:#fff4db;box-shadow:inset 0 1px #ffe0a050;font-weight:750}
+#menu:not(.inv20):not(.quest21) button[data-a="leave"],#menu:not(.inv20):not(.quest21) button[data-a="title"],#menu:not(.inv20):not(.quest21) button[data-save17="back"]{background:#1b2222;color:#d9ceba;border-color:#514b40}
+#menu:not(.inv20):not(.quest21) .row{width:min(100%,540px);gap:8px;max-width:none}
+#menu:not(.inv20):not(.quest21) .row>button{flex:1 1 125px;width:auto;max-width:100%;min-width:0}
+#menu:not(.inv20):not(.quest21) .cc{padding:9px;min-height:52px;display:block;text-align:left;background:#232c2b;border-color:#565447}
+#menu:not(.inv20):not(.quest21) .cc small{font:450 11px/1.35 var(--u21-font);color:#c5bcaa}
+#menu:not(.inv20):not(.quest21) .cc.on{background:#433929;border-color:#d8b576;color:#ffe8b1;box-shadow:inset 3px 0 #c39b61}
+#menu:not(.inv20):not(.quest21) .lst{width:min(100%,630px);max-height:min(52vh,500px);min-height:90px;padding:6px;border:1px solid #4d4b40;background:#121919;gap:7px;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#75664d #1a2221;scrollbar-width:thin}
+#menu:not(.inv20):not(.quest21) .it{width:100%;min-height:62px;padding:8px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:9px;border-color:#575247;background:#252e2d;text-align:left;justify-items:start;align-items:center}
+#menu:not(.inv20):not(.quest21) .it canvas{border:1px solid #645847;background:#111719;image-rendering:pixelated;width:40px;height:40px;border-radius:3px}
+#menu:not(.inv20):not(.quest21) .it b{font:700 13px/1.22 var(--u21-font);color:#f1ddba}
+#menu:not(.inv20):not(.quest21) .it small{font:450 11px/1.35 var(--u21-font);color:#bbb7aa}
+#menu:not(.inv20):not(.quest21) .it.sel{outline:none;border-color:#e0bb7a;background:#3a352a;box-shadow:inset 3px 0 #d9ad6a}
+#menu:not(.inv20):not(.quest21) .testmode14-options{width:min(100%,390px);max-width:none;border:1px solid #615546;border-left:3px solid #a68a55;background:#1a2222;padding:7px;gap:6px}
+#menu:not(.inv20):not(.quest21) .testmode14-switch{min-height:44px;background:#252e2b;color:#d7cdb5;text-align:center}
+#menu:not(.inv20):not(.quest21) .testmode14-switch[aria-pressed=true]{color:#ffe0a5;border-color:#d3ab64;background:#4b3a23}
+#menu:not(.inv20):not(.quest21) .testmode14-note{font:450 10.5px/1.35 var(--u21-font);color:#b7b9aa;max-width:none}
+#menu:not(.inv20):not(.quest21) .nav20-entry{background:#314137;border-color:#849071;color:#e0d1a7;font-weight:750}
+#menu:not(.inv20):not(.quest21) .save17-note{max-width:min(100%,390px);font:450 10.5px/1.35 var(--u21-font);color:#aaa996;padding:0 4px;overflow-wrap:anywhere}
+#menu.ui21-home:not(.inv20){background:linear-gradient(180deg,#1117190d 0%,#1117194d 22%,#161d1eea 49%,#111719 74%);padding-top:calc(env(safe-area-inset-top,0px) + 15px);gap:0}
+#menu.ui21-home .ui21-home-shell{width:min(100%,920px);display:grid;grid-template-areas:'identity' 'setup' 'actions';gap:12px;flex-shrink:0;margin:auto;align-content:start}
+#menu.ui21-home .ui21-identity{grid-area:identity;min-width:0;text-align:center;padding:clamp(22px,6vh,52px) 6px 6px}
+#menu.ui21-home .ui21-crest{color:#dabb7c;font:800 13px/1 var(--u21-font);letter-spacing:.12em;text-shadow:0 2px 3px #101718;margin-bottom:12px}
+#menu.ui21-home .brand{margin:0;color:#f3e3b9;font:650 clamp(32px,9vw,54px)/1 Georgia,'Times New Roman',serif;letter-spacing:.05em;text-shadow:0 2px 4px #0e1719;overflow-wrap:anywhere}
+#menu.ui21-home .subtitle{margin:9px 0 0;font:650 12px/1.3 var(--u21-font);color:#e2c283;letter-spacing:.23em;text-transform:uppercase}
+#menu.ui21-home .intro{display:block;color:#dbd4c2;text-shadow:0 1px 3px #101919;font:450 12px/1.45 var(--u21-font);max-width:340px;margin:12px auto 8px}
+#menu.ui21-home .record{margin:9px 0 0;color:#b9b29f;font:450 10.5px/1.4 var(--u21-font);letter-spacing:.03em}
+#menu.ui21-home .ui21-setup{grid-area:setup;display:grid;gap:9px;min-width:0;text-align:left;padding:12px;background:#172020ed;border:1px solid #756348;box-shadow:inset 0 0 0 3px #111919}
+#menu.ui21-home .sectionHead{font:700 10px/1.15 var(--u21-font);color:#cfad72;letter-spacing:.105em;text-align:left;margin:1px 0 0;align-self:start}
+#menu.ui21-home .classes{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;max-width:none}
+#menu.ui21-home .classes .cc{width:100%;min-height:112px;padding:8px 4px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:5px}
+#menu.ui21-home .classes canvas{width:38px;height:45px;object-fit:contain;image-rendering:pixelated;filter:none}
+#menu.ui21-home .classes strong{font:700 12px/1.2 var(--u21-font);max-width:100%;overflow-wrap:anywhere}
+#menu.ui21-home .classes small{font:450 10px/1.25 var(--u21-font);margin:0;max-width:100%}
+#menu.ui21-home .ui21-setup .row{width:100%;margin:0}
+#menu.ui21-home .ui21-setup .row .cc{min-height:54px;font-size:12px;padding:8px 6px}
+#menu.ui21-home .ui21-setup .row .cc small{font-size:10px}
+#menu.ui21-home .ui21-home-actions{grid-area:actions;display:flex;flex-direction:column;gap:7px;align-items:center;min-width:0;background:#172020da;padding:9px;border:1px solid #5b5244}
+#menu.ui21-home .ui21-home-actions>button,#menu.ui21-home .testmode14-options,#menu.ui21-home .save17-note{width:100%;max-width:100%;min-width:0}
+#menu.ui21-home .ui21-home-actions>button[data-a="start"]{font-size:14px}
+#menu.ui21-home .ui21-home-actions>button[data-a="cont"]{background:#394638;border-color:#b1a16e}
+#menu.ui21-pause .ui21-run{width:min(100%,390px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #615848;background:#151c1c;gap:1px;padding:2px}
+#menu.ui21-pause .ui21-run-stat{display:flex;flex-direction:column;gap:4px;padding:7px 4px;background:#292f2b;align-items:center;line-height:1.15}
+#menu.ui21-pause .ui21-run-stat strong{font:750 14px/1.15 var(--u21-font);color:#ecd3a0;font-variant-numeric:tabular-nums}
+#menu.ui21-pause .ui21-run-stat small{font:450 10px/1.2 var(--u21-font);color:#bcb8a8}
+#menu.ui21-shop .wallet{font:700 13px/1.25 var(--u21-font);letter-spacing:.02em;width:min(100%,630px);background:#262a26;color:#efd598;border:1px solid #665a44;padding:9px}
+#menu.ui21-shop .stock-list{flex:1 1 180px;max-height:min(60vh,570px);min-height:82px;width:min(100%,750px);display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#menu.ui21-shop .stock-list .ui21-goods{grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:3px 8px;align-content:start;min-height:70px;flex:none;padding:8px}
+#menu.ui21-shop .stock-list .ui21-goods canvas{grid-column:1;grid-row:1/span 3;align-self:center}
+#menu.ui21-shop .stock-list .ui21-goods b{grid-column:2;grid-row:1}
+#menu.ui21-shop .stock-list .ui21-goods small{grid-column:2/-1;grid-row:2;line-height:1.3}
+#menu.ui21-shop .ui21-price{grid-column:3;grid-row:1;align-self:start;text-align:right;font:750 11px/1.2 var(--u21-font);color:#ead098;white-space:nowrap;letter-spacing:-.02em}
+#menu.ui21-shop .ui21-stock-note{grid-column:2/-1;grid-row:3;color:#b4c7a6;font:550 10px/1.25 var(--u21-font)}
+#menu.ui21-shop .ui21-goods:disabled{opacity:.68}
+#menu.ui21-shop .ui21-goods:disabled .ui21-stock-note{color:#e4b7a3}
+#menu.ui21-shop button[data-a="leave"]{flex:0 0 auto}
+#menu.ui21-save .save17-card{width:min(100%,590px);max-width:none;background:#1f2726;border-color:#756449;box-shadow:inset 0 0 0 2px #151b1b;padding:12px;gap:8px;text-align:left;color:#e8dfcb}
+#menu.ui21-save .save17-card button{width:100%;min-height:44px;font-size:12px}
+#menu.ui21-save .save17-status{font:700 12px/1.4 var(--u21-font);color:#ecd198}
+#menu.ui21-save .save17-card textarea{min-height:100px;max-height:28vh;background:#101718;color:#e8dfcb;border:1px solid #72644e;outline:none;padding:10px;border-radius:3px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;-webkit-user-select:text;user-select:text;touch-action:pan-y}
+#menu.ui21-save .save17-card textarea:focus{border-color:#e1ba7a}
+#menu.ui21-save .save17-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#menu.ui21-save .save17-file{border:1px solid #645a49;background:#252e2b;padding:10px;border-radius:3px;font:650 12px/1.35 var(--u21-font);color:#e2d2b4}
+#menu.ui21-save .save17-card small,#menu.ui21-save .save17-message{font:450 11px/1.45 var(--u21-font);color:#bbb6a9;overflow-wrap:anywhere}
+#menu.ui21-save input[type=file]{font:12px var(--u21-font);color:#ddd3bf;width:100%;margin-top:5px}
+#menu.inv20{background:radial-gradient(ellipse at 50% 0%,#34382f,#171f20 55%,#111719)}
+#menu.inv20 .i20-eyebrow{color:#d0b07c}
+#menu.inv20 .i20-item.selected{box-shadow:inset 3px 0 #c49a5e;border-color:#dfb678}
+#nav20-atlas .nav20-book{background:linear-gradient(145deg,#30362d,#182221 65%);border-color:#ad8e5c;border-radius:5px;color:#f1e4c9}
+#nav20-atlas .nav20-head{border-bottom-color:#6e6048}
+#nav20-atlas .nav20-region-icon{background:#141c1a;border-color:#665944}
+#nav20-atlas .nav20-stage{border-color:#62594a}
+#nav20-atlas .nav20-stage-boss{border-color:#aa795f}
+#nav20-atlas .nav20-stage.is-selected{border-color:var(--nav20-accent)}
+#nav20-atlas .nav20-stage-boss.is-selected{border-color:#e0aa68}
+#nav20-atlas .nav20-go{background:linear-gradient(180deg,#886238,#6d4d2d);border-color:#dcba7e;color:#fff1d2}
+#fatal{font-family:var(--u21-font);border-radius:4px;background:#211e20;border-color:#e3aa75}
+#fatal button{min-height:44px;color:#f5e1bc;background:#583e2c;border:1px solid #dbb078;border-radius:3px}
+/* A compact letterpress HUD: no large translucent panel over the world.
+   Fixed boss health at the top; stats and alerts occupy separate bands. */
+#hud10{color:#f4ead1;font-family:var(--u21-font);font-weight:650;line-height:1.15;text-shadow:0 1px 2px #111719,1px 0 #111719,-1px 0 #111719,0 -1px #111719}
+#hud10 .h10-left{max-width:min(49vw,190px);gap:3px}
+#hearts10{gap:2px;max-width:100%}
+#hearts10 svg{width:14px;height:13px;filter:drop-shadow(0 1px 1px #111719)}
+#st10{height:8px;max-width:100%;border-color:#afa17a;border-radius:1px;background:#1a2220;box-shadow:0 1px 3px #1119}
+#stfill10{transition:none!important;box-shadow:inset 0 1px #e1efc340}
+#stnum10{font:650 10px/1.1 var(--u21-font);color:#e2eccb;letter-spacing:.015em}
+#xp10{height:3px;max-width:100%;border:0;background:#252723}
+#xpfill10{background:#d7b574}
+#level10{font:650 10.5px/1.2 var(--u21-font);color:#f2dec0}
+.h10-right{font:650 11px/1.3 var(--u21-font);max-width:calc(44vw - 56px);white-space:nowrap;letter-spacing:.01em}
+#gold10{color:#f4d28e}#ore10{color:#c9d5d3}#place10{color:#e4e6d4}
+#boss10{top:calc(3px + env(safe-area-inset-top,0px));width:min(72vw,520px)}
+#bossname10{font:700 11px/1.15 var(--u21-font);letter-spacing:.045em;color:#fae3ba;text-shadow:0 1px 2px #100f10;margin-bottom:3px}
+#bossbar10{height:8px;border-color:#c3a97a;border-radius:1px;background:#2e2625;box-shadow:0 1px 4px #131414}
+#bossfill10{background:linear-gradient(180deg,#c37665,#853d3c);transition:width .1s}
+#bossstance10{background:#d7b578;height:2px;opacity:.82}
+#testmode14-badge{top:91px;left:50%;font:650 9px/1.25 var(--u21-font);border-radius:2px;padding:2px 6px;background:#242a24;border-color:#827555;color:#ded9c6;max-width:80%;text-overflow:ellipsis;overflow:hidden}
+#testmode14-badge.armed{background:#463921;color:#ffe5ad;border-color:#d6ad66}
+#hud10.boss17active #testmode14-badge{top:123px}
+#toast10{
+ position:absolute;top:111px!important;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:min(84vw,440px);
+ overflow:visible;white-space:normal;text-overflow:clip;line-height:1.2;
+ font:650 11px/1.3 var(--u21-font);color:#f3e5c4;text-shadow:0 1px 2px #0e1516,1px 0 #0e1516,-1px 0 #0e1516;
+ pointer-events:none;transition:opacity .15s;
+}
+#toast10 .ui21-toast-title{display:inline-block;padding:3px 8px;border-block:1px solid #aa956755;background:#151d1de3;font:700 11.5px/1.25 var(--u21-font);letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
+#toast10 .ui21-toast-sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:100%;padding:2px 6px 3px;margin:0 auto;background:#151d1dbb;color:#ded9c4;font:500 10.5px/1.3 var(--u21-font);white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+#hud10.boss17active #toast10{top:144px!important}
+#potion12-effects{max-width:min(43%,156px);right:0;top:50px}
+#hud10.boss17active #potion12-effects{top:84px}
+#potion12-effects span{background:#1b2220ef;border-radius:2px;font:650 9px/1 var(--u21-font);padding:3px 4px}
+#pz{color:#eddbb6;background:#222b28e8;border-color:#bca16f;border-radius:4px;font:800 13px/1 var(--u21-font)}
+#btns b[data-k]{filter:none}
+#wbar canvas,#pbar13{border-color:#d2ae6c;background:#2a322be8;border-radius:5px}
+#wbar canvas.on,#pbar13{border-color:#e4bc73;background:#44412fe8}
+@media(min-width:700px) and (min-height:500px){
+ #menu.ui21-home .ui21-home-shell{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-areas:'identity setup' 'actions setup';max-width:850px;gap:14px;padding-top:4vh}
+ #menu.ui21-home .ui21-identity{padding:24px 6px 10px}
+ #menu.ui21-home .ui21-setup{align-self:start;padding:16px}
+ #menu.ui21-home .ui21-home-actions{margin-top:-2px}
+ #menu.ui21-shop .stock-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape){
+ #menu.ui21-home:not(.inv20){background:linear-gradient(90deg,#10181882,#111719c7 38%,#111719f2 70%);padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+ #menu.ui21-home .ui21-home-shell{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'identity setup' 'actions setup';align-items:start;gap:9px}
+ #menu.ui21-home .ui21-identity{padding:8px 4px 0}
+ #menu.ui21-home .brand{font-size:clamp(28px,5vw,46px);margin:0}
+ #menu.ui21-home .subtitle{font-size:10px;margin-top:5px}
+ #menu.ui21-home .intro{font-size:11px;margin:7px auto 4px}
+ #menu.ui21-home .record{margin-top:5px;font-size:10px}
+ #menu.ui21-home .classes .cc{padding:6px 4px;min-height:95px}
+ #menu.ui21-home .classes canvas{width:29px;height:35px}
+ #menu.ui21-home .ui21-setup{padding:9px;gap:6px}
+ #menu.ui21-home .ui21-home-actions{padding:7px}
+ #menu.ui21-shop .stock-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:calc(100vh - 154px);min-height:76px}
+ #menu.ui21-shop .stock-list .ui21-goods{grid-template-columns:36px minmax(0,1fr) auto;gap:3px 5px}
+ #menu.ui21-shop .stock-list .ui21-goods canvas{width:34px;height:34px}
+ #menu.ui21-shop .stock-list .ui21-goods b{font-size:12px}
+ #menu.ui21-shop .ui21-price{font-size:10.5px}
+ #hud10 .h10-left{max-width:min(29vw,176px)}
+ #hud10.boss17active .h10-left,#hud10.boss17active .h10-right{top:2px}
+ .h10-right{max-width:100px}
+ #boss10{left:calc(env(safe-area-inset-left,0px) + min(29vw,176px) + 13px);right:calc(env(safe-area-inset-right,0px) + 176px);width:auto;transform:none}
+ #testmode14-badge{top:0;max-width:min(44vw,250px)}
+ #hud10.boss17active #testmode14-badge{top:26px}
+ #toast10{top:27px!important;max-width:min(43vw,440px)}
+ #hud10.boss17active #toast10{top:48px!important}
+ #potion12-effects,#hud10.boss17active #potion12-effects{top:51px;max-width:min(28vw,130px)}
+}
+@media(orientation:landscape) and (max-width:650px){
+ #boss10{left:calc(env(safe-area-inset-left,0px) + 8px);right:calc(env(safe-area-inset-right,0px) + 64px);width:auto;transform:none}
+ #hud10.boss17active .h10-left,#hud10.boss17active .h10-right{top:28px}
+ #hud10.boss17active #potion12-effects{top:80px}
+ #hud10.boss17active #testmode14-badge{top:29px;max-width:40vw}
+ #hud10.boss17active #toast10{top:54px!important;max-width:40vw}
+ html.ui21-boss #wbar{top:calc(env(safe-area-inset-top,0px) + 114px)!important}
+}
+@media(orientation:landscape) and (max-height:470px){
+ #menu:not(.home):not(.inv20):not(.quest21){padding-top:calc(env(safe-area-inset-top,0px) + 6px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px);gap:6px}
+ #menu:not(.home):not(.inv20):not(.quest21)>h1{font-size:24px;margin:0}
+ #menu:not(.home):not(.inv20):not(.quest21)>h1::after{margin:4px auto 0}
+ #menu:not(.home):not(.inv20):not(.quest21)::before{font-size:8px;margin:0}
+ #menu:not(.home):not(.inv20):not(.quest21)>p{font-size:11px;line-height:1.25}
+ #menu.ui21-shop .wallet{padding:5px;font-size:12px}
+ #menu.ui21-shop .stock-list{max-height:calc(100vh - 154px)}
+ #menu.ui21-home .ui21-home-shell{gap:6px}
+ #menu.ui21-home .ui21-crest{font-size:10px;margin-bottom:5px}
+ #menu.ui21-home .ui21-setup .row .cc{min-height:48px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #menu.ui21-home .ui21-home-shell{gap:8px}
+ #menu.ui21-home .ui21-identity{padding-top:22px}
+ #menu.ui21-home .brand{font-size:31px}
+ #menu.ui21-home .classes .cc{min-height:104px}
+ #menu.ui21-home .classes small{font-size:9.5px}
+ #menu.ui21-home .classes strong{font-size:11px}
+ #menu.ui21-home .ui21-setup{padding:8px}
+ #menu.ui21-shop .stock-list .ui21-goods{grid-template-columns:34px minmax(0,1fr) auto;gap:3px 5px}
+ #menu.ui21-shop .stock-list .ui21-goods canvas{width:32px;height:32px}
+ #menu.ui21-shop .stock-list .ui21-goods b{font-size:12px}
+ #menu.ui21-shop .ui21-price{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#toast10,#bossfill10{transition:none}}
+
 </style></head><body>
 <canvas id="c"></canvas><div id="fatal"><b>Эмберфорд — ошибка отрисовки</b><div id="fatalText"></div><button onclick="location.reload()">Перезапустить игру</button></div>
 <div id="zl"></div><i id="base"></i><i id="knob"></i><div id="wbar"></div><div id="pz">II</div>
@@ -742,7 +959,7 @@ const CAVEM=['bat','spider','ghoul','rat','beetle','slime','jelly','skel','wisp'
 function poolOf(){return LVD.b.pool.slice()}
 function startLevel(i){SIDE_SCENE=null;SIDE_SCENE_KEY='';LI=i;LVD=lvDef(i);if(!HC&&i%6===0)ckSave(i);LV=LVD.v==='s'?buildSide(LVD):buildTop(LVD);const side=LVD.v==='s',b=LVD.b;
  P.x=LV.sx;P.y=LV.sy;unstick();P.vy=0;P.fx=1;P.fy=0;P.atkT=P.roll=0;P.inv=1;P.st=P.mst;enemies=[];projs=[];drops=[];parts=[];nums=[];items=[];ghosts=[];portal=null;
- const sc=1+i*.1,n=Math.min(26,5+(i*.35|0)+LVD.k*2),pl=poolOf();
+ const sc=1+i*.1,n=region21Count(i,LVD),pl=poolOf();
  if(LVD.boss){for(let j=0;j<2;j++){const[x,y]=spawnPos();enemies.push(mkE(pick(pl.filter(q=>!EN[q].fly)),x,y,sc))}enemies.push(mkE(b.boss,LV.w*TS/2,5*TS+8,sc,1))}
  else for(let j=0;j<n;j++){const k=pick(pl),[x,y]=side?spawnSeg(EN[k].fly,j,n):spawnPos(EN[k].fly);enemies.push(mkE(k,x,y,sc))}
  for(let j=0;j<7+LVD.k*2;j++){const[x,y]=spawnPos();items.push({t:'b',x,y:y+(side?3:0)})}
@@ -1753,7 +1970,7 @@ function coverArt(){if(cover9)return cover9;const[c,x]=cvs(320,180),r=sr(211);co
  return cover9=c}
 const drawOld9=draw;draw=function(t){if(ST!=='menu')return drawOld9(t);cx.fillStyle='#192b31';cx.fillRect(0,0,W,H);const c=coverArt(),scale=Math.max(W/c.width,H*.62/c.height),ww=c.width*scale,hh=c.height*scale;cx.drawImage(c,Math.round((W-ww)/2),0,Math.round(ww),Math.round(hh));cx.fillStyle='#131c1e';cx.fillRect(0,hh,W,H-hh)};
 const oldMenu9=menu;menu=function(t,s,b){$('#menu').classList.remove('home');oldMenu9(t,s,b)};
-title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Десять земель. Десять владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 60 · Версия 20<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
+title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Десять земель. Десять владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 60 · Версия 21<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
  CL.forEach((cl,i)=>{let b=document.createElement('button');b.className='cc'+(SEL.c===i?' on':'');b.dataset.c=i;let im=document.createElement('canvas');im.width=16;im.height=21;im.getContext('2d').drawImage(PFC[i].d[0],0,0);b.append(im);b.insertAdjacentHTML('beforeend','<strong>'+cl.n+'</strong><small>'+cl.d.split('.')[0]+'</small>');m.querySelector('.classes').append(b)})};
 // Clearer path and scenery without oversized mixed-resolution stickers.
 forestDecor=function(t,vil){const g=LV.g,w=LV.w,h=LV.h,bi=LVD.i/6|0;let x0=Math.max(1,cam.x/TS|0),x1=Math.min(w-2,(cam.x+W)/TS+2|0),y0=Math.max(1,(cam.y/TS|0)-2),y1=Math.min(h-2,(cam.y+H)/TS+2|0);
@@ -1955,7 +2172,7 @@ forestDecor=function(t,vil){if(vil||!LV||!texReady10)return;const w=LV.w,h=LV.h,
  if(g[i]===1&&r%9===0&&[g[i-1],g[i+1],g[i-w],g[i+w]].filter(v=>v===1).length<=2){const n=bi===0||bi===2?(r%3===0?'oak2':'oak'):bi===3?'rock':bi===4||bi===7?'pine':bi===5||bi===8?'rock':'fir';stamp10(cx,n,wx-18,wy-33,36,37)}
  else if(g[i]===0&&r%53===0&&(!LV.path||!LV.path.has(i))){const n=bi===0||bi===2?['bush','flowerpink','flowerwhite','rock'][r%4]:['rock','stump','bush2'][r%3];stamp10(cx,n,wx-5,wy-9,11,11)}
  }};
-const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='60 уровней · Версия 20 · WASD / J / K / F'};
+const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='60 уровней · Версия 21 · WASD / J / K / F'};
 const oldCover10=coverArt;coverArt=function(){const c=oldCover10();if(texReady10&&!c._v10){const x=c.getContext('2d');x.fillStyle='#192d2e';x.fillRect(141,118,40,44);stamp10(x,'hero_0_0',143,118,38,44);c._v10=true}return c};
 // Faster, wider weapons with genuine build roles. Low stamina still matters.
 const P10={sword:[.28,.40,7,30,.83],dagger:[.18,.38,5,25,.75],axe:[.38,.47,10,32,1],
@@ -2095,7 +2312,7 @@ function stamp11(ctx,key,x,y,w,h){const im=asset11(key);if(!im)return false;cons
 const classKeys11=['hero','female','berserk'];
 function baseHero11(cls,row,frame){let cl=clampClass11(cls),im=cl===0?asset10('hero_'+row+'_'+frame):asset11(classKeys11[cl]+'_'+row+'_'+frame);return im||PFC[cl].d[frame%3]}
 function clampClass11(i){return Math.max(0,Math.min(2,Number(i)||0))}
-const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='60 уровней · Версия 20 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
+const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='60 уровней · Версия 21 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
 const baseCover11=coverArt;coverArt=function(){const c=baseCover11();if(ready11&&c._class11!==SEL.c){const x=c.getContext('2d'),im=baseHero11(SEL.c,0,0);x.fillStyle='#192d2e';x.fillRect(141,118,40,44);const h=43,w=h*im.width/im.height;x.drawImage(im,161-w/2,119,w,h);c._class11=SEL.c}return c};
 // Restore the textured grass/cobblestone from v9. The original atlas now
 // supplements terrain again, while real tree sprites occupy obstacle tiles.
@@ -3068,7 +3285,7 @@ fit12();
 function layout12(){const b=$('#btns');if(!b)return;if(LVD?.v==='s')b.classList.add('side12');else b.classList.remove('side12')}
 const oldHudHero12=hud;hud=function(){layout12();oldHudHero12()};const oldBarHero12=wbar;wbar=function(){oldBarHero12();layout12()};
 // The class picker never shows the provisional idle asset if the proper frame atlas is still decoding.
-const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='60 уровней · Версия 20 · WASD / J / K / F'};
+const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='60 уровней · Версия 21 · WASD / J / K / F'};
 // Directional original villagers; the two roaming villagers retain their
 // native articulated walk sprites from the expansion module.
 function hasNpcArt12(k){return heroReady12&&k!=='huntress12'&&k!=='chronicler12'&&!!HERO_MAP12['npc12_'+k+'_0']}
@@ -3970,7 +4187,7 @@ function drawProjectile13(p,t){const kind=p.kind13||p.w10?.k||(p.f?'magic':'enem
  else if(kind==='wand'||kind==='magic'){cx.globalAlpha=.34;pixPoly13(cx,p.c||'#a6caf0',[[4,0],[0,-3],[-5,0],[0,3]]);cx.globalAlpha=1;pixPoly13(cx,p.c||'#a6caf0',[[3,0],[0,-2.3],[-3,0],[0,2.3]]);pixPoly13(cx,'#f3edc8',[[1.5,0],[0,-1],[-1.5,0],[0,1]])}
  else{cx.fillStyle='#633d35';cx.fillRect(-4,-2,7,4);cx.fillStyle=p.c||'#e6a16c';cx.fillRect(-2,-1.4,5,2.8);cx.fillStyle='#f1d0ab';cx.fillRect(1,-.6,2,1.2)}
  cx.restore()}
-const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // ===== Emberford 13: separate quick-select potion slot and healing-first loot =====
 // A native button is distinct from the flask action: switching never consumes a dose.
@@ -4482,7 +4699,7 @@ function drawCombatHero15(t){const wp=WP[P.ws[P.wi]],a=P.action,w=a?.w||wp;if(!w
  if(back){equip();renderBody()}else{renderBody();equip();cx.fillStyle='#594337';cx.fillRect(q13(grip.x-.5),q13(grip.y-.5),1,1);cx.fillStyle=P.ar?'#b09a80':'#c8a07b';cx.fillRect(q13(grip.x),q13(grip.y-.5),.5,.5)}cx.restore();if(a)detailTrail15(w,s,a,ph,aim,px,P.y,dir)
 }
 drawHero10=drawCombatHero15;
-const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // EMBERFORD v14: voluntary, sandboxed session test mode. Never stored in a save.
 let testMode14=false,testRun14=false,testSafe14=null;
@@ -5807,7 +6024,7 @@ function drawCombatHero16(t){
  cx.restore();if(a)weaponTrail16(w,s,a,ph,aim,side,sign,r,px,P.y);
 }
 drawHero10=drawCombatHero16;
-const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // Extracted from owner-supplied sprite sheet; native opaque pixel art and original animation frames.
 const H17PAL=["#000000","#f8eed8","#e7dac1","#e2cfb2","#d7cdb2","#d2c1a7","#b5a692","#a79e8d","#a09581","#9a8f7a","#928572","#7c756b","#6f675b","#6e5e4a","#665c4d","#5e5a59","#5e5847","#5f513e","#54504a","#554a3b","#53422d","#4a4749","#4a4439","#483d37","#483920","#403e40","#403c2f","#3c383a","#3f3829","#3c3436","#343334","#403420","#373324","#3f2d1a","#382c20","#342d2f","#342b1b","#2f2d2e","#2c292d","#2e2b1f","#2c271e","#342413","#2c241c","#282426","#282317","#2e1f0e","#271f17","#2a1b0b","#291504","#232320","#221f1d","#201d20","#211d12","#211a1b","#211909","#1a191b","#1a180f","#1d1413","#201402","#161417","#16130a","#190f08","#190b04","#0f0d0b","#0b0504"];
@@ -7091,7 +7308,7 @@ const staminaPlayer17=player;player=function(dt){if(ST!=='play'||!P)return stami
 // The top boss UI is a single compact DOM bar. On boss maps other counters
 // move down just enough to avoid overlap. Actual boss HP and poise untouched.
 const previousHUD17=hud;hud=function(){previousHUD17();if(ST!=='play')return;const el=$('#hud10'),boss=enemies.find(e=>e.boss&&e.hp>0);if(el)el.classList.toggle('boss17active',!!boss);if(boss){const toast=$('#toast10');if(toast)toast.style.top='95px';const fill=$('#bossfill10');if(fill)fill.style.width=(100*cl(boss.hp/boss.mhp,0,1))+'%';const st=$('#bossstance10');if(st)st.style.transform='scaleX('+cl(boss.pz/(boss.pzmax17||boss.mhp*.14),0,1)+')'}};
-const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // Emberford XVII — one canonical price list, applied before shop UI and purchase checks.
 // A player pays for convenience: stronger healing NEVER undercuts its constituent small potions.
@@ -7932,7 +8149,7 @@ drawHero10=drawCombatHero18;
 // User asked for a modest real boss HP increase as well as a wider display.
 // Retain the progression/attack scripts and all poise/recovery windows.
 for(let i=0;i<BS.length;i++)BS[i].hp=Math.ceil(BS[i].hp*1.10);
-const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // EMBERFORD XVIII: persistent, physically small village revival shrine.
 // A death is committed after the combat tick. Keep the failed encounter's
@@ -8848,7 +9065,7 @@ function drawCombatHero19(t){
  const w=P.action?.w||WP[P.ws[P.wi]],a=P.action;if(!w)return;const m=motionFrame12(t),side=LVD.v==='s',px=q13(P.x),py=q13(P.y+P.r),shot=rangedShotPose14()||{phase:'idle',draw:0,release:0,fx:P.fx,fy:P.fy};
  let fx=P.fx,fy=P.fy,face=P.fx<-.05?-1:1;if(side){const elevated=a&&!w.ranged?a.sideAim19:null;if(elevated){fx=elevated.fx;fy=elevated.fy;face=elevated.face||face}else if(a&&w.ranged){fx=shot.fx;fy=shot.fy;face=Math.abs(fx)>.12?(fx<0?-1:1):face}else{fx=face;fy=0}}else if(a&&w.ranged){fx=shot.fx;fy=shot.fy}else if(!a){if(P.roll>0&&(P.rollX||P.rollY)){fx=P.rollX;fy=P.rollY}else if(m.moving){const [ix,iy]=moveInput9(),d=Math.hypot(ix,iy);if(d>.18){fx=ix/d;fy=iy/d}}}
  if(!fx&&!fy){if(side)fx=face;else fy=1}if(!side)face=fx<-.1?-1:fx>.1?1:(m.row===1||m.row===2?-1:1);
- const aim=Math.atan2(fy,fx),row=direction19(fx,fy,side,face),ph=phase13(a),s=attackStyle13(w,a?.kind??P.kind),back=row===2||row===3||row===5;
+ const row=direction19(fx,fy,side,face),aim=a?Math.atan2(fy,fx):walkAim21(row,fx,fy,side),ph=phase13(a),s=attackStyle13(w,a?.kind??P.kind),back=row===2||row===3||row===5;
  let z=jumpVisual19.get(P);if(!z){z={ground:P.gr,land:0};jumpVisual19.set(P,z)}if(side&&P.gr&&!z.ground)z.land=t+110;z.ground=P.gr;
  let pose=m.moving?'walk':'idle',frame=m.frame;if(P.roll>0)pose='roll';else if(side&&!P.gr)pose=P.vy<0?'jump':'fall';else if(side&&z.land>t)pose='land';
  if(a&&P.roll<=0){if(w.ranged){if(side&&!P.gr&&(shot.phase==='draw'||shot.phase==='release'))pose='jumpbow';else if(shot.phase==='draw')pose='bowdraw';else if(shot.phase==='release')pose='bowrelease';else if(shot.phase==='recover'&&!m.moving)pose='recover';frame=m.moving?m.frame:shot.phase==='draw'?Math.min(3,Math.floor(shot.draw*4)):0}
@@ -8871,7 +9088,7 @@ function drawCombatHero19(t){
  cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
 }
 drawHero10=drawCombatHero19;
-const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='60 уровней · Версия 20 · WASD / J / K / E / F'};
+const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='60 уровней · Версия 21 · WASD / J / K / E / F'};
 
 // Emberford v19 · one captured pointer owns each action. Existing keyboard
 // bindings remain untouched, and the original pr/hold10 input contract is
@@ -9480,7 +9697,1239 @@ document.addEventListener('keydown',e=>{
 },true);
 nav20SyncEntry();
 
-let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;try{if(ST==='play'){if(!pauseFrame20(dt))upd(dt)}draw(t)}catch(e){showFault(e)}requestAnimationFrame(loop)}
+// EMBERFORD XXI: genuinely different regional expeditions.
+// Top-down routes and side profiles are authored per biome, with seeded variations.
+// Original map dimensions and renderer are retained, so old saves remain portable.
+const REGION21_RULES=[
+ ['Полянка жизни','Зелёные поляны восстанавливают силы вне боя.','#a9ce8a','grove'],
+ ['Печати склепов','Нажимная печать предупреждает о вылете шипов.','#ddc29a','plate'],
+ ['Вязкие топи','Илистые участки замедляют ходьбу; настилы безопасны.','#9da84f','mire'],
+ ['Жар песков','Раскалённый песок расходует выносливость.','#f1b269','heat'],
+ ['Ледяное стекло','Гладкий лёд ускоряет бег и немного продлевает скольжение.','#a0e3ef','ice'],
+ ['Дыхание вулкана','Трещины предупреждают о выбросе лавы.','#ef9467','vent'],
+ ['Потоки ветра','Ветровые дороги ускоряют ходьбу и усиливают прыжки.','#bde3e2','wind'],
+ ['Рунные резонаторы','Обычный удар над руной возвращает часть сил; у руны есть перерыв.','#b9aeed','rune'],
+ ['Разломы тьмы','Гравитация разлома слегка тянет внутрь и поглощает силы.','#b886be','rift'],
+ ['Королевский обстрел','Золотые насечки отмечают линии периодических залпов.','#e2c47d','volley']
+];
+function region21Count(i,L){const b=i/6|0,k=L.k;return Math.min(15,5+Math.round(b*.56)+k+(k===4?1:0));}
+function region21R(i,salt=0){return sr((Math.imul(i+1,17431)^Math.imul((saveSeed17||13757)+salt,53171))>>>0)}
+function region21Inside(r,x,y){return x>=1&&y>=1&&x<r.w-1&&y<r.h-1}
+function region21Map(L){
+ const w=L.w,h=L.h,b=L.i/6|0,k=L.k,mid=w>>1,sy=h-3,ey=4,g=new Uint8Array(w*h),wat=new Uint8Array(w*h),path=new Set(),r=region21R(L.i,51),S={w,h,g},id=(a,z)=>z*w+a,ok=(a,z)=>region21Inside(S,a,z);
+ const mark=(a,z,v=1,liquid=false)=>{a=Math.round(a);z=Math.round(z);if(!ok(a,z))return;let i=id(a,z);g[i]=v;wat[i]=liquid&&v===1?1:0};
+ const rect=(x,y,ww,hh,v=1,liquid=false)=>{for(let z=Math.round(y);z<Math.round(y+hh);z++)for(let a=Math.round(x);a<Math.round(x+ww);a++)mark(a,z,v,liquid)};
+ const ellipse=(x,y,rx,ry,v=1,liquid=false)=>{for(let z=Math.ceil(y-ry);z<=y+ry;z++)for(let a=Math.ceil(x-rx);a<=x+rx;a++)if(((a-x)/rx)**2+((z-y)/ry)**2<=1)mark(a,z,v,liquid)};
+ const line=(a,z,c,d,width=1,road=true)=>{const n=Math.max(Math.abs(c-a),Math.abs(d-z),1);for(let t=0;t<=n;t++){const u=Math.round(a+(c-a)*t/n),v=Math.round(z+(d-z)*t/n);for(let j=-width;j<=width;j++)for(let i=-width;i<=width;i++)if(ok(u+i,v+j)){mark(u+i,v+j,0);if(road)path.add(id(u+i,v+j))}}};
+ const route=(pts,width=1)=>{for(let j=1;j<pts.length;j++)line(...pts[j-1],...pts[j],width,true)};
+ const center=(x,y,rx=3,ry=3,road=false)=>{ellipse(x,y,rx,ry,0);if(road)for(let z=Math.ceil(y-ry);z<=y+ry;z++)for(let a=Math.ceil(x-rx);a<=x+rx;a++)if(ok(a,z)&&((a-x)/rx)**2+((z-y)/ry)**2<=1)path.add(id(a,z))};
+ const Y=f=>Math.round(ey+(sy-ey)*f),X=f=>Math.round(w*f),flip=k===2?-1:1,offs=a=>flip*a;
+ // Biome topology, not a random shuffle of a shared maze.
+ if(b===0){
+  // Three woodland clearings and a split woodland trail, still dense with native trees.
+  for(let n=0;n<21+k;n++)ellipse(3+r()*(w-6),6+r()*(h-12),2+r()*3.5,2+r()*3.5);
+  const a=mid+offs(5),c=mid-offs(6);center(a,Y(.72),5,5);center(c,Y(.38),5,4);center(mid,Y(.12),5,4);
+  route([[mid,sy],[a,Y(.78)],[a,Y(.62)],[c,Y(.43)],[c,Y(.26)],[mid,ey]],1);
+  route([[a,Y(.72)],[X(.8),Y(.52)],[c,Y(.38)]],1);
+  for(let j=0;j<3;j++)center(X(j%2?.24:.74),Y(.2+j*.25),3.7,3.8);
+ }else if(b===1){
+  // Catacomb crypts with nave, transverse burial aisles and a pair of rooms at each junction.
+  rect(1,1,w-2,h-2);
+  const ca=X(.22),cb=X(.78),y1=Y(.78),y2=Y(.51),y3=Y(.22);
+  route([[mid,sy],[mid,ey]],1);
+  for(const z of [y1,y2,y3]){rect(ca-4,z-4,9,9,0);rect(cb-4,z-4,9,9,0);route([[ca,z],[cb,z]],1);}
+  center(mid,y2,4,5,true);route([[ca,y1],[ca,y3]],1);
+  if(k===2||k===4)route([[cb,y2],[cb,y3]],1);
+ }else if(b===2){
+  // Peat pools separate islands. Three broad boardwalk crossings remain clear.
+  for(let j=0;j<5;j++)ellipse(X(j%2?.73:.26),Y(.13+j*.17),w*.22,4+r()*2,1,true);
+  for(let j=0;j<4;j++)ellipse(X(j%2?.72:.28),Y(.82-j*.22),2+r()*2,3);
+  const a=X(.63),c=X(.38);
+  route([[mid,sy],[a,Y(.84)],[a,Y(.59)],[c,Y(.55)],[c,Y(.27)],[mid,ey]],1);
+  route([[a,Y(.72)],[X(.82),Y(.64)],[a,Y(.59)]],1);route([[c,Y(.55)],[X(.18),Y(.44)],[c,Y(.28)]],1);
+  for(const z of [Y(.83),Y(.55),Y(.28)])center(mid,z,4,3);
+ }else if(b===3){
+  // Sandstone canyon: large open dune courts linked by two slanted escarpments.
+  for(let z=8;z<h-5;z++){const d=Math.round(3*Math.sin(z*.18+k));rect(1,z,4+d+2,1);rect(w-7+d,z,7-d,1)}
+  for(let j=0;j<3;j++){const z=Y(.2+j*.28),left=j%2===0;for(let a=4;a<w-4;a++)if(left?a<mid+offs(4):a>mid+offs(-4))mark(a,z+Math.floor((a-mid)*.11)),mark(a,z+1+Math.floor((a-mid)*.11))}
+  route([[mid,sy],[mid-offs(7),Y(.76)],[mid+offs(7),Y(.53)],[mid-offs(5),Y(.30)],[mid,ey]],2);
+  center(mid,Y(.59),7,4);center(mid,Y(.19),6,4);for(let j=0;j<7;j++)ellipse(X(.2+r()*.6),Y(.1+r()*.8),1.2+r()*1.5,1.3+r()*1.5);
+ }else if(b===4){
+  // Glacier shelves with mirrored ridges and a central wide frozen lake.
+  for(let j=0;j<6;j++){const z=Y(.11+j*.15);ellipse(X(j%2?.82:.18),z,6+r()*3,2+r()*2)}
+  ellipse(mid,Y(.49),w*.23,h*.19,0);
+  route([[mid,sy],[mid+offs(6),Y(.80)],[mid+offs(2),Y(.60)],[mid-offs(5),Y(.32)],[mid,ey]],2);
+  route([[mid+offs(6),Y(.72)],[mid-offs(10),Y(.50)],[mid-offs(5),Y(.32)]],1);center(mid,Y(.49),6,5);
+ }else if(b===5){
+  // Basalt islands across two glowing lava rivers, linked by stone bridges.
+  for(let j=0;j<3;j++){let z=Y(.23+j*.25);for(let a=1;a<w-1;a++){const bend=Math.round(2*Math.sin(a*.20+j+k));rect(a,z+bend-1,1,3+(j%2),1,true)}}
+  for(let j=0;j<13;j++)ellipse(X(.1+r()*.8),Y(.08+r()*.86),1+r()*2.2,1+r()*2.2);
+  const a=mid+offs(7),c=mid-offs(8);route([[mid,sy],[a,Y(.86)],[a,Y(.68)],[c,Y(.56)],[c,Y(.39)],[mid,Y(.29)],[mid,ey]],1);
+  center(mid,Y(.84),5,3);center(c,Y(.50),5,4);center(mid,Y(.13),5,3);
+ }else if(b===6){
+  // Sky ruins: islands floating over abyss; actual bridges connect every plaza.
+  rect(1,1,w-2,h-2,1,true);
+  const nodes=[[mid,sy],[X(.28),Y(.77)],[X(.73),Y(.58)],[mid,Y(.40)],[X(.26),Y(.22)],[mid,ey]];
+  for(let j=0;j<nodes.length;j++)center(...nodes[j],j===2?7:5,4.7);
+  route(nodes,1);route([nodes[1],[X(.69),Y(.80)],nodes[2]],1);center(X(.69),Y(.80),4,4);
+  route([nodes[3],[X(.73),Y(.29)],nodes[5]],1);center(X(.73),Y(.29),4,4);
+ }else if(b===7){
+  // Radiating crystal galleries, jagged growths separating mirrored chambers.
+  rect(1,1,w-2,h-2);
+  const nodes=[[mid,sy],[X(.25),Y(.78)],[X(.75),Y(.78)],[mid,Y(.5)],[X(.23),Y(.23)],[X(.76),Y(.23)],[mid,ey]];
+  for(const a of nodes)center(...a,5.5,5);
+  for(const a of [[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6]])route([nodes[a[0]],nodes[a[1]]],1);
+  center(mid,Y(.5),6.5,5,true);
+ }else if(b===8){
+  // The abyss is a broken serpentine causeway with dangerous side rifts and pockets.
+  rect(1,1,w-2,h-2,1,true);
+  const nodes=[[mid,sy],[X(.72),Y(.81)],[X(.24),Y(.64)],[X(.72),Y(.42)],[X(.29),Y(.24)],[mid,ey]];
+  for(let j=0;j<nodes.length;j++)center(...nodes[j],j===3?6:5,4);
+  route(nodes,1);
+  const n=[X(.46),Y(.57)];center(...n,4,4);route([nodes[2],n,nodes[3]],1);
+  const t=[X(.46),Y(.22)];center(...t,4,3);route([nodes[3],t,nodes[5]],1);
+ }else{
+  // Royal fortress: central ceremonial avenue, symmetric guard halls and colonnades.
+  rect(1,1,w-2,h-2);
+  route([[mid,sy],[mid,ey]],2);
+  for(const z of [Y(.78),Y(.52),Y(.26)]){for(const x of [X(.22),X(.78)])rect(x-5,z-5,11,11,0);route([[X(.22),z],[X(.78),z]],2);}
+  route([[X(.22),Y(.78)],[X(.22),Y(.26)]],1);route([[X(.78),Y(.78)],[X(.78),Y(.26)]],1);
+  center(mid,Y(.12),8,4,true);
+  for(let z=Y(.86);z>=Y(.13);z-=5)for(const x of [mid-4,mid+4])rect(x,z,2,2);
+ }
+ // Final uninterrupted route into each room and gate. Maintain wide safe portal and spawn.
+ center(mid,sy,4,3,true);center(mid,ey,4,3,true);
+ // A later scenic boulder/colonnade must never obstruct an authored corridor.
+ for(const n of path){g[n]=0;wat[n]=0}
+ for(let a=0;a<w;a++){g[a]=g[(h-1)*w+a]=1;wat[a]=wat[(h-1)*w+a]=0}
+ for(let z=0;z<h;z++){g[z*w]=g[z*w+w-1]=1;wat[z*w]=wat[z*w+w-1]=0}
+ const seen=new Uint8Array(w*h),queue=[id(mid,sy)];seen[queue[0]]=1;
+ for(let j=0;j<queue.length;j++){let n=queue[j],a=n%w,z=n/w|0;for(let [x,y] of [[a-1,z],[a+1,z],[a,z-1],[a,z+1]])if(ok(x,y)&&!g[id(x,y)]&&!seen[id(x,y)]){seen[id(x,y)]=1;queue.push(id(x,y))}}
+ for(let n=0;n<g.length;n++){if(!g[n]&&!seen[n]){g[n]=1;if(b===2||b===5||b===6||b===8)wat[n]=1}if(g[n])path.delete(n)}
+ const free=queue.map(q=>[q%w,q/w|0]),out={w,h,g,cave:[1,5,7,8,9].includes(b),free,sx:mid*TS+8,sy:sy*TS+8,px:mid*TS+8,py:ey*TS+8,path};L._w12Water=wat;L.path=path;
+ return w12top(L,out);
+}
+const region21OldRoad=w12roadSet;
+w12roadSet=function(L,r){if(r.path instanceof Set&&r.path.size)return new Set(r.path);return region21OldRoad(L,r)};
+const region21OldTop=buildTop;
+buildTop=function(L){if(!L||L.boss||L.vil||!Number.isInteger(L.i))return region21OldTop(L);return region21Map(L)};
+// Side-view route profiles keep the true jump graph connected: a continuous ground
+// traverse with step heights <= one tile, plus ledges accessible within 3 tiles.
+function region21SideMap(L){
+ const {w,h}=L,b=L.i/6|0,k=L.k,r=region21R(L.i,79),g=new Uint8Array(w*h),gy=[],sp=[],base=h-5;
+ let prev=h-4;const profile=(u)=>{switch(b){
+  case 0:return base-2*Math.sin(u*3*Math.PI)-.7*Math.sin(u*11*Math.PI+k);
+  case 1:return base-(Math.floor(u*6)%2?2:0);
+  case 2:return base+1.5*Math.sin(u*6*Math.PI);
+  case 3:return base-3*Math.sin(u*2*Math.PI)-1.5*Math.sin(u*5*Math.PI);
+  case 4:return base-4*Math.abs(Math.sin(u*2.7*Math.PI));
+  case 5:return base+2.2*Math.sin(u*7*Math.PI)-Math.sin(u*2*Math.PI);
+  case 6:return base-3.8*Math.abs(Math.sin(u*4*Math.PI));
+  case 7:return base-2*Math.sin(u*9*Math.PI+k)-1.1*Math.sin(u*2*Math.PI);
+  case 8:return base-3*Math.sin(u*3*Math.PI)+2*Math.sin(u*7*Math.PI);
+  default:return base-3*Math.sin(u*Math.PI)-Math.floor(u*3)*.65;
+ }};
+ for(let a=0;a<w;a++){const wanted=a<6||a>w-7?h-4:cl(Math.round(profile(a/(w-1))),h-10,h-3);let y=cl(wanted,prev-1,prev+1);if(a<4||a>=w-4)y=h-4;gy[a]=y;prev=y;for(let z=y;z<h;z++)g[z*w+a]=1}
+ for(let a=0;a<w;a++)g[a]=1;for(let z=0;z<h;z++)g[z*w]=g[z*w+w-1]=1;
+ if(L.cs||[1,5,7,8,9].includes(b))for(let a=1;a<w-1;a++){let n=2+(b===8?Math.floor(1.5+1.3*Math.sin(a*.13)):0);for(let z=1;z<=n;z++)g[z*w+a]=1}
+ let stride=[11,17,14,18,12,16,10,12,17,15][b],width=[5,8,6,5,5,7,5,5,7,8][b];
+ for(let a=9;a<w-12;a+=stride){let len=width+Math.floor(r()*2),min=Math.min(...gy.slice(a,a+len)),max=Math.max(...gy.slice(a,a+len)),row=min-2-(b===6||b===7?1:0);if(row<5||max-row>4)continue;for(let j=a;j<a+len;j++)g[row*w+j]=1}
+ for(let a=3;a<w-2;a++)for(let z=3;z<h-2;z++)if(g[z*w+a]===1&&g[(z-1)*w+a]===0&&g[(z-2)*w+a]===0)sp.push([a,z]);
+ // Physical jump adjacency matches the original engine's documented movement envelope.
+ const key=p=>p[0]+','+p[1],start=sp.find(p=>p[0]===3&&p[1]===gy[3]),q=start?[start]:[],seen=new Set(q.map(key));for(let j=0;j<q.length;j++)for(const p of sp){if(seen.has(key(p)))continue;let dx=Math.abs(p[0]-q[j][0]),u=q[j][1]-p[1];if(dx<=(u<=0?4:u===1?3:u===2?2:1)&&u<=3){seen.add(key(p));q.push(p)}}
+ // Remove unreachable optional ledges, never create a blind cul-de-sac.
+ for(const p of sp)if(!seen.has(key(p))&&p[1]<gy[p[0]])g[p[1]*w+p[0]]=0;
+ const ground=q.filter(p=>p[1]===gy[p[0]]),safe=ground.length>=w-7&&q.some(p=>p[0]===w-3&&p[1]===gy[w-3]);
+ if(!safe)return region21OldSide(L);
+ const out={w,h,g,gy,sp:q,pl:L.cs?null:mkLayers(L),sp2:q.filter(p=>p[0]>12&&p[0]<w-8),cave:!!L.cs||[1,5,7,8,9].includes(b),c:w12platforms(L,g,gy),sx:3*TS+8,sy:gy[3]*TS-5,px:(w-3)*TS+8,py:gy[w-3]*TS-8};
+ return out;
+}
+const region21OldSide=buildSide;
+buildSide=function(L){if(!L||L.vil||L.boss||!Number.isInteger(L.i))return region21OldSide(L);return region21SideMap(L)};
+// Preserve the exact old saved maze and its path when opening v17-v20 snapshots.
+const region21RestorePrev=saveRestoreWorld17;
+saveRestoreWorld17=function(o){
+ const s=o.world&&o.world.path; if(LVD&&!LVD.vil&&o.world){LVD.path=s?new Set(s):null;LV.path=s?new Set(s):null;}
+ return region21RestorePrev(o);
+};
+// Treat sky gaps as cloud void and the abyss as deep dark chasms, not lakes.
+W12PAL[6].water=['#567781','#6d9293','#89a6a4','#bfd0b9'];
+W12PAL[8].water=['#14121f','#201827','#392538','#513444'];
+const region21TopPaint=w12top;
+w12top=function(L,r){const z=region21TopPaint(L,r),b=L.i/6|0;if(!r.path?.size||!L._w12Water||![2,5,6,8].includes(b)||L.boss||L.vil)return z;
+ const x=z.c.getContext('2d'),wet=L._w12Water,ww=z.w,hh=z.h,deck=b===2?['#554637','#927857','#c3a778']:b===5?['#392a2b','#825347','#b68562']:b===6?['#45585b','#a1b0a1','#d2d3b8']:['#332a3a','#75536b','#b18491'];
+ for(const n of r.path){const a=n%ww,c=n/ww|0;if(a<2||a>ww-3||c<2||c>hh-3||r.g[n])continue;let near=false;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)if(wet[(c+dy)*ww+a+dx])near=true;
+  if(!near)continue;const xx=a*TS,yy=c*TS;
+  const vertical=r.path.has(n-ww)||r.path.has(n+ww),horizontal=r.path.has(n-1)||r.path.has(n+1);w12q(x,deck[0],xx,yy,TS,TS);
+  if(b===2){for(let j=0;j<TS;j+=4){w12q(x,deck[1],xx+1,yy+j,14,3);w12q(x,deck[2],xx+1,yy+j,12,1);w12q(x,deck[0],xx+3,yy+j+1,1,1);w12q(x,deck[0],xx+12,yy+j+1,1,1)}}
+  else{for(let j=0;j<4;j++){let ax=xx+(j%2)*8,by=yy+(j>>1)*8;w12q(x,deck[1],ax+1,by+1,7,6);w12q(x,deck[2],ax+1,by+1,6,1)}}
+  if(vertical){if(wet[n-1])w12q(x,deck[2],xx,yy,2,TS);if(wet[n+1])w12q(x,deck[2],xx+14,yy,2,TS)}
+  if(horizontal){if(wet[n-ww])w12q(x,deck[2],xx,yy,TS,2);if(wet[n+ww])w12q(x,deck[2],xx,yy+14,TS,2)}
+ }
+ return z;
+};
+// Use the rendered collision mask to derive reachable spawn centres. All new
+// actors and loot remain on the actual walkable network, with spacing.
+const region21SpawnCache=new WeakMap();
+function region21Reach(r=LV){
+ if(!r||LVD?.v!=='t')return [];
+ let c=region21SpawnCache.get(r);if(c&&c.g===r.g)return c.points;
+ let w=r.w,h=r.h,start=(r.sy/TS|0)*w+(r.sx/TS|0),seen=new Uint8Array(w*h),q=[start];seen[start]=1;
+ const walk=(x,y)=>!box(x,y,5);
+ for(let j=0;j<q.length;j++){let n=q[j],a=n%w,b=n/w|0,x=a*TS+8,y=b*TS+8;for(let [da,db] of [[-1,0],[1,0],[0,-1],[0,1]]){let u=a+da,v=b+db,k=v*w+u;if(u<1||v<1||u>=w-1||v>=h-1||seen[k]||r.g[k]||!walk(u*TS+8,v*TS+8)||!walk(x+da*8,y+db*8))continue;seen[k]=1;q.push(k)}}
+ const points=q.map(n=>[n%w*TS+8,(n/w|0)*TS+8]);region21SpawnCache.set(r,{g:r.g,points});return points;
+}
+const region21PrevSpawn=spawnPos;
+spawnPos=function(air){
+ if(!LV||LVD?.vil||LVD?.boss||LVD?.v!=='t')return region21PrevSpawn(air);
+ const free=region21Reach(),occupied=enemies.concat(items);if(!free.length)return region21PrevSpawn(air);
+ let best=null,bd=-Infinity;
+ for(let j=0;j<Math.min(160,free.length*2);j++){const z=free[(R()*free.length)|0],x=z[0],y=z[1],ds=Math.hypot(LV.sx-x,LV.sy-y),dp=Math.hypot(LV.px-x,LV.py-y);if(ds<78||dp<42||box(x,y,6))continue;let spacing=occupied.length?Math.min(...occupied.map(e=>Math.hypot(e.x-x,e.y-y))):75;const score=Math.min(spacing,88)+Math.min(ds,200)*.05+R()*14;if(score>bd){best=z;bd=score}}
+ return best||region21PrevSpawn(air);
+};
+// Environmental state is rebuilt from the authoritative map and can never
+// overwrite the active player's save, add loot, alter boss fights or block gates.
+const region21Zones=new WeakMap();
+function region21State(){
+ if(!LV||!LVD||LVD.vil||LVD.boss||LI<0||LI>=60)return null;
+ let z=region21Zones.get(LV);if(z&&z.g===LV.g)return z;
+ const b=LI/6|0,rule=REGION21_RULES[b],side=LVD.v==='s',ww=LV.w*TS,hh=LV.h*TS,rr=region21R(LI,499),zones=[];
+ let pool=side?(LV.sp||[]).filter(p=>p[1]===LV.gy[p[0]]).map(p=>[p[0]*TS+8,p[1]*TS-7]):region21Reach();
+ pool=pool.filter(p=>Math.hypot(p[0]-LV.sx,p[1]-LV.sy)>75&&Math.hypot(p[0]-LV.px,p[1]-LV.py)>75&&!box(p[0],p[1],5));
+ const count=side?5:3+(LI%6===4?1:0),radius=b===3?25:b===8?22:18;
+ for(let i=0;i<count;i++){
+  const frac=(i+1)/(count+1),targetX=side?40+(ww-80)*frac:ww*(.40+.20*(i%2===0?1:-1)),targetY=side?0:LV.sy+(LV.py-LV.sy)*frac;
+  let best=null,score=Infinity;for(const p of pool){if(zones.some(q=>Math.hypot(q.x-p[0],q.y-p[1])<70))continue;let d=Math.abs(targetX-p[0])+(side?0:Math.abs(targetY-p[1])*1.9);if(!side&&LV.path?.has((p[1]/TS|0)*LV.w+(p[0]/TS|0)))d+=b===0||b===7?8:28;d+=rr()*5;if(d<score){score=d;best=p}}
+  if(!best)continue;
+  const [x,y]=best,z={x,y,r:radius+(i%2)*2,phase:'idle',wait:0,cd:0,t:0,offset:rr()*5,kind:rule[3],index:i};
+  if(b===9){z.r=side?18:26;z.ry=side?9:7}
+  zones.push(z);
+ }
+ z={rule,zones,clock:0,g:LV.g,side,b,glide:0,gx:0,gy:0};region21Zones.set(LV,z);return z;
+}
+function region21ZoneContains(z,x,y,margin=0){
+ const side=LVD?.v==='s',rx=z.r+margin,ry=(z.ry|| (side?10:Math.round(z.r*.68)))+margin;
+ return Math.abs(x-z.x)<=rx&&Math.abs(y-z.y)<=ry&&((x-z.x)/Math.max(rx,1))**2+((y-z.y)/Math.max(ry,1))**2<=1;
+}
+function region21Hazard(x,y,margin=7){const s=region21State();return !!s&&s.zones.some(z=>['plate','mire','heat','vent','rift','volley'].includes(z.kind)&&region21ZoneContains(z,x,y,margin))}
+function region21Near(s,x=P.x,y=P.y){return s&&s.zones.find(z=>region21ZoneContains(z,x,y))}
+function region21Hurt(z){if(!region21ZoneContains(z,P.x,P.y)||P.roll>0)return;const before=P.hp;hurtP();if(P.hp<before)num(P.x,P.y-13,z.kind==='volley'?'Залп':z.kind==='vent'?'Ожог':'Печать','#f3b280')}
+function region21Tick(s,dt){
+ s.clock+=Math.min(.1,dt);
+ for(const z of s.zones){
+  z.cd=Math.max(0,z.cd-dt);const inside=region21ZoneContains(z,P.x,P.y);
+  if(z.kind==='plate'){
+   if(z.phase==='idle'&&inside&&z.cd<=0){z.phase='warn';z.wait=.95;num(P.x,P.y-12,'Щелчок!','#e7c68b')}
+   else if(z.phase==='warn'){z.wait-=dt;if(z.wait<=0){region21Hurt(z);z.phase='burst';z.wait=.23;z.cd=4.8}}
+   else if(z.phase==='burst'&&(z.wait-=dt)<=0)z.phase='idle';
+  }else if(z.kind==='vent'||z.kind==='volley'){
+   const cycle=z.kind==='vent'?6.4:5.7,f=(s.clock+z.offset)%cycle,warning=cycle-1.10,burst=cycle-.18;
+   // At least .9s of golden/red warning. First frame inside a restored map
+   // cannot immediately cause injury (fresh runtime starts in recovery).
+   if(f>=warning&&f<burst&&s.clock>.9){if(z.phase!=='warn'&&z.phase!=='burst'){z.phase='warn';z.live=true}}
+   else if(f>=burst&&s.clock>.9){if(z.phase==='warn'&&z.live){region21Hurt(z);z.live=false}z.phase='burst'}
+   else{z.phase='idle';z.live=false}
+  }
+ }
+}
+const region21Player=player;
+player=function(dt){
+ const s=region21State();if(!s||ST!=='play')return region21Player(dt);
+ const p=P,map=LV,b=s.b,z=region21Near(s),mode=z?.kind,moving=moveInput9(),spd=P.sp,gr=P.gr,x=P.x,y=P.y,oldAction=P.action,oldHit=oldAction?.hit;
+ let factor=1;if(z&&P.roll<=0){if(mode==='mire')factor=.67;else if(mode==='ice')factor=1.18;else if(mode==='wind')factor=1.25}
+ P.sp*=factor;
+ let result;try{result=region21Player(dt)}finally{if(P===p&&Math.abs(P.sp-spd*factor)<1e-8)P.sp=spd}
+ if(P!==p||LV!==map||ST!=='play')return result;
+ const now=region21Near(s);
+ if(now&&P.roll<=0){
+  if(now.kind==='grove'&&!P.action&&!enemies.some(e=>e.hp>0&&Math.hypot(e.x-P.x,e.y-P.y)<54))P.st=Math.min(P.mst,P.st+12*dt);
+  if(now.kind==='heat'){P.st=Math.max(0,P.st-9*dt);P.sd=Math.max(P.sd,.15)}
+  if(now.kind==='wind'&&s.side&&gr&&!P.gr&&P.vy<0)P.vy-=48;
+  if(now.kind==='rune'&&now.cd<=0&&P.action&&P.action.kind!==3&&P.action.hit&&(P.action!==oldAction||!oldHit)){now.cd=7.5;P.st=Math.min(P.mst,P.st+8);spark(now.x,now.y-4,'#c6b7ef',5);num(P.x,P.y-14,'+8','#cbb8f2')}
+  if(now.kind==='rift'&&!P.action){const d=Math.hypot(now.x-P.x,s.side?0:now.y-P.y)||1;if(d>4){mv(P,(now.x-P.x)/d*8*dt,(s.side?0:(now.y-P.y)/d*8*dt));P.wt+=Math.hypot(P.x-x,P.y-y)*.15}P.st=Math.max(0,P.st-4*dt);P.sd=Math.max(P.sd,.15)}
+ }
+ // Ice has a short, controlled deceleration tail only when releasing input,
+ // never a teleport, and only while standing on a visibly marked icy patch.
+ if(now?.kind==='ice'&&!P.action&&P.roll<=0){
+  const n=Math.hypot(moving[0],s.side?0:moving[1]);if(n>.12){s.gx=moving[0]/n;s.gy=s.side?0:moving[1]/n;s.glide=.14}
+  else if(s.glide>0&&(!s.side||P.gr)){s.glide=Math.max(0,s.glide-dt);const ax=P.x,ay=P.y,m=19*s.glide/.14*dt;mv(P,s.gx*m,s.gy*m);P.wt+=Math.abs(P.x-ax)+(s.side?0:Math.abs(P.y-ay))}
+ }else s.glide=0;
+ region21Tick(s,dt);return result;
+};
+// Regional hazard and beneficial field models are drawn as native pixel
+// clusters/etched floor signs under the actors, with a timed clear warning.
+function region21DrawZone(s,z,t){
+ const x=Math.round(z.x),y=Math.round(z.y),a=z.kind,rx=z.r,ry=z.ry||(s.side?7:Math.round(rx*.68)),c=s.rule[2],q=(co,xx,yy,w,h)=>w12q(cx,co,xx,yy,w,h),lit=Math.floor(t/150)%2;
+ cx.save();cx.globalAlpha=.78;
+ const ring=(col,r0,v0)=>{for(let j=0;j<32;j++){let th=j*Math.PI/16;q(col,x+Math.cos(th)*r0-1,y+Math.sin(th)*v0-1,2,2)}};
+ if(a==='grove'){
+  w12oval(cx,'#43674b',x,y,rx,ry);w12oval(cx,'#577c52',x,y,rx-2,ry-2);for(let j=0;j<9;j++){let th=j*2.39,rr=8+(j%3)*3,xx=x+Math.cos(th)*rr,yy=y+Math.sin(th)*rr*.63;w12plant(cx,W12PAL[0],xx,yy,'flower',j)}ring('#8aa96f',rx,ry);
+  for(let j=0;j<3;j++){let f=(t*.009+j*10)%20;q(c,x-7+j*7+Math.sin(f*.14)*2,y-2-f*.7,1,2)}
+ }else if(a==='plate'){
+  q('#2c333b',x-rx,y-ry,rx*2,ry*2);q('#5c6166',x-rx+2,y-ry+2,rx*2-4,ry*2-4);ring(z.phase==='warn'?'#ffbf6a':c,rx-3,ry-3);
+  for(let j=-1;j<=1;j++){q('#33303a',x+j*7-1,y-2,3,4);q(z.phase==='warn'?'#ffc078':'#a58c64',x+j*7,y-1,1,2)}
+  if(z.phase==='burst')for(let j=-2;j<=2;j++)w12poly(cx,'#b3b1a3',[[x+j*6-2,y+5],[x+j*6,y-11],[x+j*6+2,y+5]]);
+ }else if(a==='mire'){
+  w12oval(cx,'#3a4934',x,y,rx,ry);w12oval(cx,'#626444',x,y,rx-2,ry-1);for(let j=0;j<14;j++){let th=j*2.39,rr=3+(j%4)*3;q(j%3?'#88804d':'#4a5840',x+Math.cos(th)*rr,y+Math.sin(th)*rr*.6,3,1)}
+  if(lit)q('#adab67',x-4,y-2,3,2);
+ }else if(a==='heat'){
+  w12oval(cx,'#b47547',x,y,rx,ry);w12oval(cx,'#c28b56',x,y,rx-2,ry-2);for(let j=0;j<5;j++){let xx=x-10+j*5,yy=y-6+(j%2)*5;w12line(cx,'#d9aa6b',xx,yy,xx+4,yy-2);w12line(cx,'#b97146',xx,yy+2,xx+4,yy)}
+  for(let j=0;j<3;j++){const f=(t*.007+j*10)%18;q('#e8be80',x-8+j*8+Math.sin(f*.2)*2,y-f*.4,2,1)}
+ }else if(a==='ice'){
+  w12oval(cx,'#4e8d9f',x,y,rx,ry);w12oval(cx,'#91bdc3',x,y,rx-2,ry-1);for(let j=0;j<5;j++){let xx=x-10+j*5;w12line(cx,j%2?'#c2e2e1':'#5f9baa',xx,y+4,xx+6,y-6,1)}q('#def0ef',x-7,y-4,5,1);
+ }else if(a==='vent'){
+  w12oval(cx,'#3a292c',x,y,rx,ry);ring(z.phase==='warn'?'#ffa452':'#8c4c39',rx-1,ry-1);
+  for(let j=0;j<6;j++){let th=j*Math.PI/3;w12line(cx,z.phase==='warn'||z.phase==='burst'?'#ec8b4e':'#95543b',x,y,x+Math.cos(th)*(rx-5),y+Math.sin(th)*(ry-3),1)}
+  if(z.phase==='warn')ring('#e7c080',rx-5,Math.max(3,ry-4));
+  if(z.phase==='burst'){w12poly(cx,'#de6533',[[x-9,y+1],[x-4,y-16],[x+2,y-23],[x+7,y-9],[x+9,y+3]]);q('#ffe0a2',x-2,y-16,3,14)}
+ }else if(a==='wind'){
+  ring('#88adb0',rx,ry);for(let j=-1;j<=1;j++){let xx=x+j*8,yy=y-4+(j%2)*3;w12line(cx,c,xx-3,yy+3,xx+4,yy-4,2);w12line(cx,c,xx,yy-4,xx+4,yy-4);w12line(cx,c,xx+4,yy,xx+4,yy-4)}
+  for(let j=0;j<3;j++){const f=(t*.012+j*10)%30;q('#c6e4df',x-rx+f,y-7+j*7,4,1)}
+ }else if(a==='rune'){
+  w12oval(cx,'#3c3657',x,y,rx,ry);ring(z.cd>0?'#71618a':c,rx-1,ry-1);w12poly(cx,'#5d6992',[[x-6,y],[x,y-9],[x+6,y],[x,y+8]]);w12line(cx,z.cd>0?'#8f7aac':'#e1ccff',x,y-6,x,y+5,2);w12line(cx,c,x-4,y,x+4,y);
+  if(z.cd<=0&&lit)q('#e3d6ff',x,y-10,2,2);
+ }else if(a==='rift'){
+  w12oval(cx,'#25192d',x,y,rx,ry);for(let j=0;j<24;j++){let th=j*Math.PI/12+t*.0009,rr=7+(j%4)*3;q(j%3?'#5c3c6b':c,x+Math.cos(th)*rr,y+Math.sin(th)*rr*.62,2,1)}w12oval(cx,'#171321',x,y,5,4);ring('#725071',rx,ry)
+ }else if(a==='volley'){
+  const col=z.phase==='warn'?'#f6ae66':z.phase==='burst'?'#f6d29b':'#9e8058';
+  for(let j=-3;j<=3;j++){let xx=x+j*7;q('#453c3c',xx-3,y-ry,6,ry*2);w12line(cx,col,xx-2,y+3,xx+3,y-3,1)}
+  if(z.phase!=='idle'){q(col,x-rx,y-ry,rx*2,1);q(col,x-rx,y+ry,rx*2,1)}
+  if(z.phase==='burst')for(let j=-3;j<=3;j++)q('#fff1c6',x+j*7-2,y-1,5,2);
+ }
+ cx.restore();
+}
+const region21Decor=drawWorldDecor;
+drawWorldDecor=function(t){const r=region21Decor(t),s=region21State();if(!s)return r;
+ for(const z of s.zones){if(z.x<cam.x-40||z.x>cam.x+W+40||z.y<cam.y-40||z.y>cam.y+H+40)continue;region21DrawZone(s,z,t)}
+ return r};
+const region21OldLevel=startLevel;
+startLevel=function(i){const r=region21OldLevel(i);if(ST==='play'&&!LVD?.vil&&!LVD?.boss&&LI===i&&i>=0&&i<60){const s=region21State();if(s)BN={t:3.5,a:EXP12_REGIONS[i/6|0].places[i%6],b:s.rule[0]+' · '+s.rule[1]}}return r};
+// Limit overlapping attack telegraphs, not enemies' actual HP or progression.
+// The next normal attacker gets its own window, avoiding 10 simultaneous lunges.
+const region21Begin=beginMob10;
+beginMob10=function(e,s,dx,dy,d){
+ if(e.boss||LVD?.vil)return region21Begin(e,s,dx,dy,d);
+ const b=LI/6|0,cap=LVD?.boss?1:b<3?2:3,active=enemies.filter(o=>o!==e&&!o.boss&&o.hp>0&&(o.mode==='tele'||o.mode==='act')&&Math.hypot(o.x-P.x,o.y-P.y)<160).length;
+ if(active>=cap){e.cd=Math.max(e.cd,.27+(w12hash(e.x|0,e.y|0,LI)%5)*.045);return}
+ return region21Begin(e,s,dx,dy,d);
+};
+
+// EMBERFORD XXI — ten optional regional stories, with saved decisions and
+// real field actions. All objects are non-solid and on reachable ground.
+// Old expedition marks, hunts, warden board and rewards remain independent.
+const Q21=[
+ {n:'Письмо из дубравы',npc:'Мира',intro:'Под старым дубом найдено письмо. Из него исчезли три строчки; лес удерживает память тех, кто не вернулся.',ask:['Найти имена пропавших','Сохранить тайну леса'],kind:'gather',nodes:['Лоскут письма','Печать лесника','Обрывок карты'],task:'Собери три части письма в святилище корней.',finish:'Теперь известно, где проходил исчезнувший караван. Отнести письмо семьям или оставить его у священного дуба?',end:['Отдать семьям','Оставить у дуба'],result:['Семьи узнают правду.','Лес сохранит имена.'],color:'#9ebc86'},
+ {n:'Имя без могилы',npc:'Терен',intro:'Кость хранит имя, камень — клятву, свеча — память. Из гробниц пропадает последнее имя.',ask:['Восстановить надпись','Освободить призраков'],kind:'puzzle',nodes:['Каменная печать'],task:'В зале упокоения восстанови последовательность обряда: имя → клятва → память.',puzzle:['Кость','Камень','Свеча'],order:[0,1,2],finish:'Печать раскрылась. Имя можно вернуть на надгробие или прочесть вслух у входа.',end:['Вписать имя','Прочесть вслух'],result:['Летопись пополнилась именем.','Духи перестали блуждать.'],color:'#c7c1af'},
+ {n:'Горький настой',npc:'Сава',intro:'Болотная лихорадка добирается до деревни. Нужен свежий образец тростника, мха и чистой воды.',ask:['Приготовить лекарство','Исследовать яд'],kind:'gather',nodes:['Синий тростник','Целебный мох','Чистая вода'],task:'Найди три ингредиента возле колодца травницы.',finish:'Из сбора можно сделать лекарство для жителей или сохранить редкий образец для алхимика.',end:['Сварить лекарство','Сохранить образец'],result:['Жителям станет легче.','Сава изучит новый настой.'],color:'#a7c575'},
+ {n:'След последнего каравана',npc:'Мира',intro:'Караван потерялся после бури. Сторож оставил сумку с компасом и маршрут до каменной башни.',ask:['Доставить сумку сторожу','Вернуть её владельцу'],kind:'carry',nodes:['Сумка караванщика','Каменная башенка'],task:'Возьми сумку и доставь её к башенке у каменных врат.',finish:'Компас оказался свидетельством гибели каравана. Кому доверить карту его сокровищ?',end:['Сторожу','Семье караванщика'],result:['Сторож откроет безопасный путь.','Семья получит наследство.'],color:'#d7b16e'},
+ {n:'Маяк на снегу',npc:'Орен',intro:'Без северного огня путники сбиваются с тропы. Маяк погас, но его кристалл ещё тёплый.',ask:['Зажечь маяк','Снять кристалл на ремонт'],kind:'watch',nodes:['Погасший маяк'],task:'Удерживайся рядом с маяком 7 секунд, пока разжигается огонь.',finish:'Свет снова виден. Его можно оставить открытым для всех или направить на безопасную тропу.',end:['Открыть свет всем','Осветить тропу'],result:['Север снова видит свет.','Путники найдут дорогу.'],color:'#a9d4df'},
+ {n:'Последний горн',npc:'Орен',intro:'В древней кузнице осталась инструкция мастера: сначала жар, затем воздух, затем закалка.',ask:['Восстановить горн','Сохранить чертёж'],kind:'puzzle',nodes:['Колесо кузницы'],task:'Запусти кузницу искр в правильном порядке.',puzzle:['Закалка','Жар','Воздух'],order:[1,2,0],finish:'Горн ожил. Образец сплава нужен и ремесленникам, и защитникам поселения.',end:['Мастерам','Стражникам'],result:['Мастера получат новый сплав.','Стражники укрепят снаряжение.'],color:'#d89462'},
+ {n:'Сигнал над облаками',npc:'Эльна',intro:'На старых башнях гаснут сигнальные огни. Два поста ещё могут связаться друг с другом.',ask:['Восстановить дозор','Призвать проводника'],kind:'gather',nodes:['Западный сигнальный пост','Восточный сигнальный пост'],task:'Зажги оба сигнальных поста у алтаря высоты.',finish:'Сигналы восстановлены. Первыми на свет могут выйти дозорные или мирные странники.',end:['Позвать дозорных','Позвать странников'],result:['Небесный дозор соберётся вновь.','Странники найдут путь домой.'],color:'#a8c9bc'},
+ {n:'Поющие зеркала',npc:'Терен',intro:'Зеркала пещеры повторяют три звука: высокий, низкий, затем средний. Ошибочная нота глушит зал.',ask:['Настроить кристаллы','Записать мелодию'],kind:'puzzle',nodes:['Резонатор'],task:'В галерее отражений выбери порядок: высокий → низкий → средний.',puzzle:['Средний','Низкий','Высокий'],order:[2,1,0],finish:'Резонатор прозвучал чисто. Можно оставить кристаллы пещере или передать запись летописцу.',end:['Оставить пещере','Передать запись'],result:['Пещера снова поёт.','Летопись сохранит мелодию.'],color:'#af9cdb'},
+ {n:'Дорога для заблудшего',npc:'Эльна',intro:'Один из путников потерял фонарь и прячется в слепом святилище. Отблеск может вывести его наружу.',ask:['Помочь путнику','Найти источник теней'],kind:'carry',nodes:['Фонарь путника','Укрытие заблудшего'],task:'Возьми фонарь и отнеси его к укрытию путника.',finish:'Путник спасён, но просит забыть его настоящее имя. Можно почтить просьбу или оставить запись без имени.',end:['Сохранить тайну','Записать без имени'],result:['Путник ушёл в безопасности.','История не исчезнет из летописи.'],color:'#b292c0'},
+ {n:'Клятва последнего маршала',npc:'Терен',intro:'Порядок старой клятвы: народ, правда, и лишь затем корона. Маршал спрятал печать в зале регалий.',ask:['Восстановить клятву','Раскрыть предательство'],kind:'puzzle',nodes:['Печать маршала'],task:'Раскрой печать по старой клятве в зале регалий.',puzzle:['Корона','Народ','Правда'],order:[1,2,0],finish:'Печать раскрыла последнюю клятву. Её можно передать людям или оставить у трона.',end:['Передать людям','Оставить у трона'],result:['Люди сохранят свою клятву.','Клятва останется памятником.'],color:'#d0b886'}
+];
+function q21State(){if(!P)return null;let s=P.q21;if(!s||s.v!==1||!s.r||Array.isArray(s.r))s=P.q21={v:1,r:{}};return s}
+function q21Get(b,make=false){const s=q21State();if(!s||!Number.isInteger(b)||b<0||b>=10)return null;let q=s.r[b];if(!q&&make)q=s.r[b]={branch:null,nodes:{},seq:0,carry:false,charge:0,done:false,claimed:false};return q}
+const q21Region=()=>Math.min(9,Math.max(0,LI/6|0));
+function q21Stage(){return LVD&&!LVD.vil&&LVD.v==='t'&&LI>=0&&LI<60&&[0,2,4].includes(LI%6)}
+function q21Complete(q,d){return q&&q.done===true}
+function q21Progress(q,d){if(!q||q.branch==null)return 'Не начато';if(q.claimed)return 'Завершено';if(q.done)return 'Готово к решению';if(d.kind==='gather')return Object.values(q.nodes||{}).filter(Boolean).length+'/'+d.nodes.length;if(d.kind==='puzzle')return (q.seq||0)+'/3 символа';if(d.kind==='carry')return q.carry?'Предмет взят · доставь':'Найди предмет';return Math.floor(q.charge||0)+'/7 сек.'}
+function q21Reward(b,choice){return choice===0?{g:38+11*b,ore:1,xp:22+7*b,pot:0}:{g:28+8*b,ore:2,xp:22+7*b,pot:1}}
+function q21Save(){if(!saveRestoring17&&saveCan17())saveCommit17(false,true)}
+function q21Msg(a,b){BN={t:2.6,a,b}}
+function q21Need(b,stage,q){const d=Q21[b];if(q?.claimed)return [];if(!q||q.branch==null)return stage===0||stage===2||stage===4?[['start',0,d.n]]:[];if(q.done)return stage===4?[['end',0,'Последнее решение']]:[];if(stage<2)return [];if(d.kind==='gather')return d.nodes.map((n,i)=>['gather',i,n]).filter(v=>!q.nodes?.[v[1]]);if(d.kind==='carry')return q.carry?[['deliver',1,d.nodes[1]]]:[['take',0,d.nodes[0]],['deliver',1,d.nodes[1]]];if(d.kind==='watch')return [['watch',0,d.nodes[0]]];return [['puzzle',0,d.nodes[0]]]}
+const Q21_ROUTE_CACHE=new WeakMap();
+function q21Reachable(){const w=LV.w,h=LV.h,r=Math.max(4,P.r||0),cached=Q21_ROUTE_CACHE.get(LV);if(cached&&cached.g===LV.g&&cached.r===r)return cached.a;const pass=(a,b)=>a>=1&&a<w-1&&b>=1&&b<h-1&&!box(a*TS+8,b*TS+8,r),start=[Math.floor(LV.sx/TS),Math.floor(LV.sy/TS)];let first=null,md=Infinity;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){if(!pass(x,y))continue;const d=Math.hypot(LV.sx-(x*TS+8),LV.sy-(y*TS+8));if(d<md){let ok=true;for(let j=1;j<=6;j++){const f=j/6;if(box(LV.sx+(x*TS+8-LV.sx)*f,LV.sy+(y*TS+8-LV.sy)*f,r)){ok=false;break}}if(ok){md=d;first=[x,y]}}}if(!first)return[];
+ const seen=new Set([first[1]*w+first[0]]),arr=[[first[0],first[1],0]];
+ for(let i=0;i<arr.length;i++){const [x,y,d]=arr[i];for(const[dx,dy]of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,id=b*w+a;if(seen.has(id)||!pass(a,b))continue;let ok=true;for(let k=1;k<=3;k++)if(box(x*TS+8+dx*TS*k/4,y*TS+8+dy*TS*k/4,r)){ok=false;break}if(ok){seen.add(id);arr.push([a,b,d+1])}}}
+ const a=arr.map(([a,b,d])=>({x:a*TS+8,y:b*TS+8,d:d*TS}));Q21_ROUTE_CACHE.set(LV,{g:LV.g,r,a});return a;
+}
+function q21Place(){if(!q21Stage()||!P||!LV)return;const b=q21Region(),s=LI%6,q=q21Get(b),needs=q21Need(b,s,q),desired=new Set(needs.map(v=>v[0]+':'+v[1]));items=items.filter(o=>!o.q21||o.q21.reg===b&&o.q21.li===LI&&desired.has(o.q21.mode+':'+o.q21.i));if(!needs.length)return;
+ const available=q21Reachable();if(!available.length)return;const reachable=new Set(available.map(z=>z.x+':'+z.y));items=items.filter(o=>!o.q21||reachable.has(o.x+':'+o.y)&&!(typeof region21Hazard==='function'&&region21Hazard(o.x,o.y,o.q21.mode==='watch'?24:10)));
+ for(const [mode,i,name] of needs){if(items.some(o=>o.q21?.reg===b&&o.q21.mode===mode&&o.q21.i===i))continue;
+  const target=mode==='start'?48:mode==='end'?74:mode==='deliver'?130:mode==='take'?65:85+i*42;
+  let best=null,sc=Infinity;
+  for(const z of available){const ds=Math.hypot(z.x-LV.sx,z.y-LV.sy),dp=Math.hypot(z.x-LV.px,z.y-LV.py);if(ds<25||dp<24||items.some(o=>Math.hypot(o.x-z.x,o.y-z.y)<27)||typeof region21Hazard==='function'&&region21Hazard(z.x,z.y,mode==='watch'?24:10))continue;const d=Math.abs(z.d-target)+Math.abs(ds-target)*.17;if(d<sc){sc=d;best=z}}
+  // Dense old saves: still choose traversable ground with the smallest safe margin.
+  if(!best)for(const z of available){if(Math.hypot(z.x-LV.sx,z.y-LV.sy)<12||Math.hypot(z.x-LV.px,z.y-LV.py)<12||items.some(o=>Math.hypot(o.x-z.x,o.y-z.y)<15)||typeof region21Hazard==='function'&&region21Hazard(z.x,z.y,mode==='watch'?24:10))continue;const d=Math.abs(z.d-target);if(d<sc){sc=d;best=z}}
+  if(best)items.push({t:'n',k:'quest21',l:name,x:best.x,y:best.y,q21:{reg:b,li:LI,mode,i}})
+ }
+}
+const q21StartOld=startLevel;
+startLevel=function(i){const r=q21StartOld(i);if(ST==='play'&&LI===i&&q21Stage()){q21Place();if(!saveRestoring17)q21Save()}return r};
+const q21RestoreOld=saveRestoreWorld17;
+saveRestoreWorld17=function(o){const r=q21RestoreOld(o);if(r&&q21Stage())q21Place();return r};
+const q21ApplyOld=saveApply17;saveApply17=function(o){const r=q21ApplyOld(o);if(r&&q21Stage())q21Place();return r};
+// Pixel markers are native small objects, not a reskinned monster or sticker.
+const q21DrawOld=drawNPC10;
+drawNPC10=function(o,t){if(!o.q21)return q21DrawOld(o,t);const {reg,mode}=o.q21,d=Q21[reg],x=Math.round(o.x),y=Math.round(o.y),q=(col,a,b,w,h)=>{cx.fillStyle=col;cx.fillRect(x+a,y+b,w,h)};cx.save();w12shadow(cx,x,y+3,6,2,.3);
+ if(mode==='gather'||mode==='take'){q('#2d2b2c',-5,-9,10,9);q('#716247',-4,-8,8,7);q(d.color,-3,-7,6,3);q('#ddc9a7',-1,-9,2,6);q('#40372d',-5,-2,10,2)}
+ else if(mode==='puzzle'||mode==='watch'){q('#2c3236',-6,-1,12,4);q('#686d68',-5,-2,10,4);q('#383f43',-3,-13,6,12);q(d.color,-2,-12,4,8);q('#efe4c0',-1,-11,2,4);q('#434a47',-4,-4,8,2)}
+ else{q('#332a26',-6,-12,12,9);q('#886344',-5,-11,10,7);q(d.color,-4,-10,8,5);q('#c1a06b',-1,-15,2,18);q('#3b3028',-5,1,10,2)}
+ const bob=Math.round(Math.sin(t*.005)*1.3);q('#302e2c',-3,-21+bob,6,7);q('#f6d79a',-1,-20+bob,2,2);q('#f6d79a',-2,-18+bob,4,1);q('#f6d79a',-1,-17+bob,2,2);
+ if(mode==='watch'&&q21Watch?.o===o){const f=Math.min(1,(q21Get(reg)?.charge||0)/7);cx.beginPath();cx.arc(x,y,24,0,Math.PI*2);cx.strokeStyle='rgba(217,186,116,.42)';cx.lineWidth=1;cx.stroke();cx.beginPath();cx.arc(x,y,24,-Math.PI/2,-Math.PI/2+Math.PI*2*f);cx.strokeStyle='#e7c888';cx.lineWidth=2;cx.stroke()}
+ const dist=Math.hypot(P.x-x,P.y-y);if(dist<42)tx('F · '+o.l,x,y-25,'#f1deb0','center');cx.restore()
+};
+let q21Ctx=null,q21Return=null,q21Watch=null;
+const q21MenuOld=menu;menu=function(...a){$('#menu').classList.remove('quest21');return q21MenuOld(...a)};
+function q21El(parent,tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!=null)el.textContent=txt;parent.appendChild(el);return el}
+function q21Btn(parent,txt,id){const el=q21El(parent,'button','q21-action',txt);el.type='button';el.dataset.a='$q21_'+id;return el}
+function q21Panel(title,body,opts,progress,accent){menu('','',[]);const m=$('#menu');m.innerHTML='';m.classList.add('quest21');const panel=q21El(m,'section','q21-panel');panel.style.setProperty('--q21-accent',accent||'#c9aa72');q21El(panel,'small','q21-kicker','ХРОНИКИ ЭМБЕРФОРДА  ◆  ДОБРОВОЛЬНО');q21El(panel,'h1','q21-title',title);if(progress)q21El(panel,'div','q21-progress',progress);q21El(panel,'p','q21-body',body);const foot=q21El(panel,'div','q21-choices');for(const [id,txt] of opts)q21Btn(foot,txt,id)}
+function q21Open(o){if(!o?.q21||o.q21.li!==LI||!items.includes(o))return false;q21Ctx=o;shopK='quest21';shopO=o;ST='shop';pr.n=0;const {reg:b,mode}=o.q21,d=Q21[b],q=q21Get(b);let opts=[],body=d.task;
+ if(mode==='start'){body=d.npc+' оставил поручение: «'+d.intro+'»';opts=d.ask.map((txt,i)=>['accept'+i,txt]);opts.push(['close','Не сейчас'])}
+ else if(mode==='gather'){body='Перед тобой '+o.l.toLowerCase()+'. '+d.task;opts=[['collect','Взять / отметить'],['close','Позже']]}
+ else if(mode==='take'){body='Предмет ещё здесь. Доставь его туда, где ждут помощь.';opts=[['take','Забрать'],['close','Позже']]}
+ else if(mode==='deliver'){body=q?.carry?'Предмет нужного путника у тебя. Передай его.':'Сначала найди предмет на карте.';opts=(q?.carry?[['deliver','Передать']]:[]).concat([['close','Вернуться']])}
+ else if(mode==='watch'){body='Для разжигания стой в светлом круге 7 секунд. Если отойдёшь, можешь продолжить позже.';opts=[['watch','Разжечь'],['close','Позже']]}
+ else if(mode==='puzzle'){body=d.task+' Следующий символ ('+((q?.seq||0)+1)+'/3). Ошибка собьёт последовательность, но не повредит герою.';opts=d.puzzle.map((txt,i)=>['rune'+i,txt]);if(b===5&&P.ore>=2)opts.push(['supply','Вместо этого: починить горн · −2 руды']);opts.push(['close','Позже'])}
+ else if(mode==='end'){body='Твоё обещание: '+d.ask[q.branch]+'. '+d.finish;opts=d.end.map((txt,i)=>{const a=q21Reward(b,i);return ['finish'+i,txt+' · '+a.g+' зол. · '+a.ore+' руды'+(a.pot?' · зелье':'')]});opts.push(['close','Позже'])}
+ q21Panel(d.n,body,opts,q21Progress(q,d),d.color);return true
+}
+function q21Resume(){q21Ctx=null;q21Return=null;$('#menu').classList.remove('quest21');expansionResume12()}
+function q21FinishObjective(q,b){q.done=true;q21Msg('Цель выполнена',LI%6===4?'Найди знак последнего решения':'Последнее решение ждёт на 5-м этапе')}
+function q21Action(action){if(action==='journal'){if(ST!=='pause'&&ST!=='shop')return;q21Return={st:ST,k:shopK,o:shopO};q21Journal();return}
+ if(action==='back'){const a=q21Return;q21Return=null;if(a?.st==='shop'&&a.k)shop(a.k,a.o);else{ST='play';pause()}return}
+ if(action==='close'){q21Resume();return}
+ const o=q21Ctx;if(ST!=='shop'||shopK!=='quest21'||!o?.q21||o.q21.li!==LI||!items.includes(o)||Math.hypot(P.x-o.x,P.y-o.y)>30)return;
+ const {reg:b,mode,i}=o.q21,d=Q21[b],q=q21Get(b,true);if(q.claimed)return q21Resume();
+ if(mode==='start'&&/^accept[01]$/.test(action)&&q.branch==null){q.branch=+action.at(-1);q21Msg('Запись принята',d.task);q21Resume();q21Place();q21Save();return}
+ if(q.branch==null)return q21Resume();
+ if(mode==='gather'&&action==='collect'&&!q.nodes[i]){q.nodes[i]=true;if(d.nodes.every((_,j)=>q.nodes[j]))q21FinishObjective(q,b);else q21Msg('Находка отмечена',q21Progress(q,d));q21Resume();q21Place();q21Save();return}
+ if(mode==='take'&&action==='take'&&!q.carry){q.carry=true;q21Msg('Предмет взят',d.nodes[1]);q21Resume();q21Place();q21Save();return}
+ if(mode==='deliver'&&action==='deliver'&&q.carry&&!q.done){q21FinishObjective(q,b);q21Resume();q21Place();q21Save();return}
+ if(mode==='watch'&&action==='watch'&&!q.done){q21Watch={b,li:LI,o};q21Resume();q21Msg('Огонь разгорается','Оставайся рядом с маяком');return}
+ if(mode==='puzzle'&&b===5&&action==='supply'&&!q.done&&P.ore>=2){P.ore-=2;q21FinishObjective(q,b);q21Resume();q21Place();q21Save();return}
+ if(mode==='puzzle'&&/^rune[012]$/.test(action)&&!q.done){if(+action.at(-1)===d.order[q.seq||0])q.seq=(q.seq||0)+1;else q.seq=0;if(q.seq===3){q21FinishObjective(q,b);q21Resume();q21Place();q21Save()}else{q21Save();q21Open(o)}return}
+ if(mode==='end'&&/^finish[01]$/.test(action)&&q.done&&!q.claimed){const choice=+action.at(-1),a=q21Reward(b,choice);q.claimed=true;q.choice=choice;P.g+=a.g;P.ore+=a.ore;xp(a.xp);if(a.pot)addPotion12('heal',1);q21Msg('Хроника завершена',d.result[choice]);q21Resume();q21Place();q21Save();return}
+}
+function q21Journal(){const s=q21State();menu('','',[]);const m=$('#menu');m.innerHTML='';m.classList.add('quest21');const p=q21El(m,'section','q21-panel q21-journal');q21El(p,'small','q21-kicker','ЛЕТОПИСЬ  ◆  10 ИСТОРИЙ');q21El(p,'h1','q21-title','Поручения');q21El(p,'p','q21-body','Местные истории ищи на этапах 1, 3 и 5. Они не мешают проходу. Пропущенное можно завершить на 5-м этапе текущего края.');const list=q21El(p,'div','q21-list');for(let b=0;b<Q21.length;b++){const d=Q21[b],q=s.r[b],row=q21El(list,'article','q21-entry');row.style.setProperty('--q21-accent',d.color);q21El(row,'small','q21-region',BI[b].n+' · '+(q?.claimed?'✓ Завершено':q?.branch!=null&&b<q21Region()?'Пропущено':q21Progress(q,d)));q21El(row,'strong','q21-n',d.n);if(q?.branch!=null&&!q.claimed)q21El(row,'p','q21-note',d.npc+' · '+d.ask[q.branch]+' · '+(q.done?'Последнее решение на 5-м этапе.':d.task));if(q?.claimed)q21El(row,'p','q21-note',d.result[q.choice]||'История завершена.')}
+ const f=q21El(p,'div','q21-choices');q21Btn(f,'Назад','back')}
+const q21ShopOld=shop;shop=function(k,o){if(k==='quest21'&&o?.q21)return q21Open(o);const r=q21ShopOld(k,o);if(ST==='shop'&&['warden','cartographer12','huntress12','chronicler12','alchemist','artificer12'].includes(k))q21Btn($('#menu'),'Хроники · поручения','journal');return r};
+const q21BuyOld=buy;buy=function(c){if(typeof c==='string'&&c.startsWith('q21_'))return q21Action(c.slice(4));return q21BuyOld(c)};
+const q21PauseOld=pause;pause=function(){const old=ST,r=q21PauseOld();if(old==='play'&&ST==='pause')q21Btn($('#menu'),'Хроники · поручения','journal');return r};
+const q21UpdOld=upd;upd=function(dt){if(ST==='play'&&pr.n>0&&q21Stage()){const n=items.filter(o=>o.t==='n'&&Math.hypot(o.x-P.x,o.y-P.y)<27).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0];if(n?.q21){pr.n=0;q21Open(n);return}}const r=q21UpdOld(dt);if(ST==='play'&&q21Watch){const z=q21Watch,q=q21Get(z.b);if(LI!==z.li||!items.includes(z.o)||q?.done){q21Watch=null;return r}if(Math.hypot(P.x-z.o.x,P.y-z.o.y)<=24){const before=Math.floor(q.charge||0);q.charge=Math.min(7,(q.charge||0)+dt);if(Math.floor(q.charge)!==before)q21Msg('Разжигание маяка',Math.floor(q.charge)+'/7 сек.');if(q.charge>=7){q21FinishObjective(q,z.b);q21Watch=null;q21Place();q21Save()}}}return r};
+
+// EMBERFORD XXI — ten elemental encounters with distinct, learnable signatures.
+// All damage uses the existing player hit/roll path. No surprise hit, no body
+// teleport of the hero, no unbounded summons, no alteration of boss HP/rewards.
+const B21_SET=[
+ [['rootSnare','branchRake','rootPath'],['rootPath','branchRake','rootSnare','groveBuds'],['rootSnare','rootPath','groveBuds','branchRake']],
+ [['boneDuel','boneThrust','shieldCounter'],['boneDuel','shieldCounter','boneThrust','boneArsenal'],['shieldCounter','boneDuel','boneArsenal','boneThrust']],
+ [['bogGarden','tongueSweep','sporeDrift'],['bogGarden','sporeDrift','tongueSweep','bogSpill'],['bogSpill','bogGarden','tongueSweep','sporeDrift']],
+ [['sandAmbush','wormRush','sandSpine'],['sandAmbush','sandSpine','wormRush','burrowTrace'],['burrowTrace','wormRush','sandAmbush','sandSpine']],
+ [['iceFracture','glacierWave','frostNeedles'],['glacierWave','iceFracture','frostNeedles','winterSpiral'],['winterSpiral','glacierWave','iceFracture','frostNeedles']],
+ [['meteorFall','forgeCrush','lavaChannels'],['lavaChannels','meteorFall','forgeCrush','furnaceBelt'],['furnaceBelt','meteorFall','lavaChannels','forgeCrush']],
+ [['wingRush','thunderRail','featherBurst'],['thunderRail','wingRush','featherBurst','stormHunt'],['stormHunt','wingRush','thunderRail','featherBurst']],
+ [['prismRotor','crystalCorridor','shardLattice'],['crystalCorridor','prismRotor','shardLattice','prismRefract'],['prismRefract','prismRotor','crystalCorridor','shardLattice']],
+ [['voidOrbit','umbraShelter','darkCollapse'],['umbraShelter','darkCollapse','voidOrbit','voidSpiral'],['voidSpiral','voidOrbit','darkCollapse','umbraShelter']],
+ [['royalDuel','kingRush','crownBlade'],['royalDuel','crownBlade','kingRush','kingJudgment'],['kingJudgment','royalDuel','kingRush','crownBlade']]
+];
+const B21_NAMES={rootSnare:'Корневая западня',branchRake:'Взмах кроны',rootPath:'Бегущие корни',groveBuds:'Пробуждение рощи',boneDuel:'Ритуальный поединок',boneThrust:'Укол сухих костей',shieldCounter:'Ответ щита',boneArsenal:'Оружейный залп',bogGarden:'Болотный сад',tongueSweep:'Цепкий язык',sporeDrift:'Туман спор',bogSpill:'Разлив затона',sandAmbush:'Засада из песка',wormRush:'Напор червя',sandSpine:'Гребень песка',burrowTrace:'Борозда подземного червя',iceFracture:'Ледяная трещина',glacierWave:'Бегущий иней',frostNeedles:'Искры инея',winterSpiral:'Зимнее кольцо',meteorFall:'Раскалённый камнепад',forgeCrush:'Удар наковальни',lavaChannels:'Каналы лавы',furnaceBelt:'Пояс печи',wingRush:'Пике',thunderRail:'Молниевый взмах',featherBurst:'Перьевой залп',stormHunt:'Грозовая охота',prismRotor:'Поворот призмы',crystalCorridor:'Зеркальный коридор',shardLattice:'Решётка осколков',prismRefract:'Двойное преломление',voidOrbit:'Чёрные спутники',umbraShelter:'Убежище в тени',darkCollapse:'Схлопывание бездны',voidSpiral:'Спираль мрака',royalDuel:'Королевский поединок',kingRush:'Наскок короля',crownBlade:'Волна клинка',kingJudgment:'Приговор короны'};
+for(let i=0;i<10;i++){B17_SETS[i]=B21_SET[i].map(p=>p.slice());BS[i].a=B17_SETS[i].map(p=>p.slice())}
+Object.assign(B17_NAMES,B21_NAMES);
+const B21_HINT=['Корни движутся по цепочке: уходи вбок','Следи за серией: ответь после клинка','Не стой в яде: оставляй путь отхода','Следи за следом в песке','Перекатывайся через волну инея','Меняй позицию между падениями камней','Уходи поперёк линии пике','Следи за движением луча','Ищи светлый безопасный сектор','Последний удар серии открывает короля'];
+const B21_RET=['branchRake','shieldCounter','tongueSweep','sandAmbush','glacierWave','forgeCrush','wingRush','prismRotor','umbraShelter','royalDuel'];
+for(let i=0;i<10;i++)B17_RETORT[i]=B21_NAMES[B21_RET[i]];
+const B21_DYN=new Set(['trace21','sweep21','wave21','orbit21','sector21']);
+const b21OldContains=b17Contains,b21OldPaint=b17Paint;
+const b21Trace=(points,r)=>({type:'trace21',points:points.map(p=>({x:p.x,y:p.y,r:p.r||r})),x:points[0].x,y:points[0].y,r});
+const b21Sweep=(x,y,a,len,r,span,arms=1)=>({type:'sweep21',x,y,a,len,r,span,arms});
+const b21Wave=(x,y,from,to,width)=>({type:'wave21',x,y,from,to,width,r:Math.max(from,to)+width});
+const b21Orbit=(x,y,radius,start,span,count,r)=>({type:'orbit21',x,y,radius,start,span,count,r});
+const b21Sector=(x,y,i,r,a,spread)=>({type:'sector21',x,y,i,r,a,spread});
+function b21Shapes(s,f){
+ f=cl(f,0,1);
+ if(s.type==='trace21'){let i=Math.min(s.points.length-1,Math.floor(f*s.points.length));let z=s.points[i];return[b17Disc(z.x,z.y,z.r)]}
+ if(s.type==='sweep21')return Array.from({length:s.arms},(_,i)=>b17Line(s.x,s.y,s.a+s.span*f+i*Math.PI*2/s.arms,s.len,s.r));
+ if(s.type==='wave21'){let r=s.from+(s.to-s.from)*f;return[b17Donut(s.x,s.y,Math.max(0,r-s.width*.5),r+s.width*.5)]}
+ if(s.type==='orbit21')return Array.from({length:s.count},(_,i)=>{const a=s.start+s.span*f+i*Math.PI*2/s.count;return b17Disc(s.x+Math.cos(a)*s.radius,s.y+Math.sin(a)*s.radius,s.r)});
+ return[s];
+}
+b17Contains=function(s,x,y){
+ if(s.type==='sector21'){const d=Math.hypot(x-s.x,y-s.y);return d>=s.i&&d<s.r&&Math.abs(b17Angle(Math.atan2(y-s.y,x-s.x),s.a))>s.spread}
+ // Sweeping/advancing geometries are hit-tested at their actual live position.
+ if(B21_DYN.has(s.type))return b21Shapes(s,0).some(q=>b21OldContains(q,x,y));
+ return b21OldContains(s,x,y);
+};
+function b21PaintSector(s,col,f,tell){
+ const a=s.a+s.spread,b=s.a+Math.PI*2-s.spread;
+ cx.save();cx.beginPath();cx.arc(s.x,s.y,s.r,a,b);cx.arc(s.x,s.y,s.i,b,a,true);cx.closePath();cx.fillStyle=col;cx.strokeStyle=col;cx.globalAlpha=tell?.16+.14*f:.23;cx.fill();cx.globalAlpha=.86;cx.lineWidth=1;cx.stroke();
+ // The safe doorway is a directly visible gold-green wedge, not a second hit.
+ cx.beginPath();cx.arc(s.x,s.y,s.r,s.a-s.spread,s.a+s.spread);cx.arc(s.x,s.y,s.i,s.a+s.spread,s.a-s.spread,true);cx.closePath();cx.fillStyle='#bad39c';cx.globalAlpha=.15;cx.fill();cx.strokeStyle='#d6e8ac';cx.globalAlpha=.8;cx.stroke();cx.restore();
+}
+b17Paint=function(s,col,f,tell=true){
+ if(!B21_DYN.has(s.type))return b21OldPaint(s,col,f,tell);
+ if(s.type==='sector21')return b21PaintSector(s,col,f,tell);
+ if(!tell){for(const z of b21Shapes(s,f))b21OldPaint(z,col,.92,false);return}
+ // Previews show the exact path of the advancing projectile/beam/hazard,
+ // using pale boundaries, with the first strike highlighted.
+ if(s.type==='trace21'){for(let i=0;i<s.points.length;i++){const p=s.points[i];b21OldPaint(b17Disc(p.x,p.y,p.r),col,i===0?f:.01,true);if(i+1<s.points.length){const q=s.points[i+1];cx.save();cx.strokeStyle=col;cx.globalAlpha=.48;cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();cx.restore()}}}
+ else if(s.type==='sweep21'){for(let n=0;n<s.arms;n++){let a=s.a+n*Math.PI*2/s.arms,b=a+s.span;cx.save();cx.fillStyle=col;cx.strokeStyle=col;cx.globalAlpha=.12;cx.beginPath();cx.moveTo(s.x,s.y);cx.arc(s.x,s.y,s.len,a,b,s.span<0);cx.closePath();cx.fill();cx.globalAlpha=.62;cx.stroke();cx.restore();b21OldPaint(b17Line(s.x,s.y,a,s.len,s.r),col,f,true);b21OldPaint(b17Line(s.x,s.y,b,s.len,s.r),col,.01,true)}}
+ else if(s.type==='wave21'){b21OldPaint(b17Donut(s.x,s.y,Math.min(s.from,s.to),Math.max(s.from,s.to)+.01),col,.01,true);b21OldPaint(b21Shapes(s,0)[0],col,f,true);}
+ else if(s.type==='orbit21'){cx.save();cx.lineWidth=1;cx.strokeStyle=col;cx.globalAlpha=.60;cx.beginPath();cx.arc(s.x,s.y,s.radius,0,Math.PI*2);cx.stroke();cx.restore();for(const z of b21Shapes(s,0))b21OldPaint(z,col,f,true)}
+};
+function b21Plan(e,name,wave=0){
+ const ph=e.ph|0,x=e.x,y=e.y,px=P.x,py=P.y,ang=Math.atan2(py-y,px-x),ux=Math.cos(ang),uy=Math.sin(ang),nx=-uy,ny=ux,d=Math.hypot(px-x,py-y),tw=((b17State(e).count+wave)&1)?1:-1;
+ let shapes=[],wind=.9,active=.23,recovery=.9,kind='hit',persist=false,chain=0,link=.19;
+ const disc=r=>b17Disc(x,y,r),target=r=>b17Disc(px,py,r),cone=(len,sp=.7,a=ang)=>b17Cone(x,y,a,len,sp),ray=(a,n,s,sp=95,r=3,life=1.8,rad=false)=>b17Rays(x,y,a,n,s,sp,r,life,rad),line=(a,len,r)=>b17Line(x,y,a,len,r);
+ const spots=(r,offs)=>b17Spots(px,py,r,offs),trace=(n,step,r,zig=0,a=ang)=>b21Trace(b17Trail(x,y,a,n,step,r,zig),r);
+ const dash=(len,r=e.r+1)=>b17Dash(x,y,ang,Math.min(d+18,len),r);
+ // 'retort' still responds to excessive pressure, but uses that encounter's
+ // actual signature rather than the previous identical radial retaliation.
+ const pattern=name==='retort'?B21_RET[e.k]:name;
+ switch(pattern){
+ case 'rootSnare':
+  shapes=[target(23+2*ph)];wind=1.0;active=.24;recovery=1.03;
+  if(ph>0){shapes.push(...spots(13,[[nx*36,ny*36],[-nx*36,-ny*36]]));}break;
+ case 'branchRake':
+  shapes=[cone(e.r+28,1.08)];wind=.87;recovery=.95;break;
+ case 'rootPath':
+  shapes=[trace(6+ph,18,12,ph?6:0)];wind=.91;active=1.02+ph*.10;recovery=.94;break;
+ case 'groveBuds':
+  shapes=[b21Trace(spots(16,[[0,0],[nx*37,ny*37],[-nx*37,-ny*37],[-ux*39,-uy*39]]),16)];wind=.99;active=.95;recovery=1.06;break;
+ case 'boneDuel':
+  chain=ph?2:1;wind=wave===0?.85:wave===1?.60:.78;active=.21;recovery=1.05;link=.17;
+  shapes=wave===1?[line(ang,e.r+41,9)]:[cone(e.r+(wave===2?40:27),wave===2?1.08:.81,ang+tw*(wave===2?.1:.06))];break;
+ case 'boneThrust':
+  shapes=[line(ang,e.r+56,8)];wind=.77;active=.16;recovery=.92;break;
+ case 'shieldCounter':
+  shapes=[cone(e.r+26,1.18)];wind=.80;recovery=1.15;break;
+ case 'boneArsenal':
+  shapes=[ray(ang,3+ph,1.05,123,3,1.5)];wind=.81;recovery=.88;break;
+ case 'bogGarden':
+  shapes=spots(15,[[0,0,20],[-nx*35,-ny*35],[nx*35,ny*35]]);wind=1.04;persist=true;active=.24;recovery=1.1;break;
+ case 'tongueSweep':
+  shapes=[b21Sweep(x,y,ang-tw*.69,e.r+39,5.5,tw*1.38)];wind=.91;active=.58;recovery=.97;break;
+ case 'sporeDrift':
+  shapes=[ray(ang,4+ph,1.12,66,4,2.4)];wind=.86;recovery=1.04;break;
+ case 'bogSpill':
+  shapes=b17Trail(x,y,ang,4+ph,22,13,9);wind=1.02;persist=true;active=.24;recovery=1.02;break;
+ case 'sandAmbush':
+  shapes=[target(25+ph)];kind='burrow';wind=1.07;active=.29;recovery=1.24;break;
+ case 'wormRush':
+  shapes=[dash(125,e.r+2)];kind='dash';wind=.96;active=.54;recovery=1.14;break;
+ case 'sandSpine':
+  shapes=[trace(6,21,11,ph?10:4)];wind=.94;active=1.02;recovery=.92;break;
+ case 'burrowTrace':{
+  const path=b17Trail(x,y,ang,5,21,14,9);path.push(target(24));shapes=[b21Trace(path,13)];wind=1.0;active=1.15;recovery=1.2;kind='tunnel';break;}
+ case 'iceFracture':
+  shapes=[line(ang,148,8),line(ang+tw*.9,105,6)];wind=.91;recovery=.94;break;
+ case 'glacierWave':
+  shapes=[b21Wave(x,y,e.r+2,83+6*ph,12)];wind=.99;active=1.05;recovery=1.05;break;
+ case 'frostNeedles':
+  shapes=[ray(ang+tw*.15,5,1.02,132,2.8,1.55)];wind=.83;recovery=.9;break;
+ case 'winterSpiral':
+  shapes=[b21Wave(x,y,86,e.r+5,10)];wind=1.04;active=1.16;recovery=1.15;chain=ph===2?1:0;
+  if(wave)shapes=[b21Wave(x,y,e.r+3,74,10)];break;
+ case 'meteorFall':
+  shapes=[b21Trace(spots(18,[[0,0,23],[nx*39,ny*39],[-nx*39,-ny*39],[-ux*39,-uy*39],[ux*39,uy*39]]).slice(0,3+ph),18)];wind=1.02;active=1.25;recovery=1.2;kind='meteor';break;
+ case 'forgeCrush':
+  shapes=[cone(e.r+42,.84),disc(e.r+4)];wind=1.08;active=.31;recovery=1.4;break;
+ case 'lavaChannels':{
+  shapes=[b17Line(px-ux*80,py-uy*80,ang,160,8),b17Line(px+nx*29*tw-ux*80,py+ny*29*tw-uy*80,ang,160,8)];wind=1.04;active=.25;persist=true;recovery=1.15;break;}
+ case 'furnaceBelt':
+  shapes=[b21Wave(x,y,33,88,17)];wind=1.1;active=1.12;recovery=1.25;break;
+ case 'wingRush':
+  shapes=[dash(130,e.r+2)];kind='dash';wind=.82;active=.40;recovery=.91;if(ph>0)chain=ph===2?2:1;link=.22;break;
+ case 'thunderRail':
+  shapes=[b21Sweep(x,y,ang-tw*.75,147,7,tw*1.5)];wind=.89;active=.82;recovery=.97;break;
+ case 'featherBurst':
+  shapes=[ray(ang,5+ph,1.15,148,2.7,1.45)];wind=.74;active=.2;recovery=.84;break;
+ case 'stormHunt':
+  shapes=[b21Trace(spots(15,[[0,0,17],[ux*29,uy*29],[-nx*29,-ny*29],[nx*29,ny*29]]),15)];wind=.86;active=.85;recovery=1.0;break;
+ case 'prismRotor':
+  shapes=[b21Sweep(x,y,ang-tw*.48,152,6.6,tw*.96,2)];wind=1.02;active=1.24;recovery=1.18;break;
+ case 'crystalCorridor':{
+  const a=ang+(wave?Math.PI*.5:0),c=Math.cos(a),s=Math.sin(a);
+  shapes=[0,tw].map(n=>b17Line(px-s*28*n-c*76,py+c*28*n-s*76,a,152,7));
+  wind=.98;recovery=1.1;chain=ph?1:0;break;}
+ case 'shardLattice':
+  shapes=[b17Line(px-70,py,0,140,6),b17Line(px-70,py+25*tw,0,140,6),b17Line(px,py-70,Math.PI*.5,140,6),b17Line(px+25*tw,py-70,Math.PI*.5,140,6)];wind=1.08;recovery=1.15;break;
+ case 'prismRefract':
+  shapes=[b21Sweep(x,y,ang-tw*.65,144,6,tw*1.3,3)];wind=1.06;active=1.34;recovery=1.22;break;
+ case 'voidOrbit':
+  shapes=[b21Orbit(x,y,e.r+25,ang+.55,Math.PI*(ph?1.15:.88),3+ph,9)];wind=.92;active=1.23;recovery=1.1;break;
+ case 'umbraShelter':
+  shapes=[b21Sector(x,y,e.r+2,90,ang+tw*.65,.58)];wind=1.12;active=.48;recovery=1.14;break;
+ case 'darkCollapse':
+  shapes=[b21Wave(x,y,91,e.r+4,16)];wind=1.02;active=1.22;recovery=1.02;break;
+ case 'voidSpiral':
+  shapes=[b21Orbit(x,y,e.r+24,ang+.45,Math.PI*1.2,4,8),b21Orbit(x,y,e.r+48,ang-.4,-Math.PI,4,8)];wind=1.12;active=1.36;recovery=1.25;break;
+ case 'royalDuel':
+  chain=ph?2:1;wind=wave===0?.83:wave===1?.61:.91;recovery=1.16;link=.14;active=.24;
+  if(wave===0)shapes=[cone(e.r+31,.88)];else if(wave===1)shapes=[line(ang,e.r+48,8)];else shapes=[b21Sweep(x,y,ang-tw*.95,e.r+42,7,tw*1.90)];if(wave===2)active=.59;break;
+ case 'kingRush':
+  shapes=wave?[cone(e.r+37,1.02)]:[dash(122,e.r+1)];kind=wave?'hit':'dash';active=wave?.23:.45;chain=1;wind=wave?.76:.87;recovery=1.19;break;
+ case 'crownBlade':
+  shapes=[ray(ang,3+ph,.87,143,4,1.65)];wind=.82;active=.23;recovery=.94;break;
+ case 'kingJudgment':
+  chain=1;wind=wave?1.02:1.04;recovery=1.32;
+  shapes=wave?[b21Wave(x,y,30,87,14)]:[b21Sector(x,y,e.r+3,93,ang+tw*.56,.65)];active=wave?1.1:.35;break;
+ default:shapes=[target(22)];wind=.93;
+ }
+ // Fast attacks still have observable tells; each combo gets a fresh lock.
+ wind=Math.max(.60,wind-(wave?0:ph*.025));
+ if(name==='retort'){chain=0;recovery=Math.max(recovery,.90);wind=Math.max(wind,.82)}
+ return{shapes,wind,active,recovery,kind,persist,a:ang,chain,link,pattern};
+}
+b17Plan=b21Plan;
+b17More=function(e,b){return b.wave<(b.plan?.chain||0)};
+const b21OldFire=b17Fire;
+b17Fire=function(e){
+ const b=b17State(e),p=b.plan;if(!p)return b21OldFire(e);
+ // Reuse standard instantaneous strike, projectile, burrow and dash code.
+ // Dynamic shapes intentionally never get an instantaneous volley-wide hit.
+ const all=p.shapes,dynamic=all.filter(s=>B21_DYN.has(s.type)),staticShapes=all.filter(s=>!B21_DYN.has(s.type));
+ p.shapes=staticShapes;
+ try{b21OldFire(e)}finally{p.shapes=all;b.shapes=all}
+ b.fx=b.fx.filter(f=>!B21_DYN.has(f.s.type));
+ b.dynamic21=dynamic.length?dynamic:null;
+ if(p.pattern==='rootSnare'||p.pattern==='rootPath')e.root12={spots:all.filter(s=>s.type==='disc').map(s=>[s.x,s.y,s.r]),t:.42,life:.42};
+ // Persistent lines are used only by the lava titan. Same exact locked
+ // geometry remains visible and damaging; a safe lane is always between.
+ if(p.persist)for(const s of staticShapes)if(s.type==='line')b.hazards.push({s:{...s},t:2.4,c:B17_COLOR[e.k],next:.3});
+ if(dynamic.length)b21Dynamic(e,0);
+};
+function b21Dynamic(e,f){
+ const b=b17State(e),p=b.plan;if(!p||!b.dynamic21)return;
+ for(const s of b.dynamic21){
+  const current=b21Shapes(s,f);
+  for(const z of current)b17Harm(e,z);
+  if(s.type==='trace21'){
+   const i=Math.min(s.points.length-1,Math.floor(f*s.points.length));
+   if(b.dynamicStep21!==i){b.dynamicStep21=i;const p0=s.points[i];spark(p0.x,p0.y,B17_COLOR[e.k],4);
+    if(p.kind==='tunnel'&&i===s.points.length-1&&!box(p0.x,p0.y,e.r)){spark(e.x,e.y,B17_COLOR[e.k],7);e.x=p0.x;e.y=p0.y;}
+    if(p.kind==='meteor')b.hazards.push({s:b17Disc(p0.x,p0.y,p0.r*.72),t:.86,c:B17_COLOR[e.k],next:.42});
+   }
+  }
+ }
+}
+const b21TellBefore=b17Tell;
+b17Tell=function(e,name,wave=0){
+ const r=b21TellBefore(e,name,wave),b=b17State(e);b.dynamic21=null;b.dynamicStep21=-1;
+ return r;
+};
+// Preserve old poise/phase/hurt/status functions, replace movement and active
+// stage only. Each boss moves according to the encounter's combat identity.
+function b21IdleMove(e,dt,dx,dy,d,ux,uy){
+ const b=b17State(e),ph=e.ph||0,r=e.r||13;
+ const step=(a,c,f=1)=>mvC(e,a,c,e.spd*f*(e.slow>0?.88:1),dt);
+ switch(e.k){
+  case 0:if(d>r+37)step(ux,uy,.65);break; // ancient rooted guard
+  case 1:if(d>r+18)step(ux,uy,.87);else if(d>r+8)step(-uy,ux,.34);break; // duel
+  case 2:if(d>70)step(ux,uy,.61);else if(d<36)step(-ux,-uy,.48);else step(-uy,ux,.26);break; // poison zone control
+  case 3:if(d>r+42)step(ux,uy,.84);else if(d>r+8)step(uy,-ux,.48);break; // mobile worm
+  case 4:if(d>78)step(ux,uy,.42);else if(d<36)step(-ux,-uy,.45);break; // ice caster
+  case 5:if(d>r+30)step(ux,uy,.46);break; // massive furnace
+  case 6:{const s=(b.count&1)?1:-1;if(d>65)step(ux,uy,1.02);else if(d>r+5)step(-uy*s,ux*s,.70);break;} // swooping hunter
+  case 7:if(d>93)step(ux,uy,.33);else if(d<26)step(-ux,-uy,.30);break; // nearly stationary prism
+  case 8:{const s=(b.count&1)?1:-1;if(d>78)step(ux,uy,.65);else if(d<37)step(-ux,-uy,.5);else step(-uy*s,ux*s,.4);break;} // orbit keeper
+  case 9:if(d>r+14)step(ux,uy,.92);else if(d>r+5)step(-uy,ux,.38);break; // relentless duelist
+ }
+}
+const B21_IDLE=[.42,.27,.39,.31,.38,.48,.22,.46,.35,.22];
+function b21Tick(e,dt){
+ const b=b17State(e),old=e.mode,x=e.x,y=e.y;dt=cl(dt,0,.1);if(dt<=0||e.hp<=0)return;
+ e.fl=Math.max(0,e.fl-dt);e.cd=Math.max(0,e.cd-dt);e.tr=Math.max(e.hp,e.tr-e.mhp*.5*dt);b17TickStatus(e,dt);if(e.hp<=0||P.hp<=0)return;
+ e.kx*=.30;e.ky*=.30;if(Math.abs(e.kx)+Math.abs(e.ky)<1)e.kx=e.ky=0;
+ b.gap+=dt;b.pressure=Math.max(0,b.pressure-dt*(b.stage==='recover'?2.4:.75));b.retort=Math.max(0,b.retort-dt);b.poise=Math.max(0,b.poise-dt*(b.stage==='idle'?.028:.012));e.pz=e.mhp*.14*cl(1-b.poise,0,1);
+ b.fx=b.fx.filter(f=>(f.t-=dt)>0);
+ for(const h of b.hazards){h.t-=dt;h.next-=dt;if(h.next<=0&&h.t>0){h.next=.44;if(b17Contains(h.s,P.x,P.y))hurtP()}}b.hazards=b.hazards.filter(h=>h.t>0);
+ if(e.root12){e.root12.t-=dt;if(e.root12.t<=0)e.root12=null}
+ const dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;
+ if(d<=e.r+P.r+14)b.close+=dt;else b.close=Math.max(0,b.close-dt*2);
+ let hpPhase=e.hp/e.mhp<.33?2:e.hp/e.mhp<.66?1:0;
+ if(hpPhase>e.ph&&(b.stage==='idle'||b.stage==='recover')){
+  e.ph=hpPhase;e.spd=e.d.spd*DIF[HC].bs*(1+.07*e.ph);b.i=0;b.stage='phase';b.t=b.tt=.85;b.shapes=[];b.dynamic21=null;b.close=0;b.pressure=0;e.mode='idle';e.hide=0;e.stun=0;e.brk=0;
+  BN={t:1.4,a:e.ph===2?'ПОСЛЕДНЯЯ ФАЗА':'НОВАЯ ФАЗА',b:B21_HINT[e.k]};spark(e.x,e.y,B17_COLOR[e.k],8)
+ }
+ if(b.stage==='tele'){
+  e.mode='tele';e.t=b.t=Math.max(0,b.t-dt);e.tt=b.tt;e.hide=0;e.stun=0;e.brk=0;e.spots=null;if(b.t<=0)b17Fire(e)
+ }else if(b.stage==='act'){
+  e.mode='act';e.hide=0;e.stun=0;e.brk=0;
+  if(b.plan?.kind==='dash'){const s=b.shapes[0],step=s.len/b.tt*dt;mv(e,Math.cos(s.a)*step,Math.sin(s.a)*step);if(!b.hit&&Math.hypot(P.x-e.x,P.y-e.y)<e.r+P.r+1){b.hit=true;hurtP()}}
+  e.t=b.t=Math.max(0,b.t-dt);e.tt=b.tt;
+  if(b.dynamic21)b21Dynamic(e,1-b.t/b.tt);
+  if(b.t<=0){
+   b.dynamic21=null;b.dynamicStep21=-1;
+   if(b17More(e,b)){b.stage='link';b.t=b.plan.link||.2;e.mode='idle';e.t=b.t;b.shapes=[]}else b17Recover(e);
+  }
+ }else if(b.stage==='link'){
+  b.t-=dt;e.mode='idle';e.stun=e.brk=0;if(b.t<=0)b17Tell(e,b.name,b.wave+1)
+ }else if(b.stage==='recover'){
+  e.mode='idle';e.stun=Math.max(0,e.stun-dt);e.brk=Math.max(0,e.brk-dt);b.t-=dt;e.t=Math.max(0,b.t);
+  if(b.t<=0){b.stage='idle';b.t=B21_IDLE[e.k]+.10*(2-e.ph);b.shapes=[];e.stun=e.brk=0;}
+ }else if(b.stage==='phase'){
+  b.t-=dt;e.mode='idle';e.stun=e.brk=0;if(b.t<=0){b.stage='idle';b.t=.38;}
+ }else{
+  e.mode='idle';e.stun=e.brk=0;e.face=dx<0?-1:1;b.t-=dt;e.t=Math.max(0,b.t);b.dynamic21=null;
+  b21IdleMove(e,dt,dx,dy,d,ux,uy);
+  if(b.t<=0&&d<220){
+   if((b.close>1.10||b.pressure>3.7)&&b.retort<=0){b.retort=4.8;b.close=0;b17Tell(e,'retort')}
+   else{const pool=B21_SET[e.k][e.ph];const name=pool[b.i%pool.length];b.i++;b17Tell(e,name)}
+  }else if(d>=220)b.t=Math.max(.08,b.t);
+ }
+ b17SyncArt(e,dt,old,x,y);
+}
+b17BossTick=b21Tick;
+// Live hazard preview. The fixed outlines from the old drawZones wrapper
+// remain for telegraphs; actual sweep/ring/disc uses exactly the hit geometry.
+const b21ZonesBefore=drawZones;
+drawZones=function(t){
+ const r=b21ZonesBefore(t);
+ for(const e of enemies){if(!e.boss||e.hp<=0||!e.b17)continue;const b=e.b17,col=B17_COLOR[e.k];
+  if(b.stage==='act'&&b.dynamic21)for(const s of b.dynamic21)b17Paint(s,col,1-b.t/b.tt,false);
+ }
+ return r;
+};
+// Old saves restart a committed tell by design. Discard transient motion from
+// suspension without modifying the persisted phase/HP/loot or exact map.
+const b21WorldRestore=saveRestoreWorld17;
+saveRestoreWorld17=function(...args){
+ const r=b21WorldRestore(...args);for(const e of enemies){if(e.boss&&e.b17){delete e.b17.dynamic21;delete e.b17.dynamicStep21;delete e.b17.plan;e.b17.i=Math.max(0,e.b17.i||0);e.b17.wave=0;e.b17.name=null;}}
+ return r;
+};
+
+// EMBERFORD XXI — compact grimoire: book-in-hand pivot + page-open/cast hand.
+// All existing cast timing, stamina, targeting, collision, damage, area effect
+// and status handling remain authoritative. This module changes only artwork.
+const TOME21_CACHE=new Map();
+const TOME21_ROWS={
+ closed:[
+ '..KKKKK.',
+ '.KBBBBBK',
+ 'KBBLLBGK',
+ 'KBLABBBK',
+ 'KBBBABPK',
+ 'KBBALBPK',
+ 'KBBGBBPK',
+ 'KGBBBPPK',
+ '.KGGGGGK',
+ '..KKKKK.'
+ ],
+ half:[
+ '.......KK..',
+ '..KKKKKPPK.',
+ '.KBBLPPPPPK',
+ 'KBBBBPPPSPK',
+ 'KBBBBPPPSPK',
+ '.KBBGPPPPK.',
+ '..KKKKKKK..'
+ ],
+ open:[
+ '..KKK.KKKKK..',
+ '.KPPPKKPPPPLK',
+ 'KPLSPPKPPLSPK',
+ 'KPPALPKPPSSPK',
+ 'KPPSSPKPALPPK',
+ 'KSSPPPKPPPSSK',
+ '.KGGGKKGGGGK.',
+ '..KKKKKKKKK..'
+ ],
+ closedSide:[
+ '.KKKK.',
+ 'KBBGPK',
+ 'KBLAPK',
+ 'KBBPPK',
+ 'KBGPPK',
+ 'KBBPPK',
+ 'KBGPPK',
+ '.KKKK.'
+ ],
+ openSide:[
+ '..KKKK....',
+ '.KPPPSKKK.',
+ 'KPLPPKPPPK',
+ 'KPAPPKPSPK',
+ 'KSSPPKPPPK',
+ '.KGGKKGGK.',
+ '..KK..KK..'
+ ]
+};
+function tome21Hue(w){
+ const h=w?.c||ABCOL[w?.ab]||'#b9a2c2';return /^#[0-9a-f]{6}$/i.test(h)?h:'#b9a2c2';
+}
+function tome21Sprite(w,kind){
+ const key=tome21Hue(w)+'|'+kind;if(TOME21_CACHE.has(key))return TOME21_CACHE.get(key);
+ const rows=TOME21_ROWS[kind],ww=rows[0].length,hh=rows.length,[im,z]=cvs(ww,hh),
+ pal={K:'#27242d',B:'#644b4e',L:'#997663',G:'#a88d57',P:'#e0d1a3',S:'#ac9a7f',A:tome21Hue(w)};
+ rows.forEach((s,y)=>[...s].forEach((ch,x)=>{if(ch==='.')return;z.fillStyle=pal[ch]||pal.B;z.fillRect(x,y,1,1)}));
+ const model={im,gx:(kind==='closed'||kind==='closedSide')?1:2,gy:(kind==='closed'||kind==='closedSide')?Math.floor(hh*.43):hh-1,ww,hh};TOME21_CACHE.set(key,model);return model;
+}
+function tome21Icon(w){
+ const key=tome21Hue(w)+'|icon';if(TOME21_CACHE.has(key))return TOME21_CACHE.get(key);
+ // The inventory icon displays the same little leather-and-brass volume with
+ // a readable clasp, bevel, paper block and an affinity-colored rune seal.
+ const src=tome21Sprite(w,'closed'),[im,z]=cvs(24,28);z.imageSmoothingEnabled=false;
+ z.drawImage(src.im,4,4,src.ww*2,src.hh*2);
+ // Additional one-pixel edging at full icon resolution.
+ z.fillStyle='#c9a771';z.fillRect(8,5,8,1);z.fillRect(5,9,1,9);z.fillRect(8,22,10,1);
+ z.fillStyle='#8c7560';z.fillRect(17,10,1,10);
+ z.fillStyle=tome21Hue(w);z.fillRect(11,10,2,2);z.fillRect(13,12,2,2);z.fillRect(11,14,2,2);z.fillRect(9,12,2,2);z.fillStyle='#eadabb';z.fillRect(11,12,2,2);
+ const model={im,gx:6,gy:15};TOME21_CACHE.set(key,model);return model;
+}
+const oldTome21Model=weaponModel11;weaponModel11=function(w){return w?.k==='tome'?tome21Icon(w):oldTome21Model(w)};
+const oldTome21Art=weaponArt;weaponArt=function(w){return w?.k==='tome'?tome21Icon(w).im:oldTome21Art(w)};
+const oldTome21Rig=grip19;
+function tome21Lerp(a,b,f){return add16(mul16(a,1-f),mul16(b,f))}
+function tome21Rig(w,s,a,ph,side,row,face,aim,body,anch,shot,moving){
+ if(w?.k!=='tome'||!body.bare||!a)return oldTome21Rig(w,s,a,ph,side,row,face,aim,body,anch,shot,moving);
+ const r=anatomy19(body,anch,aim,row,face),{sh,os,mid,u,n,L1,L2,reach,unit}=r,back=[2,3,5].includes(row);
+ const p=cl(shot.progress??ph.p,0,1),t0=cl(a.active||.62,.35,.85),end=Math.min(.92,t0+.12/Math.max(.15,a.total||.5)),d=cl(p/t0,0,1),ret=ease13(cl((p-end)/Math.max(.08,1-end),0,1)),raise=ease13(cl(d/.3,0,1))*(1-ret),
+ out=Math.sign(sh.x-os.x)||face,away=Math.sign(os.x-sh.x)||-face;
+ // Primary arm cradles the book on the outside of its body plane. The
+ // secondary hand turns a page, lifts to inscribe, and thrusts outward.
+ const btarget=add16(sh,add16(mul16(v16(out,0),side?1.15:1.55),add16(mul16(u,side?1.0:.5),v16(0,2.25))));
+ const hand=proj19(tome21Lerp(r.hand,btarget,raise),sh,reach);
+ const page=add16(hand,v16(-out*1.40,-1.15)),rise=add16(os,add16(mul16(n,(Math.sign((os.x-mid.x)*n.x+(os.y-mid.y)*n.y)||away)*1.75),add16(mul16(u,a.kind===3?1.8:1.45),v16(0,a.kind===3?-.8:-.35))));
+ const forward=add16(os,add16(mul16(u,4.0),add16(v16(away*.4,0),v16(0,.8))));
+ // Ease through independent gesture points: wrist near page, rune drawn
+ // beside shoulder, then same actual palm delivers the open-hand release.
+ let off;
+ if(p<t0){
+  if(d<.24)off=tome21Lerp(r.off,page,ease13(d/.24));
+  else if(d<.58)off=tome21Lerp(page,rise,ease13((d-.24)/.34));
+  else off=tome21Lerp(rise,forward,ease13((d-.58)/.42));
+ }else off=tome21Lerp(forward,r.off,ret);
+ off=proj19(off,os,reach);
+ const z=rigOwner19.get(a)||{};rigOwner19.set(a,z);
+ const bend1=z.tome21B1||(z.tome21B1=chooseBend19(sh,hand,mid,L1,L2)),bend2=z.tome21B2||(z.tome21B2=chooseBend19(os,off,mid,L1,L2));
+ return {...r,hand,off,pivot:hand,angle:aim,offAngle:aim,span:0,two:false,dual:false,drawArms:true,back,dir:out,scale:unit,bend1,bend2,
+ e1:elbow19(sh,hand,L1,L2,bend1),e2:elbow19(os,off,L1,L2,bend2),tome21:{out,away,p,d,ret,raise,back,side,heavy:a.kind===3,release:p>=t0&&p<end,stage:p>=t0?'release':d<.2?'closed':d<.33?'half':'open'}};
+}
+grip19=tome21Rig;
+const oldTome21Held=gear17Held;
+gear17Held=function(w,x,grip,theta,face=1,phase={}){
+ if(w?.k!=='tome')return oldTome21Held(w,x,grip,theta,face,phase);
+ const r=phase.rig,cast=r?.tome21,side=!!phase.side,back=r?.back||false,sg=cast?.out||(r?Math.sign(r.sh.x-r.os.x)||face:face),
+ opened=cast&&cast.raise>.36&&cast.ret<.52&&cast.stage!=='closed',kind=opened?(cast.stage==='half'?'half':side?'openSide':'open'):(side?'closedSide':'closed'),model=tome21Sprite(w,kind);
+ // The closed cover hangs downward and just outside the supporting wrist;
+ // the open volume rests across its palm. Both have a fixed explicit pixel
+ // anchor (book edge/palm contact) and no free-floating or torso overlay.
+ const sx=.5,flip=sg<0,ax=flip?model.ww-1-model.gx:model.gx,px=q13(grip.x),py=q13(grip.y),oy=opened?py-model.gy*sx+.15:py-model.gy*sx+.5;
+ x.save();x.imageSmoothingEnabled=false;x.translate(q13(px-ax*sx),q13(oy));
+ if(flip){x.translate(model.ww*sx,0);x.scale(-1,1);}
+ x.drawImage(model.im,0,0,model.ww*sx,model.hh*sx);x.restore();return true;
+};
+function tome21Dot(x,c,p,w=.5){x.fillStyle=c;x.fillRect(q13(p.x-w/2),q13(p.y-w/2),w,w)}
+const oldTome21Fx=attackEffect17;
+attackEffect17=function(w,s,a,ph,aim,side,face,r,px,foot){
+ if(w?.k!=='tome'||!a||!r.tome21)return oldTome21Fx(w,s,a,ph,aim,side,face,r,px,foot);
+ const k=r.tome21,d=k.d,t0=a.active||.62,p=k.p,rel=k.release,open=p<t0&&d>.31,after=p>=t0&&!rel;
+ if(!open&&!rel&&!after)return;
+ // A tiny inscribed diamond ahead of the actual free palm, not a floating
+ // giant screen circle. During release it pinches into a bolt-shaped flash.
+ let q=add16(r.off,add16(mul16(r.u,rel?2.35:1.80),v16(0,-.5)));if(!side&&Math.abs(q.x-px)<3.9&&q.y>foot-21&&q.y<foot-5){q=add16(q,v16(k.away*2.8,0))}const color=tome21Hue(w),white='#faf0cf',charge=ease13(cl((d-.31)/.69,0,1)),fade=after?1-k.ret:1,f=rel?cl((p-t0)*a.total/.12,0,1):0,rad=(1.15+1.35*charge)*(k.heavy?1.12:1)*(rel?1-f*.65:1),dot=(key,v,wid)=>tome21Dot(cx,key,v,wid);
+ cx.save();if(side&&P.gr){cx.beginPath();cx.rect(px-64,foot-64,128,65);cx.clip()}
+ if(open||rel){
+  cx.globalAlpha=(.55+.45*charge)*(rel?1-f*.65:1);
+  const pts=Array.from({length:4},(_,i)=>add16(q,mul16(uv16(i*Math.PI/2+k.p*3.4),rad)));
+  for(let i=0;i<4;i++){const m=pts[i],n=pts[(i+1)%4];pixLine13(cx,color,m.x,m.y,n.x,n.y,.5);dot(white,m,.5);}
+  const x=add16(q,mul16(r.u,rad*.48)),y=add16(q,mul16(r.u,-rad*.48));pixLine13(cx,white,x.x,x.y,y.x,y.y,.5);
+  dot(white,q,k.heavy?1:.5);
+  if(rel){for(let i=0;i<4;i++){const spark=add16(q,mul16(uv16(i*Math.PI/2+k.p*3.4),rad+1+f*2.2));dot(i%2?white:color,spark,.5)}const tip=add16(q,mul16(r.u,rad+.6));dot(color,tip,1);dot(white,q,.5)}
+ }
+ if(after&&fade>.2&&k.ret<.5){cx.globalAlpha=.5*fade;dot(color,add16(q,mul16(r.n,2+1.8*k.ret)));dot(white,add16(q,mul16(r.u,2+1.6*k.ret)))}
+ cx.restore();
+};
+const oldTome21Projectile=drawProjectile13;
+drawProjectile13=function(p,t){
+ if(p?.k17!=='tome')return oldTome21Projectile(p,t);
+ const c=tome21Hue(p.w10),x=q13(p.x),y=q13(p.y),ang=Math.atan2(p.vy,p.vx),u=uv16(ang),n=v16(-u.y,u.x),h=p.heavy10?1.13:1,
+ point=(f,s)=>v16(x+(u.x*f+n.x*s)*h,y+(u.y*f+n.y*s)*h),poly=(col,pts)=>pixPoly13(cx,col,pts.map(z=>{const a=point(...z);return[a.x,a.y]}));
+ cx.save();cx.globalAlpha=.78;for(let i=1;i<=3;i++){const ofs=(Math.floor(t/55+i)&1)?.55:-.55;const pt=point(-3.3-i*1.5,ofs*i*.65);tome21Dot(cx,i===1?'#eadabb':c,pt,i===1?1:.5)}cx.globalAlpha=1;
+ poly('#2b2535',[[3.2,0],[.8,-2.5],[-2.8,-1.6],[-4.2,0],[-2.8,1.6],[.8,2.5]]);
+ poly(c,[[2.7,0],[.5,-1.9],[-2.5,-1.15],[-3.4,0],[-2.5,1.15],[.5,1.9]]);
+ poly('#f6e8cd',[[1.65,0],[.25,-.95],[-1.4,0],[.25,.95]]);
+ const seamA=point(-2.2,-1.3),seamB=point(-2.2,1.3);pixLine13(cx,'#c7bac8',seamA.x,seamA.y,seamB.x,seamB.y,.5);
+ const i=Math.floor((t||0)/85)%4,q=point(.1+(i%2)*.5,(i<2?-1:1)*2.65);tome21Dot(cx,c,q,.5);
+ cx.restore();
+};
+G17_DEF.tome.desc='Карманный гримуар раскрывается в руке; свободная ладонь чертит знак и выпускает рунический сгусток. При попадании он поражает ближайших врагов; сильная атака — более широкий взрыв.';
+
+// EMBERFORD XXI — boss combat rewards reads, not repeated heavy-button spam.
+// This module leaves ordinary mobs and weapon/level/armor progression intact.
+// Each boss has a shared affliction resistance and a short anti-repeat memory.
+const BAL21_RESIST={
+ bleed:[1.1,1.30,1.10,.96,1.09,1.28,1.02,1.27,1.23,1.08],
+ poison:[.96,1.21,1.46,.92,1.08,1.20,1.03,1.26,1.18,1.08],
+ freeze:[.94,1.10,.96,.96,1.46,.88,1.05,1.25,1.12,1.08],
+ burn:[.87,1.02,.92,1.13,.91,1.50,1.05,1.15,1.12,1.08],
+ shock:[1.04,1.05,1.02,1.13,.98,1.06,1.42,.95,1.12,1.08]
+};
+const BAL21_LAST=new WeakMap(),BAL21_INPUT=new WeakMap();
+let balance21Token=null,balance21Weapon=null;
+function balance21State(e){
+ let s=e.balance21;
+ if(!s||s.v!==1){s=e.balance21={v:1,chain:0,gap:20,lock:0,credit:.036,resist:{},toast:0}}
+ s.chain=cl(Number(s.chain)||0,0,5);s.gap=cl(Number(s.gap)||0,0,60);
+ s.lock=cl(Number(s.lock)||0,0,3.8);s.credit=cl(Number(s.credit)||0,0,.036);
+ s.toast=cl(Number(s.toast)||0,0,2);if(!s.resist||typeof s.resist!=='object'||Array.isArray(s.resist))s.resist={};
+ return s;
+}
+function balance21Contact(e,kind){
+ const s=balance21State(e),b=b17State(e),heavy=kind===3,token=balance21Token||P?.action||null;
+ let old=BAL21_LAST.get(e);
+ if(token&&old?.token===token)return old;
+ const chain=heavy?cl(s.gap<2.35?s.chain+1:1,1,5):0;
+ if(heavy){s.chain=chain;s.gap=0}else{s.chain=Math.max(0,s.chain-1)}
+ const rapid=b.gap<.46;
+ b.pressure=cl(b.pressure+(rapid?(heavy?.55:.68):.38),0,8);b.gap=0;
+ old={token,chain,heavy};if(token)BAL21_LAST.set(e,old);
+ return old;
+}
+// Map an instant strike to actual boss stage. Heavy gets an opening bonus,
+// but repeated strikes outside that opening lose both damage and poise.
+// The per-contact soft limit matters only to vastly overlevelled/stacked gear.
+b17HPScale=function(e,dm,kind){
+ const b=b17State(e),s=balance21State(e),a=balance21Contact(e,kind),open=b.stage==='recover';
+ let mul=open?1.12:b.stage==='phase'?.60:b.stage==='act'?.79:b.stage==='tele'?.87:b.stage==='link'?.81:.91;
+ if(a.heavy){
+  mul*=open?.91:.79;
+  mul*=Math.max(.57,1-(a.chain-1)*.145);
+  if(a.chain>=3&&s.toast<=0){s.toast=1.25;num(e.x,e.y-25,'СТОЙКА','#dfbb82')}
+ }else if(!open&&b.pressure>2.7)mul*=Math.max(.76,1-(b.pressure-2.7)*.045);
+ // Base hurtE grants a 1.5x break multiplier. Keep a meaningful 1.20x
+ // payoff, because recovery already grants extra punish damage.
+ if(open&&e.brk>0)mul*=.80;
+ const raw=Math.max(0,Number(dm)||0)*mul,limit=Math.max(12,e.mhp*.075);
+ return Math.max(1,Math.round(raw>limit?limit+(raw-limit)*.32:raw));
+};
+b17Poise=function(e,sg,kind){
+ const b=b17State(e),s=balance21State(e),open=b.stage==='recover',heavy=kind===3;
+ const hit=BAL21_LAST.get(e),chain=heavy?(hit?.chain||s.chain||1):0;
+ let n=(Number(sg)||1)*(heavy?.042:.052)*(open?1.25:.84);
+ if(heavy)n*=Math.max(.56,1-(chain-1)*.12);
+ b.poise=cl(b.poise+cl(n,.012,heavy?.17:.11),0,1.12);
+ if(open&&b.poise>=1&&!b.breaks){
+  b.poise=0;b.breaks=1;
+  b.t=Math.max(b.t,.48)+.22;e.brk=.48;e.stun=.30;
+  num(e.x,e.y-35,'ОТКРЫТ','#f5d894');spark(e.x,e.y,'#f5d894',6);
+ }
+ e.pz=e.mhp*.14*cl(1-b.poise,0,1);
+};
+// Preserve action identity for delayed twin-blade contacts, projectiles
+// and multiple targets of one rune. No second application of boss scaling
+// when custom projectiles already resolve through hurtE.
+const balance21AttackPrev=attack9;
+attack9=function(w,kind){
+ const oldT=balance21Token,oldW=balance21Weapon,token=P?.action||{},first=projs.length;
+ balance21Token=token;balance21Weapon=w;
+ try{return balance21AttackPrev(w,kind)}
+ finally{
+  for(let i=first;i<projs.length;i++){const p=projs[i];if(p.f){p.balance21Action=token;p.balance21Kind=kind;if(p.heavy10==null)p.heavy10=kind===3}}
+  balance21Token=oldT;balance21Weapon=oldW;
+ }
+};
+const balance21MeleePrev=g17Melee;
+g17Melee=function(w,kind,part=0){
+ const oldT=balance21Token,oldW=balance21Weapon;
+ balance21Token=oldT||P?.action||{};balance21Weapon=w;
+ try{return balance21MeleePrev(w,kind,part)}finally{balance21Token=oldT;balance21Weapon=oldW}
+};
+const balance21ProjectilePrev=hitProjectile10;
+hitProjectile10=function(e,p){
+ const oldT=balance21Token,oldW=balance21Weapon;
+ balance21Token=p.balance21Action||p;balance21Weapon=p.w10||oldW;
+ try{
+  return e?.boss&&p.k17?b17PreviousProjectile(e,p):balance21ProjectilePrev(e,p);
+ }finally{balance21Token=oldT;balance21Weapon=oldW}
+};
+// Modest extra recovery before another HEAVY in a boss arena. The
+// light attack, movement, potions and dodge remain responsive; a short
+// heavy press is buffered instead of being lost. The stamina costs and
+// starting bow shot counts are unchanged.
+const balance21PlayerPrev=player;
+player=function(dt){
+ if(ST!=='play'||!P||!LVD||!enemies.some(e=>e.boss&&e.hp>0))return balance21PlayerPrev(dt);
+ const owner=P,scene=LVD;let s=BAL21_INPUT.get(P);
+ if(!s||s.scene!==scene){s={scene,lock:0,action:null};BAL21_INPUT.set(P,s)}
+ s.lock=Math.max(0,s.lock-dt);
+ const before=P.action;
+ if(s.action&&s.action!==before&&s.action.kind===3)s.lock=Math.max(s.lock,s.action.w?.ranged?.14:.18);
+ s.action=before;
+ let masked=null;
+ if(!before&&s.lock>0){
+  masked=[hold10.h,K.k,K.x,pr.h];hold10.h=false;K.k=K.x=0;pr.h=0;
+ }
+ try{return balance21PlayerPrev(dt)}
+ finally{
+  if(P===owner&&LVD===scene&&ST==='play'){
+   if(masked){
+    [hold10.h,K.k,K.x]=masked;pr.h=Math.max(pr.h,masked[3]);
+   }
+   if(before&&before!==P.action&&before.kind===3)s.lock=Math.max(s.lock,before.w?.ranged?.14:.18);
+   s.action=P.action;
+  }
+ }
+};
+// All proc damage shares a regenerating boss budget (3.6% max burst,
+// +0.25% max HP per second), independently of direct damage. It cannot
+// be evaded by swapping between several weapons/elements.
+function balance21StatusDamage(e,amount,color){
+ const s=balance21State(e),hp=Math.max(1,e.mhp),a=Math.max(0,Number(amount)||0);
+ const n=Math.min(Math.floor(s.credit*hp+1e-8),Math.round(a),Math.ceil(hp*.017),Math.ceil(e.hp));
+ if(n<=0||e.hp<=0)return 0;
+ e.hp-=n;s.credit=cl(s.credit-n/hp,0,.036);e.fl=Math.max(e.fl||0,.045);
+ num(e.x,e.y-12,n,color);return n;
+}
+function balance21Splash(e,dm,ab,ordinary=false){
+ const r=STATUS10[ab],radius=ab==='shock'?55:44,count=ab==='shock'?2:4;
+ for(const o of near(e,radius,count)){
+  const amount=Math.max(1,Math.round(dm*(ab==='shock'?(ordinary?.70:.56):(ordinary?.55:.44))));
+  if(o.boss)balance21StatusDamage(o,amount,r[2]);
+  else _hE(o,amount,0,0,ab==='shock'?20:40,ab==='shock'?.4:.5,false,0);
+ }
+}
+const balance21StatusPrev=status10;
+status10=function(e,w,dm,kind){
+ if(G17_NO_STATUS||!e||e.hp<=0)return;
+ const ab=w?.ab,r=STATUS10[ab];if(!r)return;
+ if(!e.boss){
+  // The old AoE routine calls _hE directly; intercept only when its
+  // nearby targets actually include a boss, without changing ordinary procs.
+  if((ab==='shock'||ab==='explode')&&near(e,ab==='shock'?55:44,ab==='shock'?2:4).some(o=>o.boss)){
+   e.status10=e.status10||{};
+   const v=(e.status10[ab]||0)+r[1]*(Number(w.gear15?.buildup)||1)*(kind===3?1.52:kind===2?1.2:1);
+   e.status10[ab]=v;
+   if(v>=r[0]){e.status10[ab]=0;balance21Splash(e,dm,ab,true);num(e.x,e.y-16,ab==='shock'?'Разряд':'Взрыв',r[2]);spark(e.x,e.y,r[2],6)}
+   return;
+  }
+  return balance21StatusPrev(e,w,dm,kind);
+ }
+ const s=balance21State(e),b=b17State(e),hp=Math.max(1,e.mhp);
+ e.status10=e.status10||{};
+ // Guard against many overlapping projectiles from one attack charging
+ // an identical affliction on the same boss multiple times.
+ const token=balance21Token||P?.action||null,old=BAL21_LAST.get(e);
+ if(token&&old?.token===token){old.applied=old.applied||new Set();if(old.applied.has(ab))return;old.applied.add(ab)}
+ const res=cl(Number(s.resist[ab])||0,0,3),base=BAL21_RESIST[ab]?.[e.k]||1.08;
+ const cap=r[0]*1.53*base*(1+res*.19),heavy=kind===3;
+ let build=r[1]*cl(Number(w.gear15?.buildup)||1,.55,1.42)*(heavy?1.13:kind===2?1.07:1);
+ if(heavy)build*=Math.max(.62,1-(s.chain-1)*.105);
+ if(b.stage==='phase')build*=.78;
+ let value=cl(Number(e.status10[ab])||0,0,cap)+build;
+ if(s.lock>0){e.status10[ab]=Math.min(cap*.94,value);return}
+ if(value<cap){e.status10[ab]=value;return}
+ e.status10[ab]=0;s.resist[ab]=Math.min(3,res+1);s.lock=2.25+res*.28;
+ const d=Math.min(Math.max(0,Number(dm)||0),hp*.15),color=r[2],fin=1/(1+res*.14);
+ if(ab==='bleed')balance21StatusDamage(e,Math.min(hp*.015,d*.72)*fin,color);
+ else if(ab==='poison'||ab==='burn'){
+  // One persistent damaging affliction at a time: do not stack or
+  // reset a stronger lingering effect simply by swapping a weapon.
+  const dur=ab==='poison'?4:3,damage=Math.max(1,Math.floor(Math.min(hp*.0022,d*(ab==='poison'?.085:.105))*fin));
+  if(!e.dot10||e.dot10.t<=0||damage>e.dot10.damage)e.dot10={t:dur,cd:.5,damage,color};
+ }else if(ab==='freeze'){e.slow=Math.max(e.slow||0,1.35);balance21StatusDamage(e,Math.min(hp*.010,d*.42)*fin,color)}
+ else if(ab==='shock'||ab==='explode'){balance21StatusDamage(e,Math.min(hp*(ab==='shock'?.010:.012),d*.46)*fin,color);balance21Splash(e,d,ab)}
+ else if(ab==='execute'){if(e.hp<e.mhp*.3)balance21StatusDamage(e,Math.min(hp*.015,d*.65)*fin,color)}
+ else if(ab==='quake'||ab==='repel')b.poise=cl(b.poise+(b.stage==='recover'?.085:.045)*fin,0,1);
+ else if(ab==='drain'){if(P.hp<P.mhp){P.hp=Math.min(P.mhp,P.hp+1);num(P.x,P.y-16,'+1',color)}}
+ else if(ab==='gold')P.g+=5+Math.floor(LI/8);
+ const names={bleed:'Кровопотеря',poison:'Яд',burn:'Огонь',freeze:'Иней',shock:'Разряд',explode:'Взрыв',quake:'Натиск',repel:'Натиск',execute:'Казнь',drain:'Поглощение',gold:'Золото'};
+ if(ab!=='execute'||e.hp<e.mhp*.3)num(e.x,e.y-19,names[ab]||ABN[ab]||ab,color);
+ spark(e.x,e.y,color,5);
+};
+b17TickStatus=function(e,dt){
+ const s=balance21State(e),hp=Math.max(1,e.mhp);dt=cl(dt,0,.1);
+ s.gap=Math.min(60,s.gap+dt);if(s.gap>=2.35)s.chain=0;
+ s.lock=Math.max(0,s.lock-dt);s.toast=Math.max(0,s.toast-dt);s.credit=Math.min(.036,s.credit+dt*.0025);
+ for(const k in s.resist){s.resist[k]=Math.max(0,cl(Number(s.resist[k])||0,0,3)-dt*.075);if(s.resist[k]<=0)delete s.resist[k]}
+ if(e.status10)for(const k in e.status10)e.status10[k]=Math.max(0,(Number(e.status10[k])||0)-dt*7);
+ if(e.slow>0)e.slow=Math.max(0,e.slow-dt);
+ // Legacy burning relics and ordinary poison/burn share the budget too.
+ // Sanitize old stored status damage on the first update after loading.
+ if(e.dot10){const z=e.dot10;z.t=Math.min(4,Number(z.t)||0)-dt;z.cd=cl(Number(z.cd)||0,0,.5)-dt;
+  if(z.cd<=0&&z.t>0){z.cd=.5;balance21StatusDamage(e,Math.max(1,Math.min(Number(z.damage)||0,hp*.0022)),z.color||'#ef9562')}
+  if(z.t<=0)e.dot10=null;
+ }
+ if(e.burn>0){e.burn=Math.min(2.5,e.burn)-dt;e.bt=cl(Number(e.bt)||0,0,.65)-dt;
+  if(e.bt<=0&&e.burn>0){e.bt=.65;balance21StatusDamage(e,Math.max(1,Math.min(Number(e.bd)||0,hp*.0014)),'#e9975b')}
+ }
+};
+// On a true respawn the base version removes b17 and clears health/status.
+// Keep persistent resistance in a midfight save but not across a fresh attempt.
+const balance21RestorePrev=saveRestoreWorld17;
+saveRestoreWorld17=function(o){
+ const r=balance21RestorePrev(o);
+ if(r)for(const e of enemies)if(e.boss&&e.hp===e.mhp&&!e.b17){delete e.balance21;BAL21_LAST.delete(e)}
+ return r;
+};
+
+// Emberford XXI – stable locomotion, independent from equipment and visual cadence.
+// No physical player or collider displacement is performed here.
+const WALK21=new WeakMap(),DIR21=new WeakMap(),ARM_WARM21=new WeakMap();
+const bodyBeforeWalk21=heroBody15;
+heroBody15=function(cls,armor,row=0,pose='idle',frame=0,npc=null){
+ // The v19 source uses a single image for these poses; normalize the cache
+ // key to avoid re-tailoring the identical armour image four times.
+ if(!npc&&!['walk','bowdraw','bowrelease'].includes(pose))frame=0;
+ return bodyBeforeWalk21(cls,armor,row,pose,frame,npc);
+};
+function warmWalk21(){
+ if(!P||!P.ar||!heroReady12)return;
+ const key=[P.cl,P.ar.n,P.ar.family,P.ar.tier,P.ar.c,P.ar.gear15?.id].join('|');
+ if(ARM_WARM21.get(P)===key)return;
+ // At equip/load/scene transition, while menu or loading is already visible:
+ // build the original native frames once rather than stalling during walking.
+ ARM_WARM21.set(P,key);
+ for(let row=0;row<8;row++){
+  heroBody15(P.cl,P.ar,row,'idle',0);
+  for(let f=0;f<4;f++)heroBody15(P.cl,P.ar,row,'walk',f);
+ }
+}
+const equipWalk21=invEq;invEq=function(...args){const r=equipWalk21(...args);warmWalk21();return r};
+const wbarWalk21=wbar;wbar=function(...args){const r=wbarWalk21(...args);warmWalk21();return r};
+// Euclidean ground travel, not the sum of axes. Diagonal running and bulky
+// armour no longer cause an accelerated or irregular stepping cycle.
+motionFrame12=function(t){
+ const side=LVD?.v==='s';let z=WALK21.get(P);
+ if(!z||z.map!==LV){z={map:LV,x:P.x,y:P.y,phase:0,last:t,still:1,side:P.fx<0?-1:1,back:P.fy<-.35};WALK21.set(P,z)}
+ const dx=P.x-z.x,dy=side?0:P.y-z.y,d=Math.hypot(dx,dy),dt=cl((t-z.last)/1000,0,.1);
+ z.x=P.x;z.y=P.y;z.last=t;
+ if(Math.abs(P.fx)>.2)z.side=P.fx<0?-1:1;
+ if(P.fy<-.28)z.back=true;else if(P.fy>.25||Math.abs(P.fx)>.65)z.back=false;
+ if(d>.018&&d<25){z.still=0;z.phase=(z.phase+d/9.3)%4}else if(d>=25){z.phase=0;z.still=1}else{z.still+=dt;if(z.still>.085)z.phase=0}
+ const row=z.back?(z.side<0?2:3):(z.side<0?1:0),moving=z.still<.095&&z.phase>0;
+ return {row,frame:moving?Math.floor(z.phase)%4:0,moving,z};
+};
+const dirBeforeWalk21=direction19;
+direction19=function(fx,fy,side,facing=1){
+ const next=dirBeforeWalk21(fx,fy,side,facing);
+ if(side||!P||P.action||P.roll>0)return next;
+ const a=Math.atan2(fy,fx),old=DIR21.get(P),dirs=[Math.PI/4,3*Math.PI/4,-3*Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,0,Math.PI];
+ // Hysteresis only at the two adjacent octants' dividing line. Deliberate
+ // cardinal/diagonal directions always select their correct existing sprites.
+ if(old&&old.map===LV&&old.row!==next){
+  const ds=Math.abs(Math.atan2(Math.sin(a-dirs[old.row]),Math.cos(a-dirs[old.row])));
+  if(ds<Math.PI/8+.095)return old.row;
+ }
+ DIR21.set(P,{map:LV,row:next});return next;
+};
+function walkAim21(row,fx,fy,side){return side?Math.atan2(fy,fx):[Math.PI/4,3*Math.PI/4,-3*Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,0,Math.PI][row]??Math.atan2(fy,fx)}
+// Wider stable tracking window: the camera does not shift for individual
+// boot contacts, armour pieces, small analog input drift or half-pixel steps.
+camera20=function(t,tx,ty){
+ const c=CAMERA20,mw=LV.w*TS,mh=LV.h*TS,side=LVD.v==='s',dt=cl((t-c.t)/1000,0,.09);
+ const reset=c.map!==LV||c.w!==W||c.h!==H||cam.x<-900||cam.y<-900||!Number.isFinite(c.x)||!Number.isFinite(c.y);
+ c.map=LV;c.w=W;c.h=H;c.t=t;
+ if(reset){c.x=tx;c.y=ty}else{
+  const follow=(pos,target,slack,speed)=>{
+   const d=target-pos;if(Math.abs(d)<=slack)return pos;
+   return pos+(d-Math.sign(d)*slack)*(1-Math.exp(-speed*dt));
+  };
+  // The tracking window narrows gradually near map bounds, so reaching
+  // an edge doesn't abruptly accelerate or add a second camera step.
+  const slackX=mw>W?Math.max(0,Math.min(7,tx*.5,(mw-W-tx)*.5)):0;
+  const slackY=mh>H?Math.max(0,Math.min(side?12:7,ty*.5,(mh-H-ty)*.5)):0;
+  c.x=follow(c.x,tx,slackX,13);c.y=follow(c.y,ty,slackY,side?10:13);
+ }
+ c.x=mw<=W?(mw-W)/2:cl(c.x,0,mw-W);c.y=mh<=H?(mh-H)/2:cl(c.y,0,mh-H);
+ cam.x=Math.round(c.x*2)/2;cam.y=Math.round(c.y*2)/2;
+};
+// Long mobile frames use bounded simulation slices rather than dropping
+// game time or applying a single large collision/attack step. Short frames
+// keep the current responsive update. No extra updates of paused menus.
+function runFrame21(dt){
+ dt=cl(dt,0,.075);let remaining=dt;
+ while(remaining>1e-6&&ST==='play'){
+  const step=Math.min(remaining,.018);remaining-=step;
+  const before=LV;if(!pauseFrame20(step))upd(step);
+  if(LV!==before)break;
+ }
+}
+
+// Emberford XXI — presentation-only UI pass. Keep every legacy action,
+// inventory and test atlas delegate intact; only decorate existing DOM.
+const ui21Menu=$('#menu');
+const UI21_MENU_CLASSES=['ui21-panel','ui21-pause','ui21-shop','ui21-save','ui21-home','ui21-market'];
+function ui21Clear(){for(const k of UI21_MENU_CLASSES)ui21Menu.classList.remove(k)}
+function ui21Node(tag,cls,txt){const el=document.createElement(tag);el.className=cls||'';if(txt!==undefined)el.textContent=String(txt);return el}
+const priorMenu21=menu;
+menu=function(...args){
+ ui21Clear();
+ const r=priorMenu21(...args);
+ ui21Menu.classList.add('ui21-panel');
+ if(ST==='pause')ui21Menu.classList.add('ui21-pause');
+ else if(ST==='shop')ui21Menu.classList.add('ui21-shop');
+ return r;
+};
+// Reparent the existing title DOM rather than replacing it. This keeps all
+// character canvases, disabled states, click handlers, save and test entries.
+// Mock test contexts without a real DOM keep the existing flat markup.
+function ui21TitleLayout(){
+ const m=ui21Menu;m.classList.remove('ui21-panel','ui21-pause','ui21-shop','ui21-save');m.classList.add('ui21-home');
+ if(m.nodeType!==1||m.querySelector('.ui21-home-shell'))return;
+ const kids=Array.from(m.children),shell=ui21Node('div','ui21-home-shell'),
+ identity=ui21Node('section','ui21-identity'),setup=ui21Node('section','ui21-setup'),actions=ui21Node('section','ui21-home-actions');
+ identity.appendChild(ui21Node('div','ui21-crest','◆   ✦   ◆'));
+ for(const el of kids){
+  if(el.matches('.brand,.subtitle,.intro,.record'))identity.appendChild(el);
+  else if(el.matches('.sectionHead,.classes,.row'))setup.appendChild(el);
+  else actions.appendChild(el);
+ }
+ // Continue is naturally highlighted when a checkpoint exists. Do not
+ // change new-run vs restore semantics or the original test controls.
+ const cont=actions.querySelector('[data-a="cont"]');
+ if(cont&&!cont.disabled)cont.classList.add('ui21-continue');
+ shell.appendChild(identity);shell.appendChild(setup);shell.appendChild(actions);m.appendChild(shell);
+}
+const beforeTitle21=title;title=function(...args){const result=beforeTitle21(...args);ui21TitleLayout();return result};
+const beforePause21=pause;pause=function(...args){
+ const was=ST,r=beforePause21(...args);
+ if(was==='play'&&ST==='pause'){
+  ui21Menu.classList.add('ui21-pause');
+  if(ui21Menu.nodeType===1&&!ui21Menu.querySelector('.ui21-run')){
+   const strip=ui21Node('div','ui21-run'),resume=ui21Menu.querySelector('[data-a="resume"]');
+   const data=[['Сердца',P.hp+' / '+P.mhp],['Выносливость',Math.round(P.st)+' / '+Math.round(P.mst)],['Золото',Math.floor(P.g||0)]];
+   for(const [name,value] of data){const box=ui21Node('div','ui21-run-stat');box.appendChild(ui21Node('strong','',value));box.appendChild(ui21Node('small','',name));strip.appendChild(box)}
+   if(resume)resume.before(strip);
+  }
+ }
+ return r;
+};
+function ui21StockCards(){
+ const m=ui21Menu,list=m.querySelector('.stock-list');if(!list||m.nodeType!==1)return;
+ m.classList.add('ui21-market');
+ const key=(LVD.next||LI)+'_'+shopK,used=P.market[key]||{};
+ for(const b of list.querySelectorAll('button[data-a]')){
+  const index=Number(b.dataset.a.slice(1)),it=currentStock9[index];if(!it||b.querySelector('.ui21-price'))continue;
+  const desc=b.querySelector('small'),price=ui21Node('span','ui21-price',it.p+' з.'+(it.ore?' + '+it.ore+' р.':''));
+  const lim=it.lim-(used[it.id]||0),own=WP[it.id]&&P.ws.includes(it.id);
+  let status=own?'Уже в сумке':lim<=0?'Нет в наличии':P.g<it.p?'Не хватает золота':P.ore<it.ore?'Не хватает руды':'В наличии · '+lim;
+  // Do not change availability, quantities, buy delegation, prices or state.
+  if(desc)desc.textContent=it.d;
+  const meta=ui21Node('span','ui21-stock-note',status);
+  b.classList.add('ui21-goods');b.appendChild(price);b.appendChild(meta);
+ }
+}
+const beforeShop21=shop;shop=function(...args){const r=beforeShop21(...args);if(ST==='shop'&&!ui21Menu.classList.contains('quest21'))ui21StockCards();return r};
+const beforeSavePanel21=savePanel17;savePanel17=function(...args){const r=beforeSavePanel21(...args);ui21Menu.classList.add('ui21-save');return r};
+// Compact hand-painted world labels, consistent outlined glyphs at a fixed
+// pixel anchor. Never change transforms, camera, entity positions or hitboxes.
+tx=function(s,x,y,c,al){
+ const label=String(s),numeric=/^[-+]?\d+(?:[.,]\d+)?$/.test(label);
+ cx.save();cx.font=(numeric?'700 9px':'600 8px')+' system-ui,sans-serif';cx.textAlign=al||'left';cx.textBaseline='alphabetic';
+ cx.lineJoin='round';cx.lineWidth=1.6;cx.strokeStyle='#111719';cx.strokeText(label,Math.round(x*2)/2,Math.round(y*2)/2);
+ cx.fillStyle=c||'#f2e9d8';cx.fillText(label,Math.round(x*2)/2,Math.round(y*2)/2);cx.restore();
+};
+let ui21ToastKey=null;
+const beforeHud21=hud;hud=function(){
+ const r=beforeHud21();if(ST!=='play')return r;
+ const toast=$('#toast10'),boss=enemies.find(e=>e.boss&&e.hp>0);
+ if(BN.t>0){
+  const key=(BN.a||'')+'\x00'+(BN.b||'');
+  if(key!==ui21ToastKey){ui21ToastKey=key;toast.textContent='';toast.appendChild(ui21Node('strong','ui21-toast-title',BN.a||''));if(BN.b)toast.appendChild(ui21Node('small','ui21-toast-sub',BN.b));toast.setAttribute('role','status')}
+  toast.title=[BN.a,BN.b].filter(Boolean).join(' · ');
+ }else ui21ToastKey=null;
+ const bossName=$('#bossname10');
+ if(boss)bossName.title=boss.d.n;
+ if(ui21Menu.nodeType===1)document.documentElement.classList.toggle('ui21-boss',!!boss);
+ return r;
+};
+
+let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=last?Math.min(.075,Math.max(0,(t-last)/1000||0)):.016;last=t;try{if(ST==='play')runFrame21(dt);draw(t)}catch(e){showFault(e)}requestAnimationFrame(loop)}
 try{title()}catch(e){showFault(e)}requestAnimationFrame(loop);window.addEventListener('error',e=>showFault(e.error||e.message));window.addEventListener('unhandledrejection',e=>showFault(e.reason));
 globalThis.__G=()=>({go:i=>{HC=+(globalThis.__HC||0);P=newP();recalc();P.hp=P.mhp;startLevel(i)},kill:()=>enemies.forEach(e=>e.hp=0),toPortal:()=>{if(portal){P.x=portal.x;P.y=portal.y}},st:()=>ST+' L'+(LI+1)+' en'+enemies.length+' hp'+P.hp,reach:()=>{const side=LVD.v==='s';return enemies.filter(e=>!e.d.fly).length}});
 })();
