@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Эмберфорд: Пепел короны — v24</title>
+<title>Эмберфорд: Пепел короны — v25</title>
 <meta name="claude:search" content="Пиксельная экшен-RPG с забегом на девяносто уровней: три сердца, никаких чекпоинтов, виды сверху и сбоку, десять биомов и десять боссов с уникальными атаками и оружием, ручной выстрел и супервыстрел для дальнобойного оружия, анимации ходьбы и ударов. Играется пальцами на телефоне вертикально и горизонтально, а также с клавиатуры.">
 <style>
 :root{--bg:#0d0b14;--ui:#f2e9d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -731,6 +731,8 @@ html.cinema22-open #btns,html.cinema22-open #hud10,html.cinema22-open #wbar,html
 
 
 
+
+#cinema22 .c22-subtitle{overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#b1976a transparent}#cinema22 button:disabled{filter:saturate(.6);box-shadow:none}#cinema22 .c22-line{line-height:1.35}
 </style></head><body>
 <canvas id="c"></canvas><div id="fatal"><b>Эмберфорд — ошибка отрисовки</b><div id="fatalText"></div><button onclick="location.reload()">Перезапустить игру</button></div>
 <div id="zl"></div><i id="base"></i><i id="knob"></i><div id="wbar"></div><div id="pz">II</div>
@@ -2080,7 +2082,7 @@ function coverArt(){if(cover9)return cover9;const[c,x]=cvs(320,180),r=sr(211);co
  return cover9=c}
 const drawOld9=draw;draw=function(t){if(ST!=='menu')return drawOld9(t);cx.fillStyle='#192b31';cx.fillRect(0,0,W,H);const c=coverArt(),scale=Math.max(W/c.width,H*.62/c.height),ww=c.width*scale,hh=c.height*scale;cx.drawImage(c,Math.round((W-ww)/2),0,Math.round(ww),Math.round(hh));cx.fillStyle='#131c1e';cx.fillRect(0,hh,W,H-hh)};
 const oldMenu9=menu;menu=function(t,s,b){$('#menu').classList.remove('home');oldMenu9(t,s,b)};
-title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 24<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
+title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 25<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
  CL.forEach((cl,i)=>{let b=document.createElement('button');b.className='cc'+(SEL.c===i?' on':'');b.dataset.c=i;let im=document.createElement('canvas');im.width=16;im.height=21;im.getContext('2d').drawImage(PFC[i].d[0],0,0);b.append(im);b.insertAdjacentHTML('beforeend','<strong>'+cl.n+'</strong><small>'+cl.d.split('.')[0]+'</small>');m.querySelector('.classes').append(b)})};
 // Clearer path and scenery without oversized mixed-resolution stickers.
 forestDecor=function(t,vil){const g=LV.g,w=LV.w,h=LV.h,bi=theme23(LVD.i);let x0=Math.max(1,cam.x/TS|0),x1=Math.min(w-2,(cam.x+W)/TS+2|0),y0=Math.max(1,(cam.y/TS|0)-2),y1=Math.min(h-2,(cam.y+H)/TS+2|0);
@@ -2282,7 +2284,7 @@ forestDecor=function(t,vil){if(vil||!LV||!texReady10)return;const w=LV.w,h=LV.h,
  if(g[i]===1&&r%9===0&&[g[i-1],g[i+1],g[i-w],g[i+w]].filter(v=>v===1).length<=2){const n=bi===0||bi===2?(r%3===0?'oak2':'oak'):bi===3?'rock':bi===4||bi===7?'pine':bi===5||bi===8?'rock':'fir';stamp10(cx,n,wx-18,wy-33,36,37)}
  else if(g[i]===0&&r%53===0&&(!LV.path||!LV.path.has(i))){const n=bi===0||bi===2?['bush','flowerpink','flowerwhite','rock'][r%4]:['rock','stump','bush2'][r%3];stamp10(cx,n,wx-5,wy-9,11,11)}
  }};
-const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / F'};
+const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / F'};
 const oldCover10=coverArt;coverArt=function(){const c=oldCover10();if(texReady10&&!c._v10){const x=c.getContext('2d');x.fillStyle='#192d2e';x.fillRect(141,118,40,44);stamp10(x,'hero_0_0',143,118,38,44);c._v10=true}return c};
 // Faster, wider weapons with genuine build roles. Low stamina still matters.
 const P10={sword:[.28,.40,7,30,.83],dagger:[.18,.38,5,25,.75],axe:[.38,.47,10,32,1],
@@ -2422,7 +2424,7 @@ function stamp11(ctx,key,x,y,w,h){const im=asset11(key);if(!im)return false;cons
 const classKeys11=['hero','female','berserk'];
 function baseHero11(cls,row,frame){let cl=clampClass11(cls),im=cl===0?asset10('hero_'+row+'_'+frame):asset11(classKeys11[cl]+'_'+row+'_'+frame);return im||PFC[cl].d[frame%3]}
 function clampClass11(i){return Math.max(0,Math.min(2,Number(i)||0))}
-const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 24 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
+const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 25 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
 const baseCover11=coverArt;coverArt=function(){const c=baseCover11();if(ready11&&c._class11!==SEL.c){const x=c.getContext('2d'),im=baseHero11(SEL.c,0,0);x.fillStyle='#192d2e';x.fillRect(141,118,40,44);const h=43,w=h*im.width/im.height;x.drawImage(im,161-w/2,119,w,h);c._class11=SEL.c}return c};
 // Restore the textured grass/cobblestone from v9. The original atlas now
 // supplements terrain again, while real tree sprites occupy obstacle tiles.
@@ -3395,7 +3397,7 @@ fit12();
 function layout12(){const b=$('#btns');if(!b)return;if(LVD?.v==='s')b.classList.add('side12');else b.classList.remove('side12')}
 const oldHudHero12=hud;hud=function(){layout12();oldHudHero12()};const oldBarHero12=wbar;wbar=function(){oldBarHero12();layout12()};
 // The class picker never shows the provisional idle asset if the proper frame atlas is still decoding.
-const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / F'};
+const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / F'};
 // Directional original villagers; the two roaming villagers retain their
 // native articulated walk sprites from the expansion module.
 function hasNpcArt12(k){return heroReady12&&k!=='huntress12'&&k!=='chronicler12'&&!!HERO_MAP12['npc12_'+k+'_0']}
@@ -4297,7 +4299,7 @@ function drawProjectile13(p,t){const kind=p.kind13||p.w10?.k||(p.f?'magic':'enem
  else if(kind==='wand'||kind==='magic'){cx.globalAlpha=.34;pixPoly13(cx,p.c||'#a6caf0',[[4,0],[0,-3],[-5,0],[0,3]]);cx.globalAlpha=1;pixPoly13(cx,p.c||'#a6caf0',[[3,0],[0,-2.3],[-3,0],[0,2.3]]);pixPoly13(cx,'#f3edc8',[[1.5,0],[0,-1],[-1.5,0],[0,1]])}
  else{cx.fillStyle='#633d35';cx.fillRect(-4,-2,7,4);cx.fillStyle=p.c||'#e6a16c';cx.fillRect(-2,-1.4,5,2.8);cx.fillStyle='#f1d0ab';cx.fillRect(1,-.6,2,1.2)}
  cx.restore()}
-const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // ===== Emberford 13: separate quick-select potion slot and healing-first loot =====
 // A native button is distinct from the flask action: switching never consumes a dose.
@@ -4809,7 +4811,7 @@ function drawCombatHero15(t){const wp=WP[P.ws[P.wi]],a=P.action,w=a?.w||wp;if(!w
  if(back){equip();renderBody()}else{renderBody();equip();cx.fillStyle='#594337';cx.fillRect(q13(grip.x-.5),q13(grip.y-.5),1,1);cx.fillStyle=P.ar?'#b09a80':'#c8a07b';cx.fillRect(q13(grip.x),q13(grip.y-.5),.5,.5)}cx.restore();if(a)detailTrail15(w,s,a,ph,aim,px,P.y,dir)
 }
 drawHero10=drawCombatHero15;
-const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // EMBERFORD v14: voluntary, sandboxed session test mode. Never stored in a save.
 let testMode14=false,testRun14=false,testSafe14=null;
@@ -6134,7 +6136,7 @@ function drawCombatHero16(t){
  cx.restore();if(a)weaponTrail16(w,s,a,ph,aim,side,sign,r,px,P.y);
 }
 drawHero10=drawCombatHero16;
-const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // Extracted from owner-supplied sprite sheet; native opaque pixel art and original animation frames.
 const H17PAL=["#000000","#f8eed8","#e7dac1","#e2cfb2","#d7cdb2","#d2c1a7","#b5a692","#a79e8d","#a09581","#9a8f7a","#928572","#7c756b","#6f675b","#6e5e4a","#665c4d","#5e5a59","#5e5847","#5f513e","#54504a","#554a3b","#53422d","#4a4749","#4a4439","#483d37","#483920","#403e40","#403c2f","#3c383a","#3f3829","#3c3436","#343334","#403420","#373324","#3f2d1a","#382c20","#342d2f","#342b1b","#2f2d2e","#2c292d","#2e2b1f","#2c271e","#342413","#2c241c","#282426","#282317","#2e1f0e","#271f17","#2a1b0b","#291504","#232320","#221f1d","#201d20","#211d12","#211a1b","#211909","#1a191b","#1a180f","#1d1413","#201402","#161417","#16130a","#190f08","#190b04","#0f0d0b","#0b0504"];
@@ -7418,7 +7420,7 @@ const staminaPlayer17=player;player=function(dt){if(ST!=='play'||!P)return stami
 // The top boss UI is a single compact DOM bar. On boss maps other counters
 // move down just enough to avoid overlap. Actual boss HP and poise untouched.
 const previousHUD17=hud;hud=function(){previousHUD17();if(ST!=='play')return;const el=$('#hud10'),boss=enemies.find(e=>e.boss&&e.hp>0);if(el)el.classList.toggle('boss17active',!!boss);if(boss){const toast=$('#toast10');if(toast)toast.style.top='95px';const fill=$('#bossfill10');if(fill)fill.style.width=(100*cl(boss.hp/boss.mhp,0,1))+'%';const st=$('#bossstance10');if(st)st.style.transform='scaleX('+cl(boss.pz/(boss.pzmax17||boss.mhp*.14),0,1)+')'}};
-const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // Emberford XVII — one canonical price list, applied before shop UI and purchase checks.
 // A player pays for convenience: stronger healing NEVER undercuts its constituent small potions.
@@ -8259,7 +8261,7 @@ drawHero10=drawCombatHero18;
 // User asked for a modest real boss HP increase as well as a wider display.
 // Retain the progression/attack scripts and all poise/recovery windows.
 for(let i=0;i<BS.length;i++)BS[i].hp=Math.ceil(BS[i].hp*1.10);
-const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // EMBERFORD XVIII: persistent, physically small village revival shrine.
 // A death is committed after the combat tick. Keep the failed encounter's
@@ -9198,7 +9200,7 @@ function drawCombatHero19(t){
  cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
 }
 drawHero10=drawCombatHero19;
-const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 24 · WASD / J / K / E / F'};
+const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
 
 // Emberford v19 · one captured pointer owns each action. Existing keyboard
 // bindings remain untouched, and the original pr/hold10 input contract is
@@ -11848,7 +11850,7 @@ draw=function(t){const res=cover22DrawPrev(t);if(ST==='menu'){
  cx.save();cx.globalAlpha=.68;
  for(let i=0;i<24;i++){let xx=((i*43.791+Math.sin(t*.00065+i)*14+t*.003*(i%3+1))%W+W)%W, yy=H*.53-((t*.007*(i%3+1)+i*17.82)%(H*.52));cx.fillStyle=i%4===0?'#e7cb8e':i%3===0?'#a36749':'#6e735c';cx.fillRect(Math.floor(xx),Math.floor(yy),i%8===0?2:1,1)}cx.restore();}return res;};
 const cover22TitlePrev=title;
-title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 24';m.classList.add('cover22-home')}return result};
+title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 25';m.classList.add('cover22-home')}return result};
 const cover22MenuPrev=menu;
 menu=function(...args){$('#menu').classList.remove('cover22-home');return cover22MenuPrev(...args)};
 
@@ -11893,7 +11895,7 @@ function cinema22Play(id,shots,done){
 function cinema22Shot(){
  const c=C22,s=c.shots[c.index],u=C22UI;c.shot=s;c.time=0;c.seconds=cinema22Duration(s);
  c.to=cinema22Focus(s.focus||'hero');c.from=s.from?cinema22Focus(s.from):c.prevFocus;c.prevFocus=c.to;
- u.title.textContent=s.title||'';u.speaker.textContent=s.speaker||'';u.line.textContent=s.text||'';u.sub.style.display=s.speaker||s.text?'':'none';
+ u.title.textContent=s.title||'';u.speaker.textContent=s.speaker||'';u.line.textContent=s.text||'';u.sub.scrollTop=0;u.sub.style.display=s.speaker||s.text?'':'none';
  u.kick.textContent='ЭМБЕРФОРД · '+String(c.index+1).padStart(2,'0')+' / '+String(c.shots.length).padStart(2,'0');
  u.next.textContent=c.index===c.shots.length-1?'Завершить ›':'Далее ›';u.fill.style.width=(100*c.index/c.shots.length)+'%';
 }
@@ -14493,6 +14495,1557 @@ draw=function(t){
  if(!boss24SuppressText())return b24DrawPrev(t);
  const p0=portal,n0=nums,f0=parts,q0=projs,s=C22.shot||{};
  try{if(s.focus!=='portal'&&s.showPortal!==true)portal=null;nums=[];parts=[];projs=[];return b24DrawPrev(t)}finally{portal=p0;nums=n0;parts=f0;projs=q0}
+};
+
+// XXV — readable native eyes, rooted right-handed grip and softer joint motion.
+// No changes to weapon reach/hit timing, player collision, class/armor identity.
+function hero25Face(p,row,skin='#d8b69b',iris='#28212b'){
+ if(![0,1,4,6,7].includes(row))return p;
+ const mix=(a,b,t)=>h17hex(h17mix(a,b,t)),s=mix(skin,'#574257',.32),l=mix(skin,'#fff0cf',.36),h=mix(skin,'#fff6df',.62),m=mix(skin,'#62434c',.60),d=mix(iris,'#191a20',.40);
+ // The entire eye opening is 2x2 native cells. It survives the 1/2-size
+ // nearest-neighbour render even when the fractional sample is odd; the
+ // bright bridge between the eyes does not disappear into the hair.
+ const frontal=['.sbsllsbs.','.sddlldds.','.sdilldis.','.sllhllls.','..shllhs..','...sms....'],
+ quarter=['.sbsllshs.','.sddlldds.','.sdilldis.','..sllhlls.','...sllls..','....sms...'],
+ profile=['..shlls..','..sddls..','..sdils..','..sllhls.','...sllls.','....sms..'];
+ const pattern=row===4?frontal:row===0||row===1?quarter:profile,x=row===4?19:row===0?21:row===1?17:row===6?21:18,flip=row===1||row===7,colors={s,l,h,m,d,i:mix(iris,skin,.18),b:mix(skin,'#3b2b35',.40)};
+ for(let j=0;j<pattern.length;j++)for(let i=0;i<pattern[j].length;i++){
+  const k=pattern[j][i],xx=x+(flip?pattern[j].length-1-i:i),yy=17+j;
+  if(colors[k]&&h17alpha(p,xx,yy))h17pix(p,xx,yy,colors[k]);
+ }
+ return p;
+}
+const H25SRC=new Map(),h25SrcBefore=h19source;
+h19source=function(row,pose,frame){
+ const key=[row,pose,frame].join('|');let p=H25SRC.get(key);if(!p){p=hero25Face(h25SrcBefore(row,pose,frame),row);H25SRC.set(key,p)}return p.slice();
+};
+const h25BaseBefore=h19base;
+h19base=function(cls,row,pose,frame){
+ const p=h25BaseBefore(cls,row,pose,frame);
+ return hero25Face(p,row,['#d8b69b','#e2b69a','#c8a287'][cls]||'#d8b69b',cls===1?'#29323b':'#28212b');
+};
+// Small, anatomically grounded weight transfer through the belt. The feet
+// never shift. A 1-native-pixel shoulder movement includes the face, cloak,
+// shoulder, hand and offhand anchors together, rather than flexing the neck.
+const H25BODY=new WeakMap(),h25BeforeBody=heroBody19;
+function h25BodyLift(b,row,pose,frame){
+ if(!b||!b.im||!b.bare)return b;
+ let memo=H25BODY.get(b);if(memo)return memo;
+ const side=row>=6,sg=[1,-1,-1,1,0,0,1,-1][row],walk=pose==='walk',contact=pose==='sweep'||pose==='thrust',ready=pose==='windup'||pose==='overhead';
+ const dx=contact?sg:0,dy=walk&&(frame===1||frame===3)?-1:ready?-1:0;
+ if(!dx&&!dy){H25BODY.set(b,b);return b}
+ const cut=34, xx=(y)=>y<cut?dx:0,yy=(y)=>y<cut?dy:0;
+ const transform=im=>{
+  const p=im.getContext('2d').getImageData(0,0,H17W,H17H).data,q=p.slice();
+  q.fill(0,0,cut*H17W*4);
+  for(let y=0;y<cut;y++)for(let x=0;x<H17W;x++)if(h17alpha(p,x,y))h17pix(q,x+xx(y),y+yy(y),h17color(p,x,y));
+  // Belt lies under the torso and can overlap precisely one native pixel;
+  // fill that seam from its authored row, not a new random color.
+  if(dy<0)for(let x=0;x<H17W;x++)if(h17alpha(p,x,cut-1))h17pix(q,x,cut-1,h17color(p,x,cut-1));
+  return h17canvas(h17clean(q));
+ };
+ const move=a=>a?{x:a.x+xx(a.y),y:a.y+yy(a.y)}:a;
+ const z={...b,im:transform(b.im),bare:transform(b.bare),shoulder:move(b.shoulder),offShoulder:move(b.offShoulder),hand:move(b.hand),off:move(b.off)};
+ H25BODY.set(b,z);return z;
+}
+heroBody19=function(cls,armor,row=0,pose='idle',frame=0,npc=null){
+ const b=h25BeforeBody(cls,armor,row,pose,frame,npc);return npc?b:h25BodyLift(b,row,pose,frame);
+};
+heroBody15=function(cls,armor,row=0,pose='idle',frame=0,npc=null){
+ if(!npc&&!['walk','bowdraw','bowrelease'].includes(pose))frame=0;
+ return heroBody19(cls,armor,row,pose,frame,npc);
+};
+H19CACHE.clear();
+
+// Anatomical right hand under fixed overhead perspective: when facing the
+// viewer it is on screen-left; when showing the rear it is on screen-right.
+// Quarter views obey the same projection, never the sign of horizontal walk.
+const anatomy25Before=anatomy19;
+anatomy19=function(body,anch,aim,row,face){
+ const r=anatomy25Before(body,anch,aim,row,face),want=[-1,-1,1,1,-1,1,1,-1][row];
+ if(row<6&&Math.sign(r.sh.x-r.os.x)!==want){
+  [r.sh,r.os]=[r.os,r.sh];[r.hand,r.off]=[r.off,r.hand];
+ }
+ r.mid=avg16(r.sh,r.os);r.right=want;return r;
+};
+const hero25RigBefore=grip19;
+grip19=function(w,s,a,ph,side,row,face,aim,body,anch,shot,moving){
+ const r=hero25RigBefore(w,s,a,ph,side,row,face,aim,body,anch,shot,moving);
+ if(!r||!body.bare||a||!moving||P.roll>0||(side&&!P.gr))return r;
+ // Subtle pendular motion follows actual travelled distance, not time.
+ // Anchor the weapon to the wrist and move the free arm in opposition.
+ const cycle=(WALK21.get(P)?.phase||0)*Math.PI/2,sw=Math.sin(cycle),lift=(1-Math.cos(cycle*2))*.12,u=uv16(aim),n=v16(-u.y,u.x);
+ let hand=r.hand,off=r.off,pivot=r.pivot,angle=r.angle;
+ if(r.two&&r.span>.2){
+  const axis=uv16(r.angle),target=add16(r.pivot,add16(mul16(u,sw*.28),v16(0,-lift))),swap=(r.hand.x-r.off.x)*axis.x+(r.hand.y-r.off.y)*axis.y<0;
+  ({hand,off,pivot}=twoGrip19(target,axis,r.span,r.sh,r.os,r.reach,swap));
+ }else{
+  const sideShift=side?0:sw*.10;
+  hand=proj19(add16(r.hand,add16(mul16(u,sw*(w.ranged?.34:.56)),add16(mul16(n,sideShift),v16(0,-lift)))),r.sh,r.reach);
+  off=proj19(add16(r.off,add16(mul16(u,-sw*.63),v16(0,-lift))),r.os,r.reach);
+  pivot=hand;
+  if(!w.ranged)angle=r.angle+sw*.12;
+ }
+ const b1=chooseBend19(r.sh,hand,r.mid,r.L1,r.L2),b2=chooseBend19(r.os,off,r.mid,r.L1,r.L2);
+ return {...r,hand,off,pivot,angle,drawArms:true,e1:elbow19(r.sh,hand,r.L1,r.L2,b1),e2:elbow19(r.os,off,r.L1,r.L2,b2),offAngle:r.offAngle-sw*.10};
+};
+
+// A continuous sleeve contour formed by the union of two tapered capsules,
+// with a soft bent elbow and a single cuff highlight instead of separate
+// rectangular shoulder / forearm robots. Render on the same half-pixel
+// native grid as the sprite and stick to the existing armor's palette.
+function hero25Capsule(a,b,w1,w2,color){
+ const dx=b.x-a.x,dy=b.y-a.y,d=dx*dx+dy*dy||.00001,r=Math.max(w1,w2)/2,loX=Math.floor((Math.min(a.x,b.x)-r)*2),hiX=Math.ceil((Math.max(a.x,b.x)+r)*2),loY=Math.floor((Math.min(a.y,b.y)-r)*2),hiY=Math.ceil((Math.max(a.y,b.y)+r)*2);
+ cx.fillStyle=color;
+ for(let y=loY;y<=hiY;y++)for(let x=loX;x<=hiX;x++){const px=x/2+.25,py=y/2+.25,t=cl(((px-a.x)*dx+(py-a.y)*dy)/d,0,1),rad=lerp13(w1,w2,t)/2,ex=px-a.x-dx*t,ey=py-a.y-dy*t;if(ex*ex+ey*ey<=rad*rad)cx.fillRect(x/2,y/2,.5,.5)}
+}
+arm19=function(sh,el,ha,pal,scale,far=false){
+ const fold=add16(mul16(el,.86),mul16(avg16(sh,ha),.14)),sw=scale*3.1,ew=scale*2.35,hw=scale*1.82;
+ // Joint border is one silhouette. Overlap the inside color too — no visible
+ // two mechanical seams. The elbow is rounded by the taper geometry itself.
+ hero25Capsule(sh,fold,sw+.4,ew+.45,pal.outline);
+ hero25Capsule(fold,ha,ew+.45,hw+.4,pal.outline);
+ hero25Capsule(sh,fold,sw-.32,ew-.25,pal.shadow);
+ hero25Capsule(fold,ha,ew-.25,hw-.22,pal.shadow);
+ const lit=far?pal.main:pal.light,mid=far?pal.shadow:pal.main;
+ hero25Capsule(sh,fold,sw*.57,ew*.50,mid);
+ hero25Capsule(fold,ha,ew*.50,hw*.54,mid);
+ if(!far){
+  const axis=norm19(sub16(fold,sh)),shift=v16(-axis.y*scale*.38,axis.x*scale*.38),a=add16(sh,shift),b=add16(avg16(sh,fold),shift);
+  pixLine13(cx,lit,a.x,a.y,b.x,b.y,.5);
+  const c=add16(fold,mul16(sub16(ha,fold),.42)),e=add16(fold,mul16(sub16(ha,fold),.82));
+  const ax=norm19(sub16(ha,fold)),o=v16(-ax.y*scale*.27,ax.x*scale*.27);
+  pixLine13(cx,mid,c.x+o.x,c.y+o.y,e.x+o.x,e.y+o.y,.5);
+ }
+};
+// Compact rounded rooted hands instead of separate square blocks.
+glove19=function(p,pal,unit,far=false){
+ const a=v16(p.x,p.y-.18),b=v16(p.x,p.y+.10),w=unit*2.2;
+ hero25Capsule(a,b,w+.45,w+.40,pal.outline);
+ hero25Capsule(a,b,w-.23,w-.26,far?pal.shadow:pal.glove);
+ if(!far){cx.fillStyle=pal.gloveLight;cx.fillRect(q13(p.x-.3),q13(p.y-.45),.5,.5)}
+};
+// The key poses remain exactly those authored per weapon, including the hit
+// frame and its bearing. Monotone cubic tangents avoid stopping at every
+// intermediate pose (the old per-segment ease made joints feel mechanical).
+// A true anticipation reversal still pauses naturally; contact timing does
+// not change and no visual path overshoots its authored extrema.
+swingAt18=function(keys,p){
+ if(!keys?.length)return [0,0,0];p=cl(p,0,1);
+ let i=1;while(i<keys.length-1&&p>keys[i][0])i++;
+ const A=keys[i-1],B=keys[i],dt=Math.max(1e-5,B[0]-A[0]),t=cl((p-A[0])/dt,0,1),t2=t*t,t3=t2*t;
+ return A[1].map((v,j)=>{
+  const slope=k=>(keys[k+1][1][j]-keys[k][1][j])/Math.max(1e-5,keys[k+1][0]-keys[k][0]);
+  const m=k=>{if(k<=0||k>=keys.length-1)return 0;let a=slope(k-1),b=slope(k);return a*b>0?2*a*b/(a+b):0};
+  const u=(2*t3-3*t2+1)*v+(t3-2*t2+t)*dt*m(i-1)+(-2*t3+3*t2)*B[1][j]+(t3-t2)*dt*m(i);
+  return cl(u,Math.min(v,B[1][j]),Math.max(v,B[1][j]));
+ });
+};
+
+// EMBERFORD XXV — coherent wardrobe planes and legible native faces.
+// Reuses the real hero source for every NPC direction and pose; no alternate
+// stand-in portraits, no fractional/resampled overlay of face or headwear.
+const N25CROWN_CACHE=new WeakMap();
+function npc25StampCrown(p,row,top=null,center=null){
+ const d=h17ras(p),front=row===4||row===5,side=row>=6,back=[2,3,5].includes(row),sign=[1,-1,-1,1,1,-1,1,-1][row];
+ if(top==null){
+  // Find the scalp, not an isolated fringe pixel or plume. The bottom
+  // band overlaps the actual upper skull by three native pixels.
+  top=10;for(let y=0;y<25;y++){let n=0;for(let x=16;x<=32;x++)if(h17alpha(p,x,y))n++;if(n>=5){top=y;break}}
+ }
+ const cx=center??h17mean(p,top,Math.min(top+5,23),24),w=side?4:5,y=top+4,sg=front?0:sign;
+ const O='#352a25',shadow='#80613b',gold='#b59858',lite='#e5c777',edge='#fcdfa0',gem='#894b46';
+ const poly=(c,a)=>d.poly(a,c),ln=(c,x,y,u,v,th=1)=>d.line(x,y,u,v,c,th),dot=(c,x,y)=>d.dot(x,y,c);
+ // Three stepped points, shaped to the eight actual head views. Back has
+ // no gem; profile narrows the far edge. The native gold band covers hair.
+ const L=cx-w,R=cx+w,pk=cx+(side?sg:0),P=y-4;
+ poly(O,[[L,y],[L-1,y-5],[L+1,y-4],[L+2,y-2],[pk-1,P-3],[pk+1,P-3],[R-2,y-2],[R-1,y-5],[R+1,y-5],[R,y],[R-1,y+1],[L+1,y+1]]);
+ poly(shadow,[[L+1,y-1],[L,y-4],[L+2,y-1],[pk,P-2],[R-2,y-1],[R,y-4],[R-1,y],[L+1,y]]);
+ poly(gold,[[L+1,y-1],[L+1,y-3],[L+3,y-1],[pk,P-1],[R-3,y-1],[R-1,y-3],[R-1,y],[L+1,y]]);
+ ln(lite,L+1,y-1,R-1,y-1);ln(shadow,L+1,y,R-1,y);
+ dot(edge,pk,P-2);dot(lite,L+1,y-3);if(!back){dot(gem,pk,y-2);dot(lite,pk-1,y-2)}
+ return p;
+}
+function npc25Crown(body,row=4,pose='idle'){
+ if(!body?.im||body.role==='king'||pose==='lie'||body.crowned25)return body;
+ if(N25CROWN_CACHE.has(body.im))return N25CROWN_CACHE.get(body.im);
+ let p=new Uint8ClampedArray(body.im.getContext('2d').getImageData(0,0,H17W,H17H).data),top=10+(body.poseShift||0),center=h17mean(p,top+3,top+8,24),half=row>=6?5:6;
+ // Wearing the Crown replaces old protruding crest/horns above the upper
+ // scalp. Preserve the actual class face and hair beneath its gold band.
+ for(let y=0;y<=top+2;y++)for(let x=10;x<38;x++)if(y<top-1||Math.abs(x-center)>half)h17erase(p,x,y);
+ npc25StampCrown(p,row,top,center);
+ let c={...body,im:h17canvas(h17clean(p)),crowned25:true};N25CROWN_CACHE.set(body.im,c);return c;
+}
+const n25HeadOld=n24head;
+function n25QuantHair(p,src,s,row,key){
+ const hair=s.n23.hair;
+ if(['hood','hoodbraid','bonnet','veil','merchantcap','eldercap','guardcap','goggles','crown','baldbeard'].includes(hair))return;
+ const back=[2,3,5].includes(row),hc=s.hair,ink='#232128',dark=h17hex(h17mix(hc,ink,.68)),shade=h17hex(h17mix(hc,ink,.3)),light=h17hex(h17mix(hc,'#e1c4a0',.38)),hi=h17hex(h17mix(hc,'#eee0ba',.56));
+ for(let y=10;y<=(back?21:15);y++)for(let x=14;x<34;x++)if(h17alpha(src,x,y)&&h17alpha(p,x,y)){
+  const c=h17color(src,x,y),v=h17lum(c);if(v<32)continue;
+  h17pix(p,x,y,v<52?dark:v<86?shade:v<128?hc:v<176?light:hi);
+ }
+}
+function n25FaceFallback(p,row,skin,eye='#33302e'){
+ if([2,3,5].includes(row))return p;
+ const d=h17ras(p),front=row===4,side=row>=6,sg=[1,-1,-1,1,1,-1,1,-1][row],cx=front?24:sg>0?26:22,
+ shade=h17hex(h17mix(skin,'#735249',.32)),bright=h17hex(h17mix(skin,'#f1deb7',.38)),dark='#241e23',iris=h17hex(h17mix(eye,dark,.72));
+ // Compact native face plane, retaining source silhouette and side profile.
+ const mask=p.slice();for(let y=16;y<=22;y++){
+  let half=y===16||y===22?2:y===17||y===21?3:4;
+  for(let x=cx-half;x<=cx+half;x++)if(h17alpha(mask,x,y)){
+   h17pix(p,x,y,x===cx-half?shade:y<=18?bright:skin)
+  }
+ }
+ const eyes=front?[22,26]:side?[cx]:sg>0?[23,27]:[21,25];
+ for(let x of eyes){for(let y=18;y<=19;y++)if(h17alpha(mask,x,y))d.dot(x,y,y===18?dark:iris);if(h17alpha(mask,x+1,19)&&front)d.dot(x+1,19,dark);}
+ if(h17alpha(mask,cx,20))d.dot(cx,20,bright);
+ if(h17alpha(mask,cx,22))d.dot(cx,22,shade);
+ return p;
+}
+n24head=function(p,src,s,row,key){
+ n25HeadOld(p,src,s,row,key);
+ n25QuantHair(p,src,s,row,key);
+ const back=[2,3,5].includes(row),side=row>=6,front=row===4,sg=[1,-1,-1,1,1,-1,1,-1][row],cx=front?24:sg>0?26:22,detail=s.n23.detail,female=N24FEMALE.has(key);
+ if(!back){
+   // Hero and every resident share the same perspective-correct face clusters.
+   // Eye core has two native rows and adjacent bright skin, not tiny stripes.
+   if(typeof hero25Face==='function')hero25Face(p,row,s.skin,h17hex(h17mix(s.n23.eye,'#211d24',.66)));else n25FaceFallback(p,row,s.skin,s.n23.eye);
+   const d=h17ras(p),dark='#35292a',hair=s.hair,shadow=h17hex(h17mix(hair,'#252128',.50)),hi=h17hex(h17mix(hair,'#c7aa91',.27));
+   const dot=(c,x,y)=>{if(h17alpha(p,x,y))d.dot(x,y,c)};
+   // Individual accents remain small and deliberately BELOW eyes, no
+   // glasses/straps/hair highlights running through the pupil line.
+   if(female){dot('#bb806f',cx+(front?2:sg),21);dot('#9c665c',cx,22)}
+   if(detail==='scar'){dot('#a66c5f',cx-sg*2,21);dot('#8c514a',cx-sg,22)}
+   if(detail==='freckle'){dot('#b88065',cx-2,21);if(front)dot('#b88065',cx+2,21)}
+   if(detail==='glasses'&&front){dot('#b6a387',24,17);dot(dark,20,18);dot(dark,28,18)}
+   if(!female&&detail==='moustache'){for(let x=cx-2;x<=cx+2;x++)dot(shadow,x,22);dot(hi,cx-1,22)}
+   if(!female&&detail==='stubble'){dot(shadow,cx-2,22);dot(shadow,cx+2,22)}
+   if(!female&&detail==='beard'){
+     // Beard starts beneath mouth and never erases pupils; neck remains rooted.
+     for(let y=22;y<=25;y++){let w=y<=23?3:y===24?2:1;for(let x=cx-w;x<=cx+w;x++)dot(y===22||x===cx+w?shadow:hair,x,y)}
+     dot(hi,cx-1,23);dot(hi,cx-1,24)
+   }
+ }
+ if(key==='king'){
+   // Replace the previous cap/crown pixels rather than stacking a second
+   // object. Fitted crown band is always one connected part of the skull.
+   const hx=h17mean(src,12,16,24),hair=s.hair;
+   for(let y=0;y<15;y++)for(let x=10;x<38;x++){
+     h17erase(p,x,y);
+     if(h17alpha(src,x,y)){const c=h17color(src,x,y),v=h17lum(c);h17pix(p,x,y,v<35?c:n24material(c,hair,.76))}
+   }
+   npc25StampCrown(p,row,10,hx);
+ }
+};
+// Replace the old collection of overlapping trim/straps with coherent native
+// garment panels. Body outline and original arm/leg silhouette remain intact.
+n24outfit=function(p,src,s,key,row){
+ const d=h17ras(p),style=n24style(s,key),pal=h17palette(style),cx=h17mean(src,25,32,24),sign=[1,-1,-1,1,1,-1,1,-1][row],back=[2,3,5].includes(row),side=row>=6;
+ const ink='#272329',cloth=s.cloth,metal=s.metal,trim=s.trim,leather=h17hex(h17mix(cloth,'#604633',.64)),lshade=h17hex(h17mix(leather,ink,.45)),llit=h17hex(h17mix(leather,'#bca483',.35));
+ const base=style.body==='plate'?metal:style.body==='apron'?leather:cloth,shade=h17hex(h17mix(base,ink,.42)),light=h17hex(h17mix(base,'#d7c6a5',.34)),dark=h17hex(h17mix(base,ink,.68));
+ const mask=p.slice(),dot=(c,x,y)=>{if(h17alpha(mask,x,y))d.dot(x,y,c)},line=(c,x,y,u,v)=>{let n=Math.max(Math.abs(x-u),Math.abs(y-v),1);for(let i=0;i<=n;i++)dot(c,Math.round(x+(u-x)*i/n),Math.round(y+(v-y)*i/n))};
+ const w=side?3:4,cut=style.body;
+ // Native planes: shoulder fabric, chest, waist, long/short lower panels.
+ // Keep original black silhouette/arms, soften inner high-frequency armor
+ // pixels and leave a single object detail per role.
+ for(let y=25;y<=38;y++){
+  if(cut==='plate'&&y>34)continue;
+  if((cut==='coat'||cut==='scout')&&y>36)continue;
+  let half=y<=27?w:y<=34?w-1:w;
+  for(let x=cx-half;x<=cx+half;x++){
+   if(!h17alpha(mask,x,y))continue;
+   let c=h17color(mask,x,y);
+   if(h17lum(c)<30&&(x===cx-half||x===cx+half))continue;
+   const v=x===cx+half?dark:x>=cx+1?shade:x===cx-half+1?light:base;
+   dot(v,x,y)
+  }
+ }
+ if(cut==='plate'){
+   line(light,cx-w+1,26,cx+w-1,26);line(shade,cx-w+1,32,cx+w-1,32);
+   if(back){line(shade,cx,27,cx,33);dot(light,cx-2,28)}
+   else{line(light,cx-w+1,27,cx-w+1,30);dot(trim,cx,29);dot(pal.v,cx,28)}
+ }else if(cut==='apron'){
+   if(!back){line(lshade,cx-w+1,26,cx-2,30);line(lshade,cx+w-1,26,cx+2,30);line(llit,cx-2,29,cx+2,29);line(lshade,cx-3,36,cx+3,36);}
+   else{line(llit,cx-w+1,26,cx+1,32);line(lshade,cx+w-1,26,cx-1,32)}
+ }else if(cut==='robe'){
+   line(shade,cx+1,29,cx+1,38);line(light,cx-w+1,31,cx-w+2,37);line(trim,cx-w+1,37,cx+w-1,37);
+   if(!back)dot(trim,cx,27)
+ }else{
+   line(dark,cx,27,cx,35);if(!back){line(light,cx-w+1,27,cx-1,29);dot(trim,cx-1,29)}
+   else{line(light,cx-w+1,27,cx-w+1,34);line(shade,cx+1,28,cx+2,34)}
+ }
+ // Belt is one clean seam with a small buckle; accessories anchor to it.
+ if(cut!=='robe'){line(dark,cx-w+1,34,cx+w-1,34);if(!back)dot(trim,cx,34);}
+ const ax=cx+(side?sign:back?-1:1)*(w+1),ay=34;
+ if(['cartographer12','archivist22','traveler12','wanderer','caravan','refugee','witness'].includes(key)){
+   // compact map satchel, not a second shoulder layer.
+   for(let y=ay-1;y<=ay+3;y++)for(let x=ax-1;x<=ax+1;x++)dot(y===ay-1?llit:y===ay+3?lshade:leather,x,y);dot(trim,ax,ay);
+ }else if(['artificer12','smith','craftsman'].includes(key)){
+   line(pal.d,ax,ay-1,ax,ay+2);dot(pal.e,ax,ay-1);dot(lshade,ax,ay+3);
+ }else if(['healer','alchemist','doctor','nun','irsa'].includes(key)){
+   dot(trim,ax,ay-2);dot('#68918a',ax,ay-1);dot('#68918a',ax,ay);dot('#aac3b5',ax,ay+1);
+ }else if(['chronicler12','astronomer','crystalkeeper','selena'].includes(key)){
+   line(lshade,ax,ay-2,ax,ay+2);dot(llit,ax,ay-1);dot(trim,ax,ay+1);
+ }
+};
+N24CACHE.clear();
+
+// A resident's idle and walk keep the same native feet and silhouette.
+// The hero's weight transfer carries head, shoulders and clothing together.
+const npc25FrameBefore=npc23Frame;
+npc23Frame=function(role,row=4,pose='idle',frame=0){
+ const b=npc25FrameBefore(role,row,pose,frame);
+ return b&&pose==='walk'&&typeof h25BodyLift==='function'?h25BodyLift(b,row,'walk',frame):b;
+};
+
+// Emberford XXV — composed cinematic cuts, full native actor rasters,
+// anatomically rooted hand gestures and authored, proportional scenery.
+const C25SETS=new Map(),C25ARMS=new Map(),C25CROWNS=new WeakMap();
+let C25GRID=2;
+const c25q=c23q,c25p=c23p,c25l=c23l,c25o=c23o;
+function c25Tint(a,b,f){return w12mix(a,b,f)}
+// Individual stone blocks, staggered thicknesses and chiselled edges. The
+// stone planes are static cached native art, not randomized frame noise.
+c23Brick=function(g,a,b,w,h,p,seed=0){
+ c25q(g,p[0],a,b,w,h);
+ let y=b,j=0;
+ while(y<b+h){
+  let hh=8+(c23hash(j,seed,19)%4),x=a-(j%2?7:0),i=0;
+  while(x<a+w){
+   let z=c23hash(i,j,seed),ww=14+z%10,xx=Math.max(a,x),right=Math.min(x+ww-1,a+w),rw=right-xx;
+   if(rw>=4){let stone=p[1+z%3],light=c25Tint(stone,p[4],.33),dark=c25Tint(stone,p[0],.48);
+    c25q(g,stone,xx,y,rw,Math.min(hh-1,b+h-y));
+    c25q(g,light,xx+1,y+1,Math.max(1,rw-3),1);
+    if(y+hh-2<b+h)c25q(g,dark,xx+1,y+hh-2,Math.max(1,rw-2),1);
+    c25q(g,dark,right-1,y+2,1,Math.max(1,Math.min(hh-4,b+h-y-2)));
+    if(z%5===0&&rw>11){c25l(g,dark,xx+rw-6,y+3,xx+rw-4,y+5);c25q(g,light,xx+rw-4,y+5,2,1)}
+    if(z%7===0&&rw>9)c25q(g,c25Tint(stone,p[4],.18),xx+3,y+4,3,1);
+   }
+   x+=ww;i++;
+  }y+=hh;j++;
+ }
+ let shade=g.createLinearGradient(0,b,0,b+h);shade.addColorStop(0,'rgba(15,18,23,.32)');shade.addColorStop(.52,'rgba(24,22,28,.04)');shade.addColorStop(1,'rgba(15,17,20,.18)');g.fillStyle=shade;g.fillRect(a,b,w,h);
+};
+c23Floor=function(g,w,h,top,p=C23P.floor,seed=0){
+ c25q(g,p[0],0,top,w,h-top);let y=top,j=0;while(y<h){
+  let hh=6+Math.min(5,Math.floor(j/3)),ww=12+Math.min(12,j),x=-(j%2?Math.floor(ww/2):0),i=0;
+  while(x<w){let z=c23hash(i,j,seed),sw=ww+(z%4-1),co=p[1+z%3];vg16stone(g,x,y,sw-1,hh-1,z,p);
+   if(z%7===0&&sw>10){c25q(g,c25Tint(co,p[0],.37),x+4,y+3,2,1);c25l(g,c25Tint(co,p[0],.32),x+sw-5,y+2,x+sw-3,y+4)}
+   if(z%11===0)c25q(g,c25Tint(co,p[4],.22),x+2,y+2,3,1);
+   x+=sw;i++;
+  }
+  y+=hh;j++;
+ }
+};
+// A real chair, rather than a monumental background shape. The front rail
+// and footrest sit at the exact pelvis/sole anchors used by c24Cast.
+c23Throne=function(g,x,y){
+ const ink='#28242a',wood='#58453a',woodL='#967456',gold='#b59b67',goldL='#d9bf85',velvet='#663d4b',velvetL='#946070';
+ // Narrow carved chair. Seat 16 world pixels, actual seated body 9–12.
+ c25p(g,ink,[[x-11,y-7],[x+11,y-7],[x+13,y],[x-13,y]]);
+ c25p(g,'#5c5653',[[x-10,y-6],[x+10,y-6],[x+11,y-2],[x-11,y-2]]);
+ c25l(g,'#a1937e',x-9,y-6,x+9,y-6);c25l(g,'#373236',x-12,y-1,x+12,y-1);
+ c25p(g,ink,[[x-9,y-11],[x-9,y-28],[x-8,y-32],[x-4,y-34],[x,y-38],[x+4,y-34],[x+8,y-32],[x+9,y-28],[x+9,y-11]]);
+ c25p(g,wood,[[x-8,y-12],[x-8,y-28],[x-6,y-32],[x-3,y-33],[x,y-36],[x+3,y-33],[x+6,y-32],[x+8,y-28],[x+8,y-12]]);
+ c25p(g,gold,[[x-6,y-14],[x-6,y-27],[x-4,y-30],[x,y-33],[x+4,y-30],[x+6,y-27],[x+6,y-14]]);
+ c25p(g,velvet,[[x-5,y-14],[x-5,y-27],[x,y-31],[x+5,y-27],[x+5,y-14]]);
+ for(let j=0;j<3;j++){let yy=y-26+j*4;for(let i=-1;i<=1;i++){let xx=x+i*4+(j%2?1:0);if(Math.abs(xx-x)<5){c25q(g,'#4c303d',xx,yy,1,1);c25q(g,velvetL,xx,yy-1,1,1)}}}
+ c25l(g,woodL,x-7,y-28,x-7,y-15);c25l(g,goldL,x-5,y-31,x,y-34);c25q(g,goldL,x,y-36,1,2);
+ // Seat and footrest are positioned against the native pelvis/feet.
+ c25q(g,ink,x-8,y-14,16,5);c25q(g,velvet,x-7,y-14,14,3);c25l(g,velvetL,x-6,y-14,x+6,y-14);
+ for(let sg of [-1,1]){let xx=x+sg*9;c25q(g,ink,xx-2,y-20,5,12);c25q(g,wood,xx-1,y-19,3,10);c25q(g,gold,xx-2,y-20,5,2);c25q(g,goldL,xx-1,y-20,2,1);c25q(g,woodL,xx-1,y-11,1,2)}
+};
+// Hand and body scale is preserved: these bell shapes are drawn from a
+// bronze profile with curved rim, metal bands, dark interior and true clapper.
+function c25BronzeBell(g,x,y,s=1){
+ const xy=(a,b)=>[Math.round(x+a*s),Math.round(y+b*s)],P=(c,a)=>c25p(g,c,a.map(z=>xy(...z))),L=(c,a,b,d,e,w=1)=>{let q=xy(a,b),r=xy(d,e);c25l(g,c,q[0],q[1],r[0],r[1],Math.max(1,Math.round(w*s)))};
+ P('#2f2927',[[-3,-13],[-4,-9],[-8,-7],[-10,1],[-13,5],[-13,8],[13,8],[13,5],[10,1],[8,-7],[4,-9],[3,-13]]);
+ P('#795641',[[-2,-12],[-3,-8],[-7,-6],[-9,1],[-12,5],[12,5],[9,1],[7,-6],[3,-8],[2,-12]]);
+ P('#aa8657',[[-3,-8],[-6,-6],[-8,1],[-10,4],[1,4],[2,-7]]);
+ P('#c3a36a',[[-3,-8],[-4,-6],[-6,-3],[-7,1],[-9,4],[-5,4],[-3,1],[-2,-4],[-1,-7]]);
+ P('#66503c',[[3,-8],[6,-5],[8,1],[11,4],[5,4],[4,0]]);
+ L('#dbc391',-5,-5,4,-5);L('#9e7750',-8,1,8,1);L('#503b32',-10,4,10,4);
+ P('#ab8758',[[-13,5],[-12,7],[12,7],[13,5]]);
+ L('#ecd09b',-10,5,10,5);P('#44332c',[[-11,7],[-7,9],[7,9],[11,7]]);L('#806447',-6,9,6,9);
+ let a=xy(0,8),b=xy(0,12);c25l(g,'#504033',a[0],a[1],b[0],b[1],Math.max(1,Math.round(s)));c25o(g,'#a1825c',b[0],b[1],Math.max(1,Math.round(s*2)),Math.max(1,Math.round(s)));
+}
+function c25Belfry(g,m,base,p){
+ const foot=base+26,top=foot-70,x=m,wall=['#313b3d','#445457','#596561','#73786b','#a1a18a']; 
+ // Full silhouette covers the old decorative circle. Lit stone face and a
+ // shaded side meet a small copper hipped roof, with individually cut tiles.
+ c25p(g,'#242f31',[[x-24,foot],[x-24,top+13],[x,top-5],[x+26,top+13],[x+26,foot]]);
+ c25q(g,wall[2],x-22,top+13,38,57);c25q(g,wall[1],x+16,top+13,8,57);
+ for(let y=top+17,j=0;y<foot-4;y+=7,j++){for(let k=x-21-(j%2?4:0);k<x+22;k+=9){let xx=Math.max(x-21,k),ww=Math.min(x+22,k+8)-xx;if(ww>2){let z=c23hash(k,y,79),co=wall[1+z%3];c25q(g,co,xx,y,ww,6);c25q(g,c25Tint(co,wall[4],.36),xx+1,y+1,ww-2,1)}}}
+ c25p(g,'#292a2a',[[x-28,top+15],[x-26,top+10],[x,top-8],[x+27,top+10],[x+29,top+15]]);
+ c25p(g,'#534843',[[x-26,top+13],[x,top-6],[x+26,top+13]]);
+ c25p(g,'#796f53',[[x-25,top+12],[x,top-5],[x-2,top+12]]);
+ for(let i=0;i<5;i++){let yy=top+2+i*3,span=7+i*4;c25l(g,'#3f3c38',x-span,yy,x+span,yy);c25l(g,'#989178',x-span+1,yy-1,x-2,yy-1)}
+ c25q(g,'#3a3430',x-30,top+13,61,3);c25l(g,'#a18c65',x-28,top+13,x+28,top+13);
+ // Arched belfry opening, masonry ring, dark depth. Bronze bell hangs from
+ // a visible oak beam, not a dot drawn over the building.
+ let by=top+35;
+ c25p(g,'#303033',[[x-15,by+15],[x-15,by-9],[x-11,by-15],[x,by-19],[x+11,by-15],[x+15,by-9],[x+15,by+15]]);
+ c25p(g,wall[4],[[x-14,by+14],[x-14,by-8],[x-10,by-14],[x,by-18],[x+10,by-14],[x+14,by-8],[x+14,by+14]]);
+ c25p(g,'#222b30',[[x-11,by+13],[x-11,by-7],[x-8,by-11],[x,by-15],[x+8,by-11],[x+11,by-7],[x+11,by+13]]);
+ for(let k=0;k<6;k++){let a=Math.PI+(k+.5)*Math.PI/6,xx=x+Math.round(Math.cos(a)*13),yy=by-7+Math.round(Math.sin(a)*11);c25q(g,wall[1],xx,yy,2,1)}
+ c25q(g,'#6d5641',x-11,by-11,22,3);c25l(g,'#9b7955',x-10,by-11,x+10,by-11);
+ c25BronzeBell(g,x,by+1,.78);
+ c25q(g,'#817a65',x-17,by+14,34,3);c25l(g,'#b4ab8d',x-16,by+14,x+16,by+14);
+ // Foundation steps, arch entrance with a dark ironwood door.
+ c25p(g,'#2c3031',[[x-8,foot],[x-8,foot-12],[x-4,foot-16],[x+4,foot-16],[x+8,foot-12],[x+8,foot]]);
+ c25p(g,'#55483c',[[x-6,foot-1],[x-6,foot-11],[x-3,foot-14],[x+3,foot-14],[x+6,foot-11],[x+6,foot-1]]);
+ for(let k=-4;k<=4;k+=4)c25l(g,'#39332e',x+k,foot-11,x+k,foot-2);
+ c25q(g,'#a48b61',x+3,foot-7,1,2);
+ for(let k=0;k<2;k++){c25q(g,'#394043',x-24-k,foot+k*3,48+k*2,3);c25l(g,'#7c847e',x-23-k,foot+k*3,x+23+k,foot+k*3);}
+ return {x,y:by+1,clapper:by+11};
+}
+function c25WallBell(g,m,base){
+ let y=base-18;
+ c25q(g,'#34393b',m-21,base-22,42,26);c25q(g,'#787066',m-19,base-20,38,23);c25q(g,'#9c8b73',m-18,base-19,36,1);
+ c25p(g,'#2b2e31',[[m-14,base+1],[m-14,y-7],[m-8,y-11],[m+8,y-11],[m+14,y-7],[m+14,base+1]]);
+ c25q(g,'#6d5744',m-14,y-9,28,2);c25l(g,'#ab865c',m-12,y-9,m+12,y-9);
+ c25BronzeBell(g,m,y+3,.65);
+ return {x:m,y:y+3,clapper:y+11};
+}
+function c25Set(scene,variant){
+ let key=[scene,variant,W,H].join('|');if(C25SETS.has(key))return C25SETS.get(key);
+ let [im,g]=w12canvas(W,H),outside=['capital','capitalDawn','forest','dawn','cycle','chronicle','swamp','desert','ice','sky','cavern','refugeCamp'].includes(scene),art=outside?c24Landscape(g,W,H,scene):scene==='memory'||scene==='abyss'?c23Void(g,W,H,scene):c24Indoor(g,W,H,scene,variant);
+ if(scene==='capital'||scene==='capitalDawn')art.bell=c25Belfry(g,art.mid,art.base,C24ENV.capital);
+ if(scene==='monastery')art.bell=c25WallBell(g,art.mid,art.base);
+ // Add quiet lived-in details near the walls and on existing floor edges.
+ // They are cached with the set and never painted over a moving actor.
+ if(!outside&&scene!=='memory'&&scene!=='abyss'){
+   let m=art.mid,b=art.base;for(let sg of [-1,1]){
+    let x=m+sg*Math.min(Math.round(W*.43),100);if(x>8&&x<W-8){
+     c25q(g,'#3b3735',x-7,b+26,11,2);c25q(g,'#81715a',x-6,b+25,9,1);c25q(g,'#a79572',x-3,b+24,3,1);
+     if(scene==='palace'){c25q(g,'#52434a',x-5,b-21,10,14);c25q(g,'#6f5553',x-4,b-20,8,12);c25l(g,'#b49a74',x-4,b-20,x+3,b-20);c25q(g,'#c1ad81',x-1,b-17,2,5);}
+     if(scene==='forge'){vg16crate(g,V22PAL,x-4,b+38,12,10);c25l(g,'#a6a29a',x-3,b+31,x+5,b+27,1);}
+    }
+   }
+ }
+ let out={...art,im};C25SETS.set(key,out);if(C25SETS.size>16)C25SETS.delete(C25SETS.keys().next().value);return out;
+}
+// Camera is determined exclusively by the full blocked scene, never the
+// current animation frame. A wider establishing cut sets geography; dialogs
+// read at 2x native output, with 1.5x only when a group needs extra room.
+// Explicit detail beats can approach 3x while retaining native sprites.
+function c25Frame(c,cast,art,scene){
+ let s=c.shot,req=s.framing||s.frame||'',act=s.action||'',motion=['evacuation','walk','arrival','return','crossing','flood','collapse'].includes(act);
+ if(req==='wide'||(!cast.length&&act!=='bell'))return {z:1,x:0,y:0};
+ if(!cast.length&&act==='bell'&&art.bell){let z=1.5,cw=W/z,ch=H/z;return {z,x:Math.round(c22cl(art.mid-cw/2,0,W-cw)),y:Math.round(c22cl(art.bell.y-ch*.39,0,H-ch))}}
+ let pts=cast.flatMap(a=>[[a.x,a.y],...(a.from?[a.from]:[]),...(a.to?[a.to]:[]),...(a.path||[])]).filter(z=>z&&z.every(Number.isFinite));
+ if(!pts.length)return {z:1,x:0,y:0};
+ let xmin=Math.min(...pts.map(z=>z[0])),xmax=Math.max(...pts.map(z=>z[0])),ymin=Math.min(...pts.map(z=>z[1])),ymax=Math.max(...pts.map(z=>z[1]));
+ let preferred=req==='detail'?3:req==='medium'?1.5:req==='dialogue'||req==='close'?2:motion?1.5:cast.length>3?1.5:2;
+ const zs=[3,2,1.5,1].filter(z=>z<=preferred);
+ for(let z of zs){
+  const cw=W/z,ch=H/z,marginX=cast.length===1?17:14,above=23,below=10;
+  if(z!==1&&(xmax-xmin+marginX*2>cw||ymax-ymin+above+below>ch*.86))continue;
+  const x=Math.round(c22cl((xmin+xmax)/2-cw/2,0,W-cw));
+  // Actors rest around the upper edge of the subtitle gradient.
+  let y=Math.round(c22cl((ymin+ymax)/2-ch*.64,0,H-ch));
+  if(ymin-22<y)y=Math.round(c22cl(ymin-22,0,H-ch));
+  if(ymax+5>y+ch*.83)y=Math.round(c22cl(ymax+5-ch*.83,0,H-ch));
+  return {z,x,y};
+ }
+ return {z:1,x:0,y:0};
+}
+function c25Beat(action,t,progress){
+ let q;
+ // A gesture is spoken once, with anticipation, a pause and a release.
+ // Repeated manual reading time is calm instead of endless robot loops.
+ if(action==='gesture'||action==='pray'||action==='carry'){q=c22cl(t/(action==='pray'?2.3:1.55),0,1);if(q>=1)return 0;return Math.pow(Math.sin(Math.PI*q),2)}
+ const period=action==='write'?1.9:action==='strike'?2.3:2.6;
+ q=(t/period)%1;
+ if(progress>=.999||q>.83)return 0;
+ q=q/.83;return action==='strike'?Math.pow(Math.sin(Math.PI*q),1.25):Math.pow(Math.sin(Math.PI*q),2);
+}
+function c25Segment(g,x0,y0,x1,y1,w0,w1,dark,main,light){
+ let n=Math.hypot(x1-x0,y1-y0)||1,ux=(y1-y0)/n,uy=-(x1-x0)/n;
+ let f=(x,y,w,sg)=>[Math.round(x+ux*w*sg),Math.round(y+uy*w*sg)];
+ c25p(g,dark,[f(x0,y0,w0,1),f(x1,y1,w1,1),f(x1,y1,w1,-1),f(x0,y0,w0,-1)]);
+ const i0=Math.max(.65,w0-.85),i1=Math.max(.5,w1-.8);
+ c25p(g,main,[f(x0,y0,i0,1),f(x1,y1,i1,1),f(x1,y1,i1,-1),f(x0,y0,i0,-1)]);
+ const a=f(x0,y0,i0,1),b=f(x1,y1,i1,1);c25l(g,light,a[0],a[1],b[0],b[1],1);
+}
+function c25ArmBody(role,row,pose,action,amp){
+ let b=c23Pose(role,row,pose,0);if(!b||pose==='lie'||!C24ACTIONS.has(action)||amp<.05)return b;
+ let k=Math.round(amp*14),id=[role,row,pose,action,k,role==='hero'?P?.cl:0,role==='hero'?P?.ar?.n:'',role==='hero'?P?.ar?.c:'',role==='hero'?P?.ar?.gear15?.id:''].join('|');if(C25ARMS.has(id))return C25ARMS.get(id);
+ amp=k/14;const im=b.im,w=im.width,h=im.height,[out,g]=w12canvas(w,h),p=b.armPalette||{},ink=p.outline||'#27242a',shade=p.shadow||'#54463d',main=p.main||'#8a7563',light=p.light||'#bba285',skin=p.glove||'#b18a67',center=b.foot.x,shift=b.poseShift||0;
+ let sign=[1,2,7].includes(row)?-1:1,sh=b.shoulder||{x:center+sign*4,y:b.foot.y-17},old=b.hand||{x:center+sign*7,y:b.foot.y-11};
+ let sx=sh.x,sy=sh.y+shift,ox=old.x,oy=old.y,dx=ox-sx,dy=oy-sy;
+ if(Math.abs(dx)>=2)sign=Math.sign(dx);else if(Math.abs(sx-center)>=2)sign=Math.sign(sx-center);
+ let rest=Math.max(5,Math.min(11,Math.hypot(dx,dy))),angle=Math.atan2(dy,dx);
+ // The actual wrist rotates about its shoulder over a short arc. The elbow
+ // and wrist share a connected tapered anatomy and a constant limb length.
+ let swing=action==='strike'?.98:action==='work'?.8:action==='pray'?.46:action==='gesture'?.6:action==='write'?.26:.22;
+ angle-=sign*swing*amp;
+ let reach=rest*(1+(action==='gesture'?.06:action==='strike'?.09:0)*amp);
+ let hx=c22cl(sx+Math.cos(angle)*reach,3,w-4),hy=c22cl(sy+Math.sin(angle)*reach,Math.max(4,sy-3),h-4);
+ // Elbow bows away from the torso; forearm bends toward the held object.
+ let ex=(sx+hx)/2+sign*(1.15+.9*amp),ey=(sy+hy)/2+1.3*(1-amp),sg=Math.sign(sx-center)||sign;
+ sx=Math.round(sx);sy=Math.round(sy);ex=Math.round(ex);ey=Math.round(ey);hx=Math.round(hx);hy=Math.round(hy);
+ g.drawImage(im,0,0);
+ if(b.bare&&b.bare.width===w&&b.bare.height===h){
+  let d=g.getImageData(0,0,w,h),bare=b.bare.getContext('2d').getImageData(0,0,w,h).data;
+  for(let yy=Math.max(sy+2,0);yy<Math.min(h,Math.max(oy,hy)+5);yy++)for(let xx=0;xx<w;xx++){
+   let by=yy-shift;if(by<0||by>=h||(xx-center)*sg<3||Math.abs(xx-ox)>8)continue;
+   let i=(yy*w+xx)*4,j=(by*w+xx)*4;if(d.data[i+3]&&bare[j+3]===0){d.data[i]=d.data[i+1]=d.data[i+2]=d.data[i+3]=0}
+  }
+  g.putImageData(d,0,0)
+ }
+ // Rounded shoulder overlaps the existing shoulder seam; no black joint
+ // discs or thick straight sticks bisect the clothing.
+ c25Segment(g,sx,sy+1,ex,ey,2.1,1.85,ink,shade,main);
+ c25o(g,shade,ex,ey,1.45,1.4);
+ c25Segment(g,ex,ey,hx,hy,1.75,1.35,ink,main,light);
+ c25o(g,ink,hx,hy,1.8,1.65);c25o(g,skin,hx,hy,1.15,1);c25q(g,p.gloveLight||light,hx,hy-1,1,1);
+ let r={...b,im:out,hand:{x:hx,y:hy}};if(C25ARMS.size>=320)C25ARMS.delete(C25ARMS.keys().next().value);C25ARMS.set(id,r);return r;
+}
+// Fallback fitted native crown; the final game supplies npc25Crown for the
+// very same anchor logic. Never render a crown independently above a head.
+function c25Crowned(b,row,pose){
+ if(typeof npc25Crown==='function')return npc25Crown(b,row,pose)||b;
+ if(!b||pose==='lie')return b;
+ if(C25CROWNS.has(b.im))return C25CROWNS.get(b.im);
+ const im=b.im,w=im.width,h=im.height,px=im.getContext('2d').getImageData(0,0,w,h).data,m=b.foot.x;
+ let a=null;for(let y=2;y<Math.min(h-8,24);y++){let xs=[];for(let x=Math.max(1,m-10);x<Math.min(w-1,m+11);x++)if(px[(y*w+x)*4+3]>0)xs.push(x);if(xs.length>=7){a={y,x0:Math.min(...xs),x1:Math.max(...xs)};break}}
+ if(!a)return b;let [out,g]=w12canvas(w,h);g.drawImage(im,0,0);let x=Math.round((a.x0+a.x1)/2),y=a.y+2,r=Math.min(6,Math.max(3,Math.floor((a.x1-a.x0)/2)));
+ c25p(g,'#3b3027',[[x-r,y],[x-r,y-4],[x-r+2,y-2],[x,y-6],[x+r-2,y-2],[x+r,y-4],[x+r,y]]);
+ c25p(g,'#b79a5e',[[x-r+1,y-1],[x-r+1,y-3],[x-r+2,y-1],[x,y-5],[x+r-2,y-1],[x+r-1,y-3],[x+r-1,y-1]]);
+ c25l(g,'#e1c98b',x-r+1,y-1,x+r-1,y-1);c25q(g,'#f3d9a2',x,y-4,1,2);let z={...b,im:out};C25CROWNS.set(b.im,z);return z;
+}
+function c25Held(g,k,hx,hy,scale=.88){
+ const im=c24PropArt(k),ww=im.width*scale,hh=im.height*scale;
+ const grd=C25GRID;g.drawImage(im,Math.round((hx-ww/2)*grd)/grd,Math.round((hy-hh/2)*grd)/grd,ww,hh);
+}
+// Direct source draw, NOT c23Native(..., .5) followed by another zoom.
+// The physical framebuffer sees every original pixel. This preserves bold
+// pupil pixels and clothing trim even in a medium or wide cut.
+c23DrawActor=function(g,a,clock,progress,world=false){
+ if(!a||a.hide||!Object.prototype.hasOwnProperty.call(C23ROLE,a.role))return;
+ let q=c24Timed(a,progress,clock),role=q.role,pose=q.pose,row=q.row,act=q.action,frame=pose==='walk'?Math.floor(clock*6.2)%4:0,amp=C24ACTIONS.has(act)?c25Beat(act,clock,progress):0;
+ let b=amp>0?c25ArmBody(role,row,pose,act,amp):c23Pose(role,row,pose,frame);if(!b)return;
+ if(a.crown&&role!=='king')b=c25Crowned(b,row,pose);
+ const scale=.5,im=b.im,anchor=q.anchor==='seat'?(b.seat||{x:b.foot.x,y:b.foot.y-7}):q.anchor==='bed'?(b.bed||{x:b.foot.x,y:b.foot.y-5}):b.foot,grid=C25GRID;
+ let x=world?Math.round(a.x):q.x,y=world?Math.round(a.y):q.y,alpha=q.opacity;if(alpha<=.001)return;
+ const left=Math.round((x-anchor.x*scale)*grid)/grid,top=Math.round((y-anchor.y*scale)*grid)/grid;
+ g.save();g.globalAlpha=alpha;g.imageSmoothingEnabled=false;
+ if(!b.lay&&!a.noShadow)c25o(g,'rgba(19,22,25,.32)',x,y,4,1.5);
+ g.drawImage(im,left,top,im.width*scale,im.height*scale);
+ if(a.prop&&!(a.crown&&a.prop==='crown')){
+  let hand=b.hand||{x:b.foot.x+5,y:b.foot.y-11},hx=left+hand.x*scale,hy=top+hand.y*scale;
+  // A held object must keep the actual wrist in hand and avoid the face.
+  const bodyY=top+17*scale;if(hy<bodyY+1)hy=bodyY+1;
+  c25Held(g,a.prop,hx,hy,a.prop==='blanket'?.82:a.prop==='crown'?.78:.86);
+ }
+ g.restore();
+};
+function c25Foreground(g,f,art,scene,cast){
+ const cw=W/f.z,ch=H/f.z,fy=f.y+ch-Math.min(11,ch*.12),outside=['capital','capitalDawn','forest','dawn','cycle','chronicle','swamp','desert','ice','sky','cavern','refugeCamp'].includes(scene);
+ if(scene==='memory'||scene==='abyss'||scene==='sky')return;
+ for(let sg of [-1,1]){
+  let xx=Math.round(f.x+(sg<0?7:cw-8)),yy=Math.round(fy);
+  if(cast.some(a=>Math.abs(a.x-xx)<17&&Math.abs(a.y-yy)<18))continue;
+  if(outside){
+   if(scene==='desert'){c25o(g,'#75664f',xx,yy,7,3);c25p(g,'#ad9874',[[xx-5,yy],[xx-3,yy-3],[xx+4,yy-4],[xx+6,yy]]);c25l(g,'#c7af84',xx-3,yy-3,xx+2,yy-3)}
+   else if(scene==='ice'||scene==='cavern'){c24Crystal(g,xx,yy,.5,scene==='ice'?'#9cb7bf':'#8c8ba9')}
+   else{let p=scene==='swamp'?W12PAL[2]:V22PAL;w12plant(g,p,xx,yy,scene==='swamp'?'reed':'fern',sg+5);w12bush(g,p,xx-3*sg,yy+1,.7,sg+2);w12plant(g,p,xx+5*sg,yy+1,'flower',sg+4)}
+  }else{
+   // Foreground cropped brass lantern gives depth, leaves actors unobstructed.
+   vg16ironLamp(g,V22PAL,xx,yy,true);
+  }
+ }
+}
+c22Custom=function(c,t){
+ let s=c.shot,scene=s.scene||'memory',id=String(c.id),isEnding=id.includes('ending'),variant=s.variant||'';
+ if(['lazar','lazaret','hospital'].includes(scene))scene='lazar';if(scene==='dawn'&&s.mood==='dark')scene='cycle';
+ if(scene==='palace'&&!variant)variant=!isEnding&&!/^intro9|^outro9/.test(id)&&(s.action==='daughter'||s.cast?.some(a=>a.role==='adela'))?'bedroom':'throne';
+ const key=scene==='capital'&&s.mood==='dawn'?'capitalDawn':scene==='refuge'&&s.action==='evacuation'?'refugeCamp':scene;
+ const art=c25Set(key,variant),p=c22cl(c.time/c.seconds,0,1),cast=c24Cast(c,art,scene,variant);
+ if(scene==='palace'&&variant==='bedroom'&&s.action==='daughter')for(let a of cast)if(a.role==='king'){a.x=art.mid+3;a.y=art.bedY+6;a.from=a.to=a.path=null}
+ const pos=cast.map(a=>c24Timed(a,p,c.time)),f=c25Frame(c,cast,art,scene);
+ cx.save();cx.imageSmoothingEnabled=false;C25GRID=2*f.z;
+ try{
+  cx.scale(f.z,f.z);cx.translate(-f.x,-f.y);cx.drawImage(art.im,0,0);
+  // No old oversized circle or false clapper is painted over the new bell.
+  if(!(scene==='capital'&&s.action==='bell'))c23CustomDetail(cx,c,art,scene,variant);
+  if(!(scene==='monastery'&&s.action==='bell'))c24ActionFx(cx,c,art,scene,pos);
+  if(art.bell&&s.action==='bell'){let dx=[-1,0,1,0][Math.floor(c.time*1.6)%4];if(dx)c25q(cx,'#c09c67',art.bell.x+dx,art.bell.clapper,1,1)}
+  for(let a of pos)if(a.support==='stool')vg16bench(cx,a.x-8,a.y+5,16);
+  let seq=cast.map((a,i)=>({a,q:pos[i]})).sort((u,v)=>u.q.y-v.q.y),seen=new Set();for(let {a} of seq){let id=a.role==='hero'?'hero':a.id||a.role;if(seen.has(id))continue;seen.add(id);c23DrawActor(cx,a,c.time,p)}
+  c25Foreground(cx,f,art,key,pos);
+ }finally{cx.restore();C25GRID=2}
+};
+
+// The village conversations stay on the actual live map, including the
+// changing buildings and residents. A dialogue crop frames the real witness
+// and hero (when both are nearby), not a photographed/static stand-in.
+const c25WorldBefore=c22World;
+c22World=function(c,t){
+ const s=c.shot||{},f=s.framing||s.frame||'',allow=['dialogue','detail','medium','close'].includes(f)&&LVD?.vil&&!s.ghostBoss;
+ if(!allow)return c25WorldBefore(c,t);
+ camera20(t,cam.x,cam.y);
+ const z=f==='detail'?2:f==='medium'?1.5:2,cw=W/z,ch=H/z,a=c.to||cinema22Focus(s.focus||'hero');
+ let x=a.x-cam.x,y=a.y-cam.y;
+ if(P&&Math.hypot(P.x-a.x,P.y-a.y)<Math.min(42,cw*.37)){x=(x+P.x-cam.x)/2;y=(y+P.y-cam.y)/2}
+ const xx=Math.round(c22cl(x-cw/2,0,W-cw)),yy=Math.round(c22cl(y-ch*.60,0,H-ch));
+ cx.save();cx.imageSmoothingEnabled=false;C25GRID=2*z;
+ try{cx.scale(z,z);cx.translate(-xx,-yy);return c25WorldBefore(c,t)}finally{cx.restore();C25GRID=2}
+};
+
+// EMBERFORD XXV — sustained character voices and authored dialogue.
+// Stage IDs, queues, seen/seals, save/trust, reward and choice callbacks remain original.
+// Dialogue shots have independent framing hints but never own gameplay state.
+const S25A=(r,p,x,y,e={})=>story24A(r,p,x,y,e);
+const S25S=(set,speaker,text,action,cast,mood='mist',title='',framing='dialogue')=>s22shot(set,speaker,text,8,mood,'center',{action,cast,title,framing});
+const S25W=(speaker,text,focus='hero',mood='mist',extra={})=>s22world(speaker,text,8,mood,focus,extra);
+// Dialogue following a moving shot keeps each actor at the end of their path,
+// rather than restarting a walk/rise/fall on every reply.
+function story25HoldCast(cast){
+ if(!Array.isArray(cast))return cast;
+ return cast.map(a=>{
+  const z={...a},last=a.path?.at(-1)||a.to;
+  if(last){z.x=last[0];z.y=last[1];}
+  if(a.endPose)z.pose=a.endPose;else if(a.pose==='walk'||a.pose==='rise')z.pose='idle';else if(a.pose==='fall')z.pose='lie';
+  delete z.path;delete z.from;delete z.to;delete z.start;delete z.end;delete z.endPose;
+  return z;
+ });
+}
+// Authored reply sequences inherit only intentional staging from their base
+// shot. Reused compositions hold actors in place; movement resumes on a cut.
+function story25Sequence(base,beats){
+ const out=[];
+ for(let j=0;j<beats.length;j++){const [i,speaker,text,framing,extra]=beats[j],same=j>0&&beats[j-1][0]===i,prev=out.at(-1),z={...base[i],speaker,text,seconds:Math.max(7,Math.ceil(text.length/16)),framing:framing||'dialogue'};
+   if(same){
+     delete z.title;z.cast=story25HoldCast(prev.cast);
+     if(Array.isArray(z.cast))z.cast=z.cast.map(a=>{const q={...a};delete q.fade;if(['work','strike','write','pray','gesture','carry'].includes(q.pose))q.pose='idle';return q;});
+     if(['departure','collapse','break','return','rise','fade','walk','farewell'].includes(prev.action))z.action='arrival';
+   }
+   Object.assign(z,extra||{});
+   // A past/departing speaker must stay visible for their line, not fade
+   // while the player is still reading it. The final deliberate silent farewell
+   // may fade, and the next cut does not reintroduce a disappearing actor.
+   if(speaker&&Array.isArray(z.cast)){
+     z.cast=z.cast.map(a=>{const q={...a};if(q.fade)delete q.fade;return q;});
+     if(z.action==='departure')z.action='mira';
+   }
+   out.push(z);
+ }
+ return out;
+}
+const story25ProloguePrev=story22Prologue;
+story22Prologue=function(){
+ const old=story25ProloguePrev(),clue=['Щит королевской стражи. Я знаю это клеймо, как своё имя… Только имени и не помню.','Пальцы сами ищут тетиву. Значит, я умела стрелять. Почему же не помню, куда шла?','На рукояти топора вырезана клятва. Помню тяжесть ударов, а лица тех, кого защищал, исчезли.'][P?.cl||0]||'Кажется, когда-то я уже был здесь.';
+ return story25Sequence(old,[
+ [0,'','ВОСЕМНАДЦАТЬ ЛЕТ НАЗАД. В Эмберфорде ещё считали дни по восходам солнца.','wide'],
+ [1,'Горожанка','Ступай тише. Если услышишь, что тебя зовут из тёмного окна, не отвечай. Просто держись за мою руку.','medium'],
+ [1,'Ребёнок','Мама, почему колокол не перестаёт звонить? Праздник уже кончился?'],
+ [1,'Горожанка','Нет, родная. Идём домой. Я потом всё тебе объясню.'],
+ [2,'Альдар','Адела, я принёс тебе книгу про дальние моря. Помнишь, ты хотела узнать, почему утром вода золотая?','dialogue'],
+ [2,'Альдар','Я велел открыть все больницы. Привёз врачей из-за моря. Они говорят, что я должен смириться… Слышишь? Я ведь король. Как я могу смириться?'],
+ [2,'','Он придвигает стул к кровати. На её прикроватном столике всё ещё стоит чашка, которую никто не решается убрать.','detail'],
+ [3,'Гарран','Десять клятв сомкнулись. Корона вернёт тела, государь. Но я не могу обещать, что вернувшиеся будут прежними.','dialogue'],
+ [3,'Альдар','Если бы это был твой ребёнок, мастер… Ты бы ушёл из этой комнаты, даже зная, что мог ещё что-то сделать?'],
+ [3,'Гарран','Я бы хотел услышать его голос. Именно поэтому я не доверил бы себе такое решение.'],
+ [4,'Альдар','Я не прошу тебя простить меня. Я прошу закончить работу. Если понадобится заплатить — пусть возьмёт с меня.','medium'],
+ [5,'Селена','Учитель, на часах пять сорок семь. Солнце уже должно было коснуться крыши собора. Посмотрите на восток.','medium',{cast:[S25A('selena','gesture',.43,.68,{row:6,prop:'book'}),S25A('astronomer','kneel',.62,.68,{row:7,prop:'key'})]}],
+ [5,'Астроном','Стрелки не идут. Но наши сердца бьются. Это не время остановилось… Кто-то удерживает само утро.'],
+ [6,'Ребёнок','Мама? Я слышала тебя во сне. Почему ты плачешь?','medium'],
+ [6,'Горожанка','Тише… Кто ты? Как ты узнала меня?'],
+ [6,'Летопись','В ту ночь мёртвые открыли глаза, а живые начали забывать их имена. Колокола впервые замолчали. Солнце больше не поднялось.','wide'],
+ [7,'','ВОСЕМНАДЦАТЬ ЛЕТ СПУСТЯ. Где-то далеко звенит единственный колокольчик.','wide'],
+ [8,'Герой','Я… должен встать. Кто-нибудь есть здесь? Почему на руке светится эта метка?','dialogue'],
+ [9,'Герой',clue+' Нужно найти людей. Возможно, кто-то знает, откуда я пришёл.','medium']
+ ]);
+};
+const STORY25_PAST={
+0:[
+[0,'Лесник','Ливия, ещё немного. Помнишь жёлтый дом у старого дуба? Там нас никто не найдёт. Дай мне одеяло, я понесу.','medium'],
+[0,'Ливия','Не надо! Оно моё. Мамина вышивка на нём. Ты же обещал, что мы оба вернёмся домой.'],
+[1,'Ливия','Пап… у меня ноги стали как деревянные. Давай посидим одну минутку? Только не говори, что я опять отстаю.','dialogue'],
+[1,'Лесник','Какая глупость. Мы никуда не спешим. На, хлеб. Утром нарисуешь дом, и я повешу рисунок над печкой.'],
+[1,'Ливия','А если опять будет дождь, ты обещаешь не уходить, пока я сплю?'],
+[1,'Лесник','Обещаю. Закрывай глаза. Я посижу здесь, сколько понадобится.'],
+[2,'','Наутро хлеб остался нетронутым. Под старым дубом лесник вырыл маленькую могилу. Он так и не нашёл в себе силы снять одеяло с её плеч.','wide'],
+[3,'Лесник','Ливия… Я не смог довести тебя. Но из леса ещё слышны голоса. Если хоть один ребёнок услышит этот звон, я останусь.','dialogue']
+],
+1:[
+[0,'Авель','Подойди к свету. Я не успел заказать камень, но книга у меня есть. Назови её имя, и я запишу его самым красивым почерком.','dialogue'],
+[0,'Паломник','Её звали… Я знал ещё минуту назад. Как такое может быть? Это же моя дочь!'],
+[0,'Авель','Не мучай себя. Расскажи, что она любила. Начнём с этого. Имя вернётся, если мы не дадим остальному исчезнуть.'],
+[1,'','Ночью закрытые плиты зашевелились. В книге оставались строки, но буквы пропадали — одна за другой.','medium'],
+[1,'Паломник','Авель! Она стоит там. Скажи, что это моя дочь. Почему я не узнаю её лицо?'],
+[1,'Авель','Сядь. Не подходи к ней, пока не вспомнишь. Я отыщу запись. Я обещаю…'],
+[2,'Авель','Я не закрою книгу. Сегодня забыл имя собственной матери, а завтра, может быть, и своё. Но пока рука держит перо, кто-нибудь ещё будет записан.']
+],
+2:[
+[0,'Ирса','Горячка отступила. Видишь, руки больше не дрожат. Женщина, скажи мне: как зовут мальчика рядом с тобой?','dialogue'],
+[0,'Больная','Мальчика?.. Простите, я не знаю. Он сказал, что мой сын, но я, кажется, никогда не рожала.'],
+[0,'Ребёнок','Мама, я всё равно буду ждать. Ирса, не отдавай ей больше этого лекарства, пожалуйста.'],
+[1,'Ирса','Зелье вернуло ей дыхание, но забрало то, ради чего оно нужно. Я больше никому не дам неизвестный настой. Сегодня проверю его на себе.'],
+[1,'Ирса','На последней странице записано, как остановить реакцию. Если я перестану быть собой, закрой дверь и убегай. Не жди меня.'],
+[2,'Ирса','Не бойся. Это всего лишь руки. Я… помню твоё имя. Беги к берегу! Скажи остальным, чтобы не пили из колодцев.'],
+[2,'','Когда мальчик вернулся за ней, вместо голоса Ирсы доносилось шуршание из-под воды. Лампа в кабинете продолжала гореть.','wide']
+],
+3:[
+[0,'Матео','Сорок три! Я дважды проверил список. У следующего колодца сделаем привал. Помнишь, как пахнет море? Я нет, но завтра узнаем.','medium'],
+[0,'Путница','А если колодец пуст? У детей воды на один глоток. Ты ведь не повёл нас по старой дороге?'],
+[0,'Матео','Нет. Смотрите на мою верёвку, не на следы. В песке мы держимся друг друга, а не карты.'],
+[1,'Путница','Матео! Последняя повозка сорвалась в песок. Там ещё были люди. Я слышу их!','dialogue'],
+[1,'Матео','Возьми ребёнка. Иди вперёд по верёвке. Я вернусь за ними. Если не… Если замешкаюсь, не стой здесь.'],
+[1,'Путница','Ты не можешь вытащить всех один. Пожалуйста. Не оставляй и нас.'],
+[2,'Матео','Сорок три… Сорок три. Почему в списке нет других цифр? Если никого не хватает, почему верёвка такая лёгкая?']
+],
+4:[
+[0,'Ледяной владыка','Приказ из столицы. Закрыть город и сохранить жителей заклятием, пока врачи короля не найдут лекарство. Ни одна семья не должна уйти.','medium'],
+[0,'Горожанка','Вы сами верите в это, господин? Мы слышали, что Корона стирает память. Мой сын пока ещё называет меня мамой.'],
+[1,'Мать','Дайте ему одну ночь у огня. Он всё время просит рассказать про лето. Я не успела показать ему настоящие поля.','dialogue'],
+[1,'Ледяной владыка','Я распоряжусь принести дрова. Но на рассвете… На рассвете мы должны выполнить приказ.'],
+[1,'Мать','Рассвета уже не бывает. Вы ведь это знаете?'],
+[2,'','Владыка закрыл последнюю печь собственными руками. Приказ лежал на столе, а под ним — детский рисунок летнего поля.','wide'],
+[3,'Ледяной владыка','Если никто не проснётся, никто больше не будет страдать. Мне легче думать, что они спят. Простите… Я подожду здесь вместе с вами.']
+],
+5:[
+[0,'Орен','Мастер, слышишь? Металл поёт, как живой. Вчера я видел человека, который вернулся с похорон и не узнал собственный дом. Мы это сделали?','dialogue'],
+[0,'Гарран','Помнишь, я учил тебя слушать пустоту между ударами? В этих звуках больше нет пустоты. Мы заперли там людей.'],
+[0,'Орен','Тогда расплавим его. Скажем королю, что ошиблись. Я уже нагрел горн.'],
+[1,'Гарран','Корона держит не только металл. Она сцепилась с тринадцатью клятвами и обетами. Возьми клеймо, оно знает замок изнутри.'],
+[1,'Орен','Мастер… мы оба можем выйти отсюда. Я не оставлю тебя.'],
+[1,'Гарран','Ты нужен снаружи, мальчик. Не повторяй мою ошибку: не принимай решение за всех, только чтобы не потерять одного.'],
+[2,'Гарран','Беги, Орен! Я расцеплю хотя бы первую цепь. Если сможешь, сделай ключ. Не меч.','medium'],
+[2,'','Последний удар не разбил Корону. Горн поглотил кузнеца, а через открытое окно вылетел светящийся кусок клейма.','wide']
+],
+6:[
+[0,'Эрин','По одному, не смотрите вниз. Мира, когда доберётесь до следующей башни, сделай на карте красную точку. Я увижу её издалека.','medium'],
+[0,'Мира','Там, внизу, ещё двое. Я могу вернуться с фонарём. Ты удержишь мост ещё минуту?'],
+[0,'Эрин','Пока на нём слышны шаги, я не уйду. Но если пролёт начнёт падать, обещай вести тех, кто уже с тобой.'],
+[1,'Мира','Эрин! Камни… Держись! Я сейчас найду другую дорогу. Посмотри на фонарь!','dialogue'],
+[1,'Эрин','Не вздумай возвращаться. Ты должна довести детей до огней. Скажи им, что дорога не всегда ведёт назад.'],
+[2,'Эрин','Красной точки всё нет. Может быть, на карте уже потемнели чернила. Я оставлю фонарь. Они его увидят, когда вернутся.','wide']
+],
+7:[
+[0,'Хранитель отражений','Кристалл не знает, как зовут человека. Он запоминает того, кто смотрел в него. Попробуй вспомнить себя, пока стоишь у света.','dialogue'],
+[0,'Свидетель','Я вижу пустое лицо. Даже одежда кажется чужой. Это всё ещё моё отражение?'],
+[0,'Хранитель отражений','Да. Имя — не только слово. Это руки, которые кто-то держал; место, где тебя ждали. Сейчас мы попробуем сохранить хотя бы это.'],
+[1,'Свидетель','Смотри… На стекле проступает метка. Но последняя линия не замкнулась. Чьей клятвы не хватает?','medium'],
+[1,'Хранитель отражений','Того, кто сможет отказаться от Короны. Она требует замкнуть звено, но не умеет заставить человека выбрать.'],
+[2,'Хранитель отражений','Оставлю это здесь. Если кто-нибудь увидит в стекле своё лицо и не узнает его, пусть знает: он ещё вправе выбрать, кем станет.']
+],
+8:[
+[0,'Нери','Здесь столько голосов. Один из них знает, как звучало моё имя в доме у реки. Я пойду ещё немного. Может быть, найду брата.','medium'],
+[1,'Голос Бездны','Разве не этого ты хотел? Вот его лицо. Отдай одно воспоминание, самое маленькое. То, которое всё равно скоро забудешь.','dialogue'],
+[1,'Нери','Что я отдал в прошлый раз? Я… почему не помню, зачем пришёл сюда?'],
+[1,'Голос Бездны','Тяжело помнить одиночество. Я только освобождаю тебя от боли. Доверься мне.'],
+[2,'Нери','Нет. Подожди. Если я забуду его имя, зачем мне лицо? Дай мне назад хотя бы имя, прошу!'],
+[2,'','Фонарь погас. Голоса не замолчали, но теперь ни один не принадлежал Нери. Из темноты смотрело око, видевшее лишь чужую память.','wide']
+],
+9:[
+[0,'Терен','Государь, я привёз реестр. Вчера женщина умерла в больнице и вернулась к ребёнку. Сегодня они не узнали друг друга. Корона не спасает их.','dialogue'],
+[0,'Альдар','Она вернёт всё. Врачи согласились, что нам нужно время. Ты видел мою дочь. Она открыла глаза, Терен.'],
+[0,'Терен','Я видел. И слышал, как она спросила, кто вы. Снимите Корону. Пока ещё можете.'],
+[0,'Альдар','Не смей произносить это здесь. Она услышит!'],
+[1,'','На площади читали приказ. Ворота лазарета закрыли, семьи не выпустили в убежища. Столица стала стеной между живыми и теми, кого король не мог отпустить.','wide'],
+[1,'Горожанка','У меня есть печать врача. Сыну нужно лекарство. Ради всего святого, прочтите хотя бы его имя!'],
+[2,'Альдар','Нет. Ещё день. Я не позволю ей уйти, пока не узнает меня. Если сниму Корону сейчас, всё, что я сделал, будет напрасно.','dialogue'],
+[2,'Терен','Напрасно стало уже тогда, когда чужие дети начали платить за ваше счастье. Я… Я должен был сказать это раньше.'],
+[3,'Альдар','Адела… Какую сказку ты любила? Почему у меня перед глазами только пустая страница? Я помню, что любил тебя. Разве этого недостаточно?','detail']
+],
+10:[
+[0,'Агата','Вода уже у ступеней. Мира, держи детей вместе, вот верёвка. На другой стороне смотри на колокол: пока слышишь его, путь открыт.','dialogue'],
+[0,'Мира','А вы? Я найду лодку, Агата. Я не могу оставить вас в башне.'],
+[0,'Агата','Я остаюсь не потому, что хочу умереть. Я хочу, чтобы они жили. Если ты уйдёшь сейчас, всё ещё успеешь.'],
+[1,'Мира','Держи мою руку. Слышишь? Колокол говорит, что берег рядом. Мы вместе дойдём, никто больше не потеряется.','medium'],
+[1,'Ребёнок','А тётя с колоколом тоже придёт? Она обещала мне показать рыбок.'],
+[1,'Мира','Она… Она знает дорогу. Сначала мы доведём вас до сухого места.'],
+[2,'Агата','Ещё один звон. Ещё один. Даже если я больше не увижу берега, пусть они услышат, что не одни.','dialogue']
+],
+11:[
+[0,'Лазарь','Эта палата не номер семь. Здесь Анна и её сын. Вот его любимая игрушка. Запомните это, если он сегодня снова забудет мать.','dialogue'],
+[0,'Анна','Доктор, вчера он назвал меня по имени. Это уже лучше? Скажите честно, только не говорите опять «нужно время».'],
+[0,'Лазарь','Лучше. Сегодня он знает, что вы рядом. Мы не будем обещать завтрашний день, но сегодня у нас есть.'],
+[1,'Страж','Приказ Альдара. Никого не выпускать за ворота карантина. Можете писать жалобу, лекарь. Встать и вернуться к больным.','medium'],
+[1,'Лазарь','Я уже написал. В ответ получил номера палат, а не лекарства. Как вы предлагаете объяснить это детям?'],
+[2,'Лазарь','Если Корона требует имя, возьми моё. Оставь им память друг о друге. Я сумею работать, даже не зная, кем был.','dialogue'],
+[3,'Лазарь','Простите… Где я? Почему здесь столько детей? Покажите, в какой склянке лекарство от лихорадки. Я всё равно могу помочь.'],
+[3,'Анна','Вы доктор. Я не знаю вашего имени, но вы спасли моего сына. Садитесь. Я вам всё объясню.']
+],
+12:[
+[0,'Селена','Пять часов сорок семь минут. Я специально встала раньше, чтобы увидеть первый луч. Почему в журнале уже третья ночь с той же отметкой?','dialogue'],
+[0,'Хранитель неба','Мы проверили противовесы и линзу. Механизм исправен. Смотри на горизонт: ночь удерживается чем-то снаружи.'],
+[0,'Селена','Если это заклятие, значит, однажды всё снова пойдёт? Я обещала брату научить его искать север по утренним звёздам.'],
+[1,'Хранитель неба','Пусть ключ разомкнёт саму клятву. Если расчёт верен, свет освободится. Отойди, Селена; последняя поправка ещё не проверена.'],
+[1,'Селена','Нет! Я вижу линию на твоей руке. Это не ключ держит механизм, это он держит тебя! Отпусти!'],
+[2,'Хранитель неба','Запиши время. Не моё имя, а время. Может быть, когда-нибудь кто-то узнает, где именно мы потеряли утро.','medium'],
+[2,'Селена','Я запишу и то и другое. Ты ведь учил меня: если не помнишь человека, не узнаешь, для кого считал звёзды.']
+]};
+const story25BossIntroOld=story22BossIntro;
+story22BossIntro=function(b){
+ const old=story25BossIntroOld(b),past=STORY24_PAST[b]?.(),beats=STORY25_PAST[b];
+ if(!past||!beats)return old;
+ const live=old.slice(past.length).map(z=>({...z,framing:'wide'}));
+ if(b===9&&live[1])live[1]={...live[1],text:'Ты не спас её, Альдар. Ты заставил других прожить твою потерю снова и снова. Я сам боюсь потерять тех, кто ждёт меня у статуи. Но страх больше не даёт нам права решать за них.'};
+ return story25Sequence(past,beats).concat(live);
+};
+const STORY25_LAST={
+0:['Страж Корней','Ты… слышишь?.. Колокольчик. Я столько лет стоял у дуба. Она давно ушла, а я всё ещё ждал.'],
+1:['Костяной король','Перо больше не слушается. Помоги мне закрыть эту книгу… Только не вычёркивай тех, кого я не успел записать.'],
+2:['Болотная Мать','Я всё-таки помню… Ирса. Это моё имя? Как хорошо. Скажи тому мальчику, что я больше не буду искать лекарство в этой воде.'],
+3:['Песчаный червь','В списке всё ещё сорок три. Я не знал, что иду один. Отпусти верёвку. Теперь можно остановиться.'],
+4:['Ледяной владыка','Мне всё казалось, что за дверью кто-то спит. Как страшно открыть её и увидеть, сколько времени прошло.'],
+5:['Магмовый колосс','Орен… Не надо больше ударов. Клеймо ещё цело? Пускай этот мальчик разомкнёт то, что не смог я.'],
+6:['Грозовой серафим','На той стороне свет. Ты ведь видишь? Тогда я могу уйти с мостика. Наконец-то.'],
+7:['Кристальный конструкт','В последнем осколке — твоё отражение. Оно не принадлежит Короне. Не позволяй ей объяснить тебе, кто ты.'],
+8:['Глаз Бездны','Ты боишься пустого места рядом с собой. Я могу заполнить его. Не гаси свет…'],
+9:['Альдар','Я не помню её голоса. Только страх его потерять. Что я сделал, Терен… Что я сделал?'],
+10:['Хранительница','Звон стих… Они уже на берегу? Я больше не слышу детских шагов. Скажи мне, что дошли.'],
+11:['Безымянный лекарь','У этой палаты больше нет номера. Кто-то назвал меня по имени… Лазарь. Значит, меня тоже помнили.'],
+12:['Хранитель неба','Слышишь? Стрелка двинулась. Не здесь… дальше. Возьми последний осколок. Селена, прости, что так задержался.']
+};
+const STORY25_AFTER={
+0:[
+[0,'Лесник','Ливия? Подожди… Я думал, больше никогда не услышу тебя. Ты ведь всё это время была здесь?','dialogue',{cast:[S25A('forester','kneel',.43,.68,{row:6,prop:'bell'}),S25A('livia','idle',.60,.67,{row:7,opacity:.85})]}],
+[0,'Ливия','Я нарисовала дом, папа. Теперь пойдём. Тебе уже не нужно караулить лес.', 'dialogue'],
+[0,'Герой','Под корнями остались колокольчики детей. Унесу один до деревни. Кто-нибудь должен помнить, что здесь когда-то спасали людей.','medium',{cast:[S25A('hero','kneel',.50,.69,{prop:'bell',row:5})]}]
+],
+1:[
+[0,'Авель','Я не смог дописать последнюю страницу. Не знаю, чьё имя сумел сохранить. Пускай теперь кто-нибудь прочтёт её вслух.','dialogue',{cast:[S25A('sexton','kneel',.47,.67,{row:5,prop:'book'})]}],
+[1,'Герой','Здесь сотни перечёркнутых строк… Но одно имя осталось. Мира. Та самая девушка из деревни?','detail'],
+[1,'Герой','Она говорила, что знает дорогу из леса. Почему о её имени знает смотритель мёртвых? Я спрошу Терена.']
+],
+2:[
+[0,'Ирса','Ты не обязан искать того ребёнка. Если он хоть раз услышал, как его назвали по имени, я не зря пыталась.','dialogue',{cast:[S25A('irsa','kneel',.45,.68,{prop:'vial',row:6}),S25A('hero','idle',.63,.70,{row:7})]}],
+[0,'Герой','В твоём дневнике всё ещё есть записи. Я отнесу их Саве. Может быть, теперь получится помочь тем, кто ещё здесь.'],
+[0,'','Ирса оставляет склянку на камне. На пробке — детская царапина, похожая на букву.','detail',{cast:[S25A('hero','kneel',.55,.70,{prop:'vial',row:5})]}]
+],
+3:[
+[0,'Матео','Я так и не увидел море. Смешно… Всю жизнь водил людей на край земли, а мечтал всего лишь снять сапоги на берегу.','dialogue',{cast:[S25A('caravan','kneel',.45,.68,{prop:'compass',row:6}),S25A('hero','idle',.62,.70,{row:7})]}],
+[0,'Герой','Этот компас всё ещё указывает на дорогу. Не к морю. К Эмберфорду. На старой карте деревни совсем нет.'],
+[0,'Матео','Тогда отнеси его туда. Может быть, сорок три имени ещё кому-то нужны.']
+],
+4:[
+[0,'Ледяной владыка','Я получил приказ с королевской печатью. Положил его под чашку с чаем, чтобы не смотреть. Потом забыл, что у меня самого было право не подчиниться.','dialogue',{cast:[S25A('icewarden','kneel',.47,.68,{prop:'lantern',row:6}),S25A('hero','idle',.63,.70,{row:7,prop:'book'})]}],
+[0,'Герой','Снег растаял. Приказ у меня в руках, и теперь я знаю: Альдар знал цену заклятия. Расскажу об этом тем, кто всё ещё ждёт ответа.']
+],
+5:[
+[0,'Гарран','Скажи Орену, что я не сердился. Я был горд, когда он выбрался. Если он ещё куёт — надень рукавицы. Всегда забывает…','dialogue',{cast:[S25A('garran','kneel',.47,.65,{prop:'hammer',row:6}),S25A('hero','kneel',.65,.70,{prop:'key',row:7})]}],
+[0,'Герой','Я передам ему клеймо. Он должен знать, что ты думал о нём до последнего удара.'],
+[0,'','На остывающем металле проступает знак мастера. Не королевская печать, а маленькая подпись руки, которая его выковала.','detail',{cast:[S25A('hero','kneel',.50,.7,{prop:'key',row:5})]}]
+],
+6:[
+[0,'Эрин','Я много лет слушал шаги с той стороны, даже когда мост уже был пуст. Хорошо, что хоть кто-то прошёл.','dialogue',{cast:[S25A('skyguard','kneel',.43,.68,{prop:'spear',row:6}),S25A('hero','idle',.65,.70,{row:7})]}],
+[0,'Герой','Я вижу огни столицы и путь к ним. Ты их удержал. Никто больше не должен идти через эту пропасть один.'],
+[0,'','Разбитые крылья опускаются. На небесном мосту остаётся фонарь, направленный к деревне.','wide']
+],
+7:[
+[0,'Герой','В отражении вижу ритуал. Последняя клятва не закрылась. Метка на стекле та же, что на моей руке. Почему я… почему именно я?','dialogue'],
+[0,'Хранитель отражений','Потому что ты остался вне цепи. Не ищи того, кто обязан приказать тебе. Ты можешь выбрать сам.'],
+[1,'Мира','Детки, смотрите на карту. Здесь дорога через мост. Идите за Эльной, я сейчас вернусь за мальчиком.','medium'],
+[1,'Ребёнок','Мира, не ходи туда. Огонь уже дошёл до окон!'],
+[1,'Мира','Я обещала, что найду всех. Сохраните карту. Только не забудьте, куда ведёт дорога.'],
+[1,'Герой','…Вот почему её имя в книге. Она погибла восемнадцать лет назад. И всё это время ждала меня у колодца.','detail',{cast:[S25A('hero','kneel',.50,.70,{prop:'crystal',row:5})]}]
+],
+8:[
+[0,'Нери','Если встретишь того, кто спросит, как я выглядел, скажи ему моё имя. Больше я ничего не смог унести отсюда.','dialogue',{cast:[S25A('witness','kneel',.42,.69,{prop:'lantern',row:6}),S25A('hero','idle',.62,.71,{row:7})]}],
+[1,'Герой','Лицо без имени — это обещание, которого невозможно исполнить. Я не буду покупать ещё одну ночь чужой памятью.','dialogue'],
+[1,'Герой','Но когда окажусь у Короны, мне всё равно придётся выбрать. Теперь я понимаю, почему Альдар боялся этого.']
+],
+9:[
+[0,'Альдар','У меня была маленькая девочка. Она спрашивала, отчего поют чайки над морем. Я обещал показать ей… Потом перестал поминать её даже по имени.','dialogue',{cast:[S25A('king','lie',.61,.68,{opacity:.65}),S25A('hero','kneel',.43,.73,{prop:'crown',row:6})]}],
+[0,'Герой','Альдар, её звали Адела. Она любила рассвет.'],
+[0,'Альдар','Значит, кто-то всё-таки помнил. Спасибо… Я больше не буду держать её здесь.'],
+[0,'','Корона падает на камни. Впервые за восемнадцать лет король не просыпается. Неподвижный белый огонь тянется к метке героя.','detail',{cast:[S25A('hero','kneel',.50,.72,{prop:'crown',row:5})]}]
+],
+10:[
+[0,'Герой','Я нашёл бирку у верёвки. Кто-то выцарапал: «Мира знает путь». Вы знали её?','dialogue',{cast:[S25A('nun','kneel',.45,.66,{prop:'rope',row:6}),S25A('hero','kneel',.62,.7,{prop:'bell',row:7})]}],
+[0,'Агата','Она шла первой и вернулась последней. Так делают те, кому чужие дети вдруг становятся родными. Не обвиняй её, где бы ни встретил.'],
+[1,'Мира','Не отпускай мою руку. Смотри, берег уже рядом. Теперь мы сможем вернуться за Агатой.','medium'],
+[1,'','Мира на берегу смотрит в туман. Оттуда больше не доносится звон. На её ладони остаётся след мокрой верёвки.','wide']
+],
+11:[
+[0,'Лазарь','Я хотел поминать каждого больного по имени. Если мои записи уцелели, прочитайте их моим ученикам. Возможно, кто-то ещё узнает почерк.','dialogue',{cast:[S25A('doctor','kneel',.44,.68,{prop:'book',row:6}),S25A('hero','idle',.62,.70,{row:7})]}],
+[0,'Герой','Здесь подписи и печать Альдара. Он знал, что ритуал забирает память, и всё равно закрыл ворота. Теперь ни одна страница не исчезнет.'],
+[0,'Лазарь','Тогда я могу отдохнуть. Не забудьте и своё имя, лекарь не всегда может помочь себе сам.']
+],
+12:[
+[0,'Селена','Учитель, на часах всё ещё пять сорок семь. Но осколок показывает, куда Корона направила свет после остановки. Мы нашли дорогу.','dialogue'],
+[0,'Хранитель неба','Возьми осколок. Настоящее утро нельзя вычислить, его нужно увидеть. Не трать жизнь у часов, когда оно наступит.'],
+[0,'Герой','На стекле последняя линия ведёт к моей метке. Теперь я знаю, зачем Орену клеймо Гаррана. И куда идти дальше.','medium',{cast:[S25A('hero','kneel',.52,.70,{prop:'key',row:5})]}]
+]};
+const story25BossOutroOld=story22BossOutro;
+story22BossOutro=function(b){
+ const old=story25BossOutroOld(b),past=STORY24_AFTER[b]?.(),last=STORY25_LAST[b],beats=STORY25_AFTER[b];
+ if(!past||!last||!beats)return old;
+ const first={...old[0],speaker:last[0],text:last[1],seconds:9,framing:'wide'};
+ return [first,...story25Sequence(past,beats)];
+};
+// A chapter entry plants a question, not an explanation. The answer belongs
+// to the actual notes/interlude and boss scenes.
+const STORY25_OPEN=[
+ ['Что осталось от этой дороги? На повозках пыль, но колокольчик звенит. Неужели здесь ещё кто-то живёт?','Я пойду туда, где слышен звон. Если здесь есть люди, они смогут рассказать, кто я.'],
+ ['Кто-то тщательно подписывал все надгробия. Почему вместо букв я вижу одинаковые царапины?','В катакомбах должна быть книга. Мира просила искать старые записи; возможно, по именам удастся понять, что случилось.'],
+ ['Запах трав и дыма… Это место когда-то было лечебницей. Теперь и само лекарство будто стало голодным.','Нужно найти дневник той, кто здесь работала. Не стану трогать светящиеся колбы, пока не выясню, что в них.'],
+ ['Следы у повозок свежие, но на досках давно высохла кровь. Как караван мог пройти здесь сегодня и восемнадцать лет назад?','Я буду держаться дороги. Если увижу колодец или карту, попробую найти последнюю стоянку.'],
+ ['Снаружи город кажется вымершим. Но в прозрачном льду за окнами видны люди. Они не успели даже отойти от печей.','Кто запер их здесь? Надо найти королевский приказ и понять, что им обещали.'],
+ ['Орен долго смотрел на старое клеймо, когда я показал ему карту. Не спросил, откуда оно, только попросил найти мастера.','Я найду Гаррана. Если ключ можно выковать, здесь должно быть что-то, что подскажет Орену, как открыть Корону.'],
+ ['С обрыва видно, как мосты поднимаются в неподвижные облака. Сколько семей успело перейти?','Эрин оставил фонари. Пойду по их свету, как когда-то шли беженцы. Может быть, здесь найдётся путь в столицу.'],
+ ['В осколках я вижу лица, которых не помню. Иногда за спиной отражается человек, которого нет рядом.','Если кристаллы хранят утраченную память, я узнаю, почему у меня метка. Но больше всего боюсь узнать, откуда Мира.'],
+ ['Бездна знает моё имя лучше меня. Имена друзей произносит голосом тех, за кого я боюсь.','Не стану отвечать ей. Мне нужно только доказательство, что её обещания не настоящие.'],
+ ['В столице окна чёрные, но на стенах ещё висят объявления о розыске детей. Альдар всё это время сидел неподалёку.','Я не хочу стать таким же, как те, кого остановил. Найду Корону и вспомню, что обещал людям в деревне.'],
+ ['Обитель затоплена. Звон доходит из-под воды, хотя на берегу давно не видно паломников.','Мира, если бы ты видела эти верёвки… Возможно, здесь и есть дорога, которую ты пытаешься вспомнить.'],
+ ['На воротах медицинский знак и королевская печать. Внутри койки, на которых до сих пор кто-то оставил одежду.','Поищу реестр. Люди в этом месте заслуживают не номера палаты, а имена.'],
+ ['На каждой башне часы показывают одну минуту. Небо будто застыло в тот момент, когда кто-то нажал на тормоз.','Если свет украден заклятием, найду механизм и старые расчёты. Селена оставила следы, которые нельзя дать потерять.']
+];
+const story25OpenPrev=story22ChapterOpen;
+story22ChapterOpen=function(b){
+ const old=story25OpenPrev(b),a=STORY25_OPEN[b];if(!a)return old;
+ return old.map((z,i)=>({...z,speaker:i===0?'':'Герой',text:a[Math.min(i,1)],framing:i?'medium':'wide'}));
+};
+const STORY25_INTER={
+0:{2:[['Лесник','Ливия, на этой повозке я нашёл рукавички. Ты говорила, что пальцы леденеют. Возьми их, только не теряй.','forester'],['Ливия','Одна большая, одна маленькая. Я оставлю большую для тебя.','livia']]},
+1:{2:[['Авель','В старой книге не осталось свободного места. Пишу имена на полях, пока не исчезли первые строки.','sexton'],['Авель','Если кто-то найдёт это, не выбрасывай книгу, даже если на листах только царапины. Здесь были люди.','sexton']]},
+2:{2:[['Ирса','Сегодня пациентка проснулась и попросила воды. Вчера спрашивала, где её сын. Теперь не помнит даже, что у неё есть сын.','irsa'],['Ирса','В следующей записи я напишу, что исправила настой. Пусть так и будет.','irsa']]},
+3:{2:[['Матео','Первая стоянка. Сорок три человека. Утром снова проверю верёвку. На море обещал всем по глотку солёной воды.','caravan'],['Матео','Кто оставил здесь сапожки? Запишу их отдельно. Когда-нибудь хозяин спросит.','caravan']]},
+4:{2:[['Мать','Подойди к печке, малыш. Смотри, как пламя греет пальцы. Когда станет теплее, мы наберём травы для чая.','pilgrim'],['Ребёнок','А что такое трава? Это то зелёное, что ты нарисовала на окне?','child']]},
+5:{2:[['Гарран','Орен, вот клеймо. Сначала научись делать дверь, а не замок. Сломать легко, тяжело дать человеку выход.','garran'],['Орен','Мастер, у нас ещё столько железа. Завтра сделаю лучше, обещаю.','oren']]},
+6:{2:[['Эрин','Я поставил фонари вдоль моста. Пусть дети думают, что это звёзды. Тогда не будут бояться высоты.','skyguard'],['Эрин','Если путники не вернутся, не гасите последний фонарь. Мы не можем знать, куда успели они дойти.','skyguard']]},
+7:{2:[['Герой','Отражение повторяет мой шаг, но на запястье появилась метка ещё до того, как я поднял руку.','hero'],['Герой','Значит, это не моё прошлое. Это дверь, которую кто-то оставил незапертой. Нужно разобраться.','hero']]},
+8:{2:[['Голос Бездны','Посмотри, сколько окон снова светится. Мира ждёт у колодца. Орен бросил работу и вышел встречать тебя. Разве не этого ты хотел?','mira'],['Герой','Почему никто из них не произносит моего имени? Ты показала мне только то, что я хочу увидеть.','hero']]},
+9:{2:[['Герой','На площади объявление о розыске ребёнка. Под ним несколько раз дописали дату, пока часы не остановились.','hero'],['Герой','Кто-то искал её всё это время. Не позволю её имени остаться здесь после рассвета.','hero']],4:[['Герой','За занавесками слышится колокольчик, будто в королевских комнатах по-прежнему кто-то ждёт.','hero'],['Герой','Я пришёл не для того, чтобы судить мёртвых. Я пришёл, чтобы дать им уйти.','hero']]},
+10:{2:[['Агата','Привяжи верёвку к перилам. Если вода поднимется, дети смогут нащупать дорогу до берега.','nun'],['Агата','Мира, не возвращайся за мной, когда отведёшь детей. Я не смогу смотреть, как ты пойдёшь обратно.','nun']],4:[['Мира','Все здесь? Держитесь за руки. Тот, кто впереди, смотрит на фонарь; последний считает шаги.','mira'],['Ребёнок','А если кто-то потеряется?','child'],['Мира','Тогда мы остановимся и позовём его по имени. Никто не останется один.','mira']],7:[['Герой','На стене следы воды. Последняя отметка выше головы, у самой верёвки колокола.','hero'],['Герой','Она держалась здесь, пока другие уходили. Теперь мне ясно, почему в деревне Мира всё время прислушивается к звону.','hero']]},
+11:{2:[['Лазарь','Сегодня снова перепутали имена на койках. Я велел убрать номера палат. Каждый должен знать, какую мать зовёт ребёнок.','doctor'],['Анна','А если доктор однажды забудет себя? Кто напишет его имя?','pilgrim'],['Лазарь','Тогда вы напишете. Так и будем хранить друг друга.','doctor']],4:[['Горожанка','Вот медицинская печать, пропустите нас. У ребёнка снова лихорадка, он не выдержит ещё одну ночь!','pilgrim'],['Страж','У меня приказ короля. Если открою ворота, завтра на моём месте будет другой. Я не могу.','icewarden']],7:[['Герой','«Согласен, чтобы моё имя было стерто вместо их имён». Под последней строкой пусто.','hero'],['Герой','Запись была подписана. Значит, имя всё-таки исчезло. Сава узнает этот почерк; нужно отнести ей реестр.','hero']]},
+12:{2:[['Селена','Пять сорок семь. Во всех часах одновременно застряла стрелка. Я решила остаться наблюдать, хотя учитель велел уходить.','selena'],['Селена','Когда-нибудь кто-то прочтёт это и поймёт, что мы не перепутали время. Рассвет действительно украли.','selena']],4:[['Герой','Мастерские приборы отзываются на клеймо Гаррана. Небесное устройство не пыталось управлять временем, оно запирало клятву.','hero'],['Герой','Орену нужен этот осколок. Металл помнит, где находится замок.','hero']],7:[['Герой','Десять клятв и три обета. Последняя линия ведёт к моей метке и дальше — к столице.','hero'],['Герой','Я думал, что ищу себе прошлое. Похоже, я ищу возможность подарить другим будущее.','hero']]}
+};
+const story25InterPrev=story23Interlude;
+story23Interlude=function(b,step){
+ const old=story25InterPrev(b,step),a=STORY25_INTER[b]?.[step];if(!old.length||!a)return old;
+ const z=old[0],primary=z.cast?.[0],context=[...(z.cast||[])].slice(1);
+ const unique=(cast)=>cast.filter((x,i)=>cast.findIndex(y=>y.role===x.role)===i);
+ // Dialogue actors match their own names. Keep the prior speaker visible for
+ // an exchange, not a series of unrelated monologues.
+ return a.map(([speaker,text,role],j)=>{
+   const prevRole=j?a[j-1][2]:null,nextRole=a[j+1]?.[2],other=prevRole&&prevRole!==role?prevRole:nextRole!==role?nextRole:null;
+   const actor={...(primary||S25A(role,'idle',.46,.72)),role};
+   if(j>0){delete actor.from;delete actor.to;delete actor.path;if(actor.pose==='walk')actor.pose='idle';}
+   if(role==='child'||role==='livia')Object.assign(actor,{pose:'idle',prop:undefined,row:7,x:.63,y:.73});
+   else if(other){actor.x=.42;actor.row=6;}
+   let cast=[actor,...context.filter(q=>q.role!==role&&q.role!==other)];
+   if(other)cast.push(S25A(other,other==='child'||other==='livia'?'sit':'idle',.63,.73,{row:7,prop:other==='child'?undefined:'lantern'}));
+   return {...z,title:j?'':z.title,speaker,text,seconds:8,cast:unique(cast),framing:'dialogue'};
+ });
+};
+const STORY25_MEMORY=[
+ '«Ливия, семь лет. Сегодня спрятала хлеб в карман: сказала, что завтра отдаст отцу, если он проголодается. Обещала нарисовать дом, когда перестанет идти дождь. Под дубом осталось её одеяло. Мы ждём здесь».',
+ '«Авель, сын Марны. Принёс свечу в склеп, хотя сам уже плохо видел. Просил не оставлять его одного среди пустых камней. Последняя строка обрывается: “Если забуду имя матери, всё равно буду писать”».',
+ '«Ирса. Последний настой не помог. Рецепт на обороте; не повторять. Я обещала ребёнку, что его мать снова вспомнит имя. Если ты читаешь это, не ищи меня на дне. Спаси тех, кого ещё можно спасти».',
+ '«Матео. Я обещал довести сорок три человека до моря. На каждой стоянке снова пересчитываю: сорок три. Никого не хватает. Никого не знаю. К верёвке привязал маленькие сапожки — их кто-то будет искать».',
+ '«Руна, хранительница северного огня. Не буди малыша. Он попросил ещё одну сказку про летние поля. Мы уснём вместе и проснёмся, когда вернётся лето». Под прозрачным льдом видно два имени.',
+ '«Гарран. Орен забыл рукавицы. Как всегда. Если вернётся, скажите, что я горд им. Не куй вторую корону, мальчик. Разомкни первую. Клеймо помнит, где спрятан замок».',
+ '«Эрин. Переход закрыт. Внизу остались дети. Я держу мост, пока они не вернутся. Мира должна была поставить красную точку на карте. Фонарь не гасить». На обороте список тех, кто не пришёл.',
+ 'В отражении девушка держит карту и ведёт детей. Кто-то называет её Мирой. Она просит сохранить не своё лицо и не смерть, а дорогу домой. «Если не вернусь, пройдите дальше. Красной точкой отмечен колодец».',
+ '«Нери». На металле нет ничего, кроме одного имени. Но оно пережило тьму. Кто-то оставил к нему прикреплённую нить с узлом, будто хотел сохранить ещё и дорогу назад.',
+ '«Адела. Любила рассвет. Хотела увидеть море, когда вырастет. Смеялась, когда отец перепутал чайку с вороной». В этой строке нет титула и нет королевских приказов. Только имя ребёнка.',
+ '«Агата. Если звон затихнет, дети останутся на переправе. Мира, веди остальных. Не возвращайся за мной. Твоя работа — не обещать спасение всем, а дать тем, кто с тобой, дойти до берега». На бирке остался маленький узел.',
+ '«Палата семь: двадцать детей и четыре матери. Допуск в столицу запрещён. Если Корона возьмёт моё имя, пусть это случится со мной, а не с ними. Напишите место рождения каждой матери, чтобы дети могли найти её». Имя врача выскоблено из списка.',
+ '«Селена. Рассвет был рассчитан на пять часов сорок семь минут. Все часы остановились одновременно. Учитель остался у противовеса. Я должна записать и время, и имя, иначе сама не вспомню, зачем пыталась вернуть солнце».'
+];
+for(let i=0;i<STORY25_MEMORY.length;i++)STORY22_CHAPTERS[i].memory=STORY25_MEMORY[i];
+const story25MemoryPrev=story23MemoryShot;
+story23MemoryShot=function(b){
+ const old=story25MemoryPrev(b);if(!old.length)return old;
+ const z={...old[0],text:STORY25_MEMORY[b]||old[0].text,seconds:10,framing:'detail'};
+ const endings=[
+ 'Ливия. Я запишу имя. Оно не должно было остаться под дождём.',
+ 'Авель. Теперь твоё имя есть и в моей книге. Не только чужие имена, которые ты сохранял.',
+ 'Ирса. Помню, что ты пыталась спасти больных. Сава узнает почерк.',
+ 'Матео. У тебя не сорок три числа. У тебя сорок три человека. Пусть мы вспомним хотя бы одного.',
+ 'Руна. В летописи есть место не только для королей. Здесь будут и те, кому обещали лето.',
+ 'Гарран. Орен всё ещё ищет клеймо. Я отнесу ему твоё последнее письмо.',
+ 'Эрин. Красная точка осталась на карте. Пусть фонарь больше не горит над пустым мостом.',
+ 'Мира. Ты всё ещё ждёшь меня у колодца. Я должен узнать, почему.',
+ 'Нери. Если не осталось ничего, имени достаточно, чтобы начать вспоминать.',
+ 'Адела. В записях Альдара ты только принцесса. В моей книге ты девочка, которая любила рассвет.',
+ 'Агата. Тебе не пришлось звонить напрасно. Кто-то услышал дорогу.',
+ 'Лазарь. Сава говорила, что ты умел слушать. Теперь мы знаем твоё имя.',
+ 'Селена. Пять сорок семь. Я запомню и время, и человека, который пытался вернуть утро.'
+ ];
+ return [z,{...z,title:'',speaker:'Герой',text:endings[b],action:'prayer',cast:[S25A('hero','kneel',.50,.72,{prop:'book',row:5})],framing:'dialogue'}];
+};
+const STORY25_VILLAGE={
+1:[
+[0,'','За последними деревьями виднеются низкие крыши, дым из труб и огонь у колодца. Впервые с тех пор, как ты очнулся, кто-то смеётся.','wide'],
+[1,'Мира','Эй! Ты из леса? Подожди, не уходи. Я уже столько дней рисую одну и ту же дорогу, а никто с неё не возвращается.','dialogue'],
+[1,'Герой','Я очнулся среди деревьев. Не помню, как туда попал. У меня на руке странная метка.'],
+[1,'Мира','Тогда мы с тобой в одной компании. Я помню, как рисовать, но не помню, где научилась. Ладно. Садись к огню. Меня зовут Мира.'],
+[2,'Терен','Метка — незамкнутая клятва. Когда король остановил ночь, десять клятв сомкнулись вокруг Короны. Позже к ним приросли три обета спасателей.','medium'],
+[2,'Герой','В лесу я встретил человека, которого уже нельзя было спасти. Это одна из печатей?'],
+[2,'Терен','Да. Принеси остальные. Не знаю, останется ли у нас много времени. Но ты хотя бы можешь пройти за границу деревни.'],
+[3,'Мира','Вот чистая карта. Я отмечу, где ты был, а ты рассказывай, что видел. Если заблудишься, ищи огонёк у статуи. Мы будем ждать.']
+],
+2:[
+[0,'Герой','Терен, в книге мёртвых нашёл одно незачёркнутое имя. Мира. Я не знал, что сказать ей по дороге сюда.'],
+[1,'Терен','Покажи книгу. Имена в старых реестрах часто повторяются. Не нужно пугать девушку из-за совпадения. Оставь её у меня.'],
+[1,'Герой','Ты побледнел прежде, чем открыл страницу. Что ты знаешь?'],
+[1,'Терен','Я знаю слишком много людей, которых потерял. И очень мало того, как их вернуть. Дай мне время.'],
+[2,'Мира','Он сказал, что ты нашёл книгу. Честно, я хотела спросить, но… Иногда пытаюсь вспомнить, на какой улице росла. Не могу даже представить дом.'],
+[2,'Герой','Не обязательно помнить всё сразу. Ты же помнишь наш огонь и колодец. Начни с них.'],
+[2,'Мира','Хорошо. Тогда на этой карте первой будет именно эта деревня. И твоя дорога.']
+],
+3:[
+[0,'Сава','Я приготовила настой по записи Ирсы. Руки перестают дрожать, жар спадает. Но человек не вспоминает ни одной прежней жизни.'],
+[0,'Герой','Она проверяла его на себе. Её последний пациент остался ждать у берега.'],
+[0,'Сава','Я бы сделала то же самое. Вот только теперь понимаю, как трудно остановиться, если каждое новое лекарство обещает ещё немного надежды.'],
+[1,'Мира','Я сегодня долго держала карандаш и не могла вспомнить, в какую руку его брать. Смешно… Я боюсь не смерти, а того, что перестану узнавать тебя.'],
+[1,'Герой','Если забудешь, я представлюсь снова. Если нужно — каждый день.'],
+[1,'Мира','Тогда договорились. А ты, пожалуйста, не переставай приходить. Мне хочется, чтобы хоть одно обещание здесь сдержали.']
+],
+4:[
+[0,'Мира','Смотри, стрелка этого компаса направлена прямо на наш колодец. Я нашла старую карту в доме Терена. Переверни её.'],
+[2,'Герой','На месте деревни кресты. Это обозначение кладбища. Ни дорог, ни крыш.'],
+[1,'Терен','Карте много лет. Поселения поднимались рядом с могилами. Не делайте выводов, пока я не проверю летопись.'],
+[0,'Мира','Ты так говоришь каждый раз, когда мне становится страшно. Я не прошу красивого ответа, Терен. Я хочу настоящий.'],
+[1,'Терен','Я… не готов сказать больше. Простите.'],
+[0,'Мира','Завтра я опять выйду к колодцу. Компас пришёл сюда, значит, хотя бы сейчас у меня есть место, где я нужна.']
+],
+5:[
+[0,'Герой','На севере закрыли последнюю печь по приказу Альдара. Я слышал, как люди просили всего одну ночь у огня. Король знал про память.'],
+[1,'Терен','Я стоял рядом, когда он подписывал приказ. Пытался объяснить его себе: если люди уснут, их можно возвратить. Не сказал ни слова против.'],
+[0,'Герой','Почему? Ты же видел, что происходит.'],
+[1,'Терен','Потому что однажды король вернул человека, которого потерял я. Я тоже захотел поверить. Это не оправдание. Это причина, от которой мне стыдно.'],
+[0,'Герой','Тогда перестань защищать то, во что поверил. Помоги мне увидеть правду целиком.'],
+[1,'Терен','Обещаю. Когда соберёшь следующую печать, я расскажу то, что скрывал.']
+],
+6:[
+[0,'Герой','Орен. Гарран передал своё клеймо. Сказал, чтобы ты не забывал рукавицы.'],
+[1,'Орен','…Рукавицы? Старик даже теперь следит, чтобы я не обжёгся. Я ведь думал, он проклял меня за то, что я выбежал из кузницы.'],
+[1,'Орен','Я слышал последний удар за стеной и остановился. Мог вернуться. Не вернулся. Всё это время ковал подковы, будто этого хватит, чтобы исправить прошлое.'],
+[0,'Герой','Он хотел, чтобы ты жил. И знал, что ты сможешь сделать то, чего не смог он.'],
+[2,'Орен','Тогда слушай. Я сделаю ключ к Короне. Не стану ковать меч. Мне впервые хочется открыть дверь, а не защитить её железом.']
+],
+7:[
+[0,'','Окна в Эмберфорде начинают гаснуть. У колодца стало тихо; кто-то оставил недопитый чай на скамье и больше не вернулся.','wide'],
+[1,'Терен','Я обещал рассказать. Статуя не исцеляет людей. Она держит души тех, кто погиб восемнадцать лет назад, питаясь от Короны. Многие жители уже мертвы.'],
+[1,'Герой','Поэтому компас показывал на кладбище. И имя Миры было в книге… Терен, ты знал?'],
+[2,'Терен','Я знал про деревню, не про каждого. Я хотел, чтобы нам дали ещё одно утро. Даже когда понял, что утро никогда не придёт. Я обманул вас.'],
+[3,'Мира','Я помню, как рисовала новую карту. Как встречала тебя. Как боялась выходить за ворота… Неужели всё это не считается жизнью?'],
+[3,'Герой','Считается. Ты не обязана перестать быть человеком только потому, что когда-то погибла.'],
+[4,'Мира','Пожалуйста, не говори сейчас ничего ещё. Дай мне побыть одной. Потом, если смогу, я вернусь к колодцу.']
+],
+8:[
+[0,'Мира','Я помню. Последняя дорога была из горящей столицы. Дети шли за фонарём. Я вернулась за мальчиком и больше не вышла.'],
+[0,'Герой','Я видел это в кристалле. Хотел рассказать тебе раньше, но не знал как.'],
+[1,'Мира','Знаешь, я боялась не самого ответа. Боялась, что после него ты будешь смотреть на меня по-другому.'],
+[1,'Герой','Я всё ещё вижу человека, который встретил меня у дороги и дал карту.'],
+[2,'Мира','Тогда сохрани её. Здесь есть не только мосты. Я помечала тех, кого мы потеряли, красными точками. Если меня не станет, пусть хотя бы дорога останется.'],
+[3,'Орен','Ключ готов почти целиком. Есть способ отпустить души, сохранив их имена. Но без платы не обойтись — заклятие возьмёт твою память.'],
+[3,'Герой','Если я забуду всё, что было здесь, кто расскажет мне, зачем это сделал?'],
+[3,'Орен','Тот, кто найдёт твою летопись. Я обещаю оставить её там, где никто не сможет выбросить.']
+],
+9:[
+[0,'Терен','Я не скажу, что легко выбрать правильное. Но если восстановишь хотя бы шесть имён, закончишь три дела для жителей и сохранишь три свидетельства — мой рассказ, ключ Орена и карту Миры — появится третий путь.'],
+[0,'Герой','Значит, я могу освободить людей и сохранить их имена, но сам забуду наше путешествие?'],
+[0,'Терен','Да. Это не приказ. То, что я когда-то лишил людей выбора, не позволяет мне сделать это ещё раз.'],
+[1,'Мира','Послушай. Не выбирай из страха потерять меня. Мне страшно исчезать, но ещё страшнее быть рядом с тобой и однажды не узнавать, кто ты.'],
+[1,'Герой','Я не обещаю, что мне будет не больно. Обещаю, что не оставлю тебя в этой ночи ради себя.'],
+[2,'Орен','Проверь летопись перед дорогой к трону. Я не смогу пойти с тобой. Но если мир всё-таки увидит рассвет, я буду у горна. Приходи. Даже если не вспомнишь, кто я.']
+],
+11:[
+[0,'Герой','Агата осталась у колокола. На бирке было твоё имя. Она сказала, что ты шла первой и вернулась последней.'],
+[1,'Мира','Узел… Я сама так завязывала верёвку детям, чтобы в воде не потеряли друг друга. Почему помню узел, но не лицо Агаты?'],
+[1,'Герой','Потому что рука раньше головы вспоминает то, что умеет. Я видел, как она отпускала тебя. Она не хотела, чтобы ты вернулась.'],
+[1,'Мира','Я обещала ей. А теперь даже не могу вспомнить, сдержала ли обещание.'],
+[2,'Терен','Ты сдержала. На берегу остался список ушедших детей. Тебе не нужно снова переживать ту ночь, Мира. Мы можем помнить за тебя.']
+],
+12:[
+[0,'Сава','Этот почерк… Лазарь. Он велел писать имена пациентов вместо номеров. Учитель никогда не позволял мне отговариваться тем, что «их слишком много».'],
+[0,'Герой','Он отдал Короне своё имя. Даже забыв себя, первым делом пошёл к лекарствам.'],
+[0,'Сава','Мне хочется сказать, что поступила бы так же. Но, наверное, ему было очень страшно. Спасибо, что вернул мне возможность помнить его настоящим.'],
+[1,'Герой','В реестре печать Альдара. Он знал, что будут исчезать имена, и всё равно закрыл ворота.'],
+[1,'Терен','Тогда я уже знал о карантине. Каждый день говорил себе, что скоро король всё исправит. Теперь осталось только помочь тебе исправить то, чему я не воспротивился.'],
+[2,'Мира','Я вдруг вспомнила руки детей у ворот. Они держались за рукава, чтобы их не разлучили. Когда пойдёшь дальше, не забудь их.']
+],
+13:[
+[0,'Орен','Звёздное стекло отзывается на клеймо Гаррана. Теперь ясно, куда ушёл свет, когда остановились часы. Ключ сможет открыть саму клятву.'],
+[0,'Герой','Селена записала время. Пять сорок семь. Она боялась, что кто-нибудь решит, будто рассвет никогда не существовал.'],
+[1,'Терен','Она оставила свидетельство того, что мы пытались скрыть. После этой ночи многие семьи пошли по мостам в небо. За мостами и лежит столица.'],
+[2,'Мира','Я всё время рисую солнце одинаковым кружком, хотя не помню настоящего. Когда оно вернётся, расскажешь, какого оно цвета?'],
+[2,'Герой','Мы посмотрим. Если получится — вместе.'],
+[2,'Мира','Только не обещай невозможного. Обещай, что не оставишь людей в этой ночи. Мне этого хватит.']
+]};
+const story25VillagePrev=story22VillageShots;
+story22VillageShots=function(b){
+ const old=story25VillagePrev(b),a=STORY25_VILLAGE[b];if(!a||!old.length)return old;
+ const focus={Мира:'cartographer12',Терен:'chronicler12',Орен:'artificer12',Сава:'alchemist'};
+ return story25Sequence(old,a).map(z=>focus[z.speaker]?{...z,focus:story22NpcFocus(focus[z.speaker])}:z);
+};
+const STORY25_NPC_LINES={
+cartographer12:[
+ 'Я оставила на карте место для дороги, которой ещё не знаю. Если найдёшь её, расскажи, как выглядит лес за последним поворотом.',
+ 'Я сегодня впервые нарисовала дорогу, которая не заканчивается у наших ворот. Это ты её принёс. Когда вернёшься, покажешь, что там дальше?',
+ 'Терен сказал, что имя из книги могло принадлежать другой Мире. Я стараюсь верить ему, но теперь боюсь открывать старые записи.',
+ 'Вчера я дважды спрашивала Саву, где мой карандаш, хотя держала его в пальцах. Если однажды забуду тебя, просто назови себя снова.',
+ 'Этот компас указывает на колодец. Старые карты говорят совсем другое. Мне не хочется, чтобы моя новая карта оказалась ложью.',
+ 'Я пыталась нарисовать настоящее солнце, но не помню даже его цвета. У тебя когда-нибудь получится показать мне рассвет?',
+ 'Орен обещал открыть замок Короны. Я сделала копию карты, чтобы ты не боялся потерять её. Одна всегда будет ждать у меня.',
+ 'Я не знаю, была ли когда-то живой. Но я знаю, что боялась за детей и радовалась, когда ты возвращался. Не отнимай у меня этого.',
+ 'Если не вернусь к колодцу, оставь карту у себя. На ней есть всё, что я смогла сохранить: дома, дороги и красные точки тех, кого мы потеряли.',
+ 'Я очень хочу увидеть утро. Даже если не смогу остаться после него. Не выбирай за меня из страха сделать мне больно.',
+ 'Под стеклом лежит карта, которую рисовали до первого рассвета. На краешке рукой написано: «Мира».'
+],
+chronicler12:[
+ 'В нашей летописи есть целые пустые страницы. Мне следует вписать то, что случилось, а я всё ещё откладываю перо.',
+ 'Печати удерживают Корону и нашу деревню. Запиши имена тех, кого встречаешь. Важнее их не бывает ни одно королевское повеление.',
+ 'Позволь сохранить книгу из склепов. Я боюсь не того, что ты прочтёшь, а того, что сам вспомню, когда открою её.',
+ 'Безмолвие отняло жизни. Корона вернула дыхание и забрала то, что делает дыхание жизнью. Я пока не знаю, как объяснить это другим.',
+ 'Старая карта не лжёт, но я слишком долго делал вид, что она ничего не означает. Мне пора рассказать то, что скрываю.',
+ 'Я видел, как Альдар подписывал приказ о замораживании. Тогда я не воспротивился. Пожалуйста, не повторяй моё молчание.',
+ 'Орену нужен последний металл. Моя работа — записывать, а не исправлять замки. Хоть в этот раз я не буду мешать человеку, который знает больше.',
+ 'Многие души остаются благодаря статуе. Я боялся отпустить их и потому обманывал даже себя. В летописи должно быть место и моему признанию.',
+ 'Имена нельзя отдавать Бездне. Собирай не только печати, но и истории тех, у кого не осталось другого свидетеля.',
+ 'У тебя есть возможность не повторить наш выбор. Попроси ключ Орена, карту Миры и прими моё свидетельство. Тогда истина сможет остаться после нас.',
+ 'Летопись открыта у статуи. Не ищи на этих страницах невиновных королей. Найди людей, которые жили.'
+],
+artificer12:[
+ 'Когда впервые взял в руки молот, не знал, что из железа можно сделать обещание. Теперь знаю: из него нельзя сделать второй шанс.',
+ 'Подлатай доспехи. Я привык чинить вещи, пока люди говорят. Если хочется рассказать, что видел в лесу, я послушаю.',
+ 'В книге имена пропадают. На стали остаётся клеймо того, кто её ковал. Смешно: железо иногда помнит лучше людей.',
+ 'Сава работает по ночам. Ей не хватает масла для лампы. Я выковал новый держатель, но она всё равно ставит старую чашку рядом.',
+ 'Я встречал такой караван. Его колокольчики звенели до горизонта. Мастер говорил, что по этому звуку хороший кузнец узнает, кто едет домой.',
+ 'Слишком много людей платили за королевские приказы. Я не хочу делать ещё один замок, где двери открываются только снаружи.',
+ 'Я сбежал из горна. Гарран остался, чтобы исправить нашу ошибку. Его клеймо я хранил бы под подушкой, если бы знал, что оно уцелело.',
+ 'Ключ почти готов. Мне страшно проверять его, потому что теперь от работы зависит не только я. Не дай мне снова спрятаться за молотом.',
+ 'Ключ размыкания сделан. Ты спросил, что будет после — не знаю. Я могу только обещать, что он откроется, когда ты повернёшь его.',
+ 'Возьми ключ, когда пойдёшь к трону. Я не хочу, чтобы кому-нибудь ещё пришлось жить внутри двери, которую сделал кузнец.',
+ 'Горн нужен живым. Пора ковать плуги, а не цепи. Когда кто-то придёт учиться, я расскажу ему про мастера Гаррана.'
+],
+alchemist:[
+ 'Не трогай склянки с зелёной пробкой. Я подписала их, чтобы точно не перепутать. Возможно, на этой неделе это самое важное.',
+ 'Я могу залечить рану, но не обещаю вернуть забытое. Если у тебя что-то болит, не скрывай: мне нужно видеть, что именно лечить.',
+ 'У некоторых жителей не нахожу пульса. Они всё равно здороваются утром и спрашивают, как я спала. Не знаю, что из этого считать болезнью.',
+ 'Ирса нашла настой против смерти. У меня на столе её записи, и я не решаюсь прочесть последние строки второй раз.',
+ 'Караван вёз лекарства. Возможно, кто-то до сих пор ждёт их у двери. Не бросай старые письма, когда найдёшь.',
+ 'Лёд сохраняет тело. Но когда ребёнок больше не узнаёт мать, его нельзя вернуть холодом. Как бы ни хотелось верить в простое средство.',
+ 'Я приготовлю настой от дыма. Горн ждать не будет. Орен опять не надел рукавицы — скажи ему, что я устала готовить мазь.',
+ 'Некоторые пациенты больше не приходят. Я оставляю им лампы у коек. Сложно погасить огонь, даже зная, что никто не вернётся.',
+ 'Теперь записываю всё, что пациенты помнят о себе, пока ещё можно: любимую еду, дом, чьё лицо они ищут. Не только имена.',
+ 'Будь осторожен. Бездна показывает то, чего мы хотим больше всего. Она не спрашивает, что человеку действительно полезно.',
+ 'Наконец можно лечить живых. На столе оставлю дневники Ирсы и Лазаря. Никому не позволю сжечь их записи.'
+],
+huntress12:[
+ 'Смотри под ноги: у края леса тропа расходится возле чёрного камня. Если увидишь чей-то фонарь, крикни, прежде чем подойдёшь.',
+ 'Я выведу любого, кого встречу у края леса. Не жди меня, если задержусь. Оставь огонь на крыльце, я найду дорогу.',
+ 'В склепах даже эхо не знает, кого зовёт. Если слышишь знакомый голос, сначала проверь следы возле двери.',
+ 'Не задерживайся в трясине. Помогай тем, кто ещё может ходить. Не пытайся вынести всех один — не оставляй и себя.',
+ 'Следы каравана обрываются и снова начинаются. Я отмечу их на дереве, чтобы очередной путник не прошёл по кругу.',
+ 'Северные огни погасли, но в дозорной башне ещё есть масло. Зажги хотя бы один фонарь, кому-нибудь он понадобится.',
+ 'Когда я пришла обратно, на площади стало тише. Я всё равно выйду завтра: ещё кто-нибудь может искать путь в лесу.',
+ 'Те, кого я вывожу из леса, не все остаются после рассвета. Всё равно ищу их. Никто не должен уходить в одиночестве.',
+ 'Даже в Бездне ищи тех, кто ещё держит фонарь. Не верь словам без следов. Но живого человека не бросай.',
+ 'Закрой за собой ворота столицы. Когда рассветёт, я провожу детей до поля, а не к очередному убежищу.',
+ 'Поле уже зелёное. Я чуть не забыла, что трава пахнет после дождя. Теперь маленьких путников буду учить ходить не из страха.'
+],
+warden:[
+ 'Здесь можно передохнуть. У колодца есть вода, у горна — хлеб. Не спрашиваю, откуда ты: сначала нужно дать человеку отогреться.',
+ 'В Эмберфорде стены старые, но дверь пока открыта. Если вернёшься поздно, постучи дважды. Я оставлю лампу у ворот.',
+ 'Починили колодец. Люди стали выходить к площади. Даже дети снова шумят, только не всегда вспоминают, где их родители.',
+ 'Сава просит чистую воду. Мы принесём ей из колодца. Не станем ждать, пока в деревню придёт лекарство само.',
+ 'На твоей карте нет нашего дома? Мы всё равно здесь. Строили крыльцо и ставили лавочки не ради отметки в книге.',
+ 'Запираем ставни ночью. Кто-то слышит голоса за воротами. Я не могу отвечать за всех, но обещаю дежурить сам.',
+ 'Горн согрел площадь. Дети играют у деревьев. Если ты устал, сядь рядом с ними: у дороги есть смысл и кроме боя.',
+ 'Окна гаснут одно за другим. Я по привычке зажигаю лампы там, где никто не отзывается. Попроси Терена объяснить, что происходит.',
+ 'У статуи оставили огонь. Пусть знают дорогу те, кто ушёл. Если никто не вернётся, всё равно не погасим его сразу.',
+ 'Ты дошёл далеко. Теперь я не могу приказать тебе, что выбрать. Разве что попросить помнить людей, которые здесь ждали.',
+ 'Деревня будет жить, пока кто-нибудь помнит её имя. Сегодня мы откроем ворота. Впервые не нужно смотреть, который час.'
+],
+smith:['Я не стану ковать из железа обещание бессмертия. Но если доспех спасёт тебе жизнь хотя бы раз, его стоило сделать.'],
+trader:['У меня не осталось старой дороги к торговому двору. Всё равно держу лавку открытой: люди иногда приходят за хлебом, а уходят с надеждой.'],
+healer:['Если пришёл только за зельем, бери. Если тебя мучают забытые лица, сядь. Иногда проще вспомнить человека, когда другой просто слушает.'],
+inn:['Сядь ближе к огню. Не обязательно рассказывать, что случилось на дороге. Я оставлю чашку на столе, пока ты решишь, хочется ли говорить.']
+};
+for(const [k,lines] of Object.entries(STORY25_NPC_LINES))if(STORY22_NPCS[k])STORY22_NPCS[k].lines=lines;
+STORY22_NPCS.cartographer12.trustText='Возьми карту. Я складывала её по твоей дороге и отмечала имена тех, кто ждал возвращения. Если забудешь меня, пусть хотя бы это останется.';
+STORY22_NPCS.artificer12.trustText='Возьми этот ключ. Его выковал я, а создал тот, кто остался у горна. Когда повернёшь его, вспомни Гаррана.';
+STORY22_NPCS.chronicler12.trustText='Сохрани моё свидетельство. Запиши мою вину вместе с их именами. Никто не должен повторить ошибку, которую я скрывал.';
+Object.assign(STORY23_EXTRA_NPC[10],{
+ cartographer12:'Узел на бирке… Я завязывала такой детям, чтобы в воде не потеряли друг друга. Помню пальцы, но не лицо Агаты. Ты расскажешь, что она говорила?',
+ chronicler12:'Агата осталась у колокола. Я видел список детей, которых она успела вывести. Думал, что её жертву можно забыть вместе с прошлым. Теперь вижу, как ошибся.',
+ huntress12:'Если лодка уже ушла, всё равно оставь огонь. Человеку, который последним идёт к воде, он нужнее всех.'
+});
+Object.assign(STORY23_EXTRA_NPC[11],{
+ alchemist:'Лазарь учил меня варить настои и слушать больных. Его имени нет в реестре! Я запишу каждого пациента, которому обещала помощь.',
+ chronicler12:'Ты нашёл подпись Альдара. Я слышал приказ о карантине. Мы называли жертву необходимой, пока она касалась чужих. Стыдно даже теперь произносить это.',
+ cartographer12:'Иногда вижу пустую палату. Там маленькие ботинки у кроватей. Помоги мне не забыть, что эти вещи принадлежали детям, а не номерам.'
+});
+Object.assign(STORY23_EXTRA_NPC[12],{
+ artificer12:'Стекло отзывается на клеймо Гаррана. Ключ уже близок к завершению. Учитель, если слышишь меня, на этот раз я сделаю как надо.',
+ chronicler12:'Они похитили сам рассвет. Так много лет люди смотрели на часы и думали, что это их вина. Пусть хотя бы последнее поколение узнает правду.',
+ cartographer12:'Я помню обещанный рассвет, но не его цвет. Если всё закончится, расскажи мне, как выглядит утреннее небо. Только не оставляй ради меня ночь.'
+});
+const story25PhaseLinePrev=story22PhaseLine;
+story22PhaseLine=function(k){
+ const e=story22Ending();
+ if(e==='cycle'){
+  if(k==='cartographer12')return 'Прости… Твои шаги кажутся знакомыми. Я уже рисовала тебе эту дорогу? На карте есть подпись, но не знаю, чья она.';
+  if(k==='chronicler12')return 'Начинаю летопись заново. Почерк кажется моим, но имён на прежних страницах не понимаю. Почему в окнах снова так темно?';
+  if(k==='artificer12')return 'В горне лежит ключ. Не помню, зачем его сделал, но не выбрасываю. Может быть, завтра вспомню.';
+  return 'Лампы снова горят. День вроде ничем не отличается от вчерашнего. Только почему никто не знает, какой сегодня день?';
+ }
+ return story25PhaseLinePrev(k);
+};
+// Optional quest branches keep reward/puzzle/order mechanics; expand the
+// instructions and consequences into a personal story, not a generic task.
+const STORY25_QUEST=[
+ ['У старого дуба лесник спрятал письмо о детях, которых вывел из леса. Три части разнесло по святилищу. Я хочу узнать их имена прежде, чем мы решим, как помнить их семьям. Собери лоскут, печать и обрывок карты.','Теперь мы знаем правду о тех, кто не вернулся. Семьи могут получить письмо — пусть сами решат, что делать с памятью. Или оставить его у дуба, который столько лет хранил эти имена.'],
+ ['Авель учил, что человека нельзя похоронить без имени. Последняя надпись исчезает. У каменной печати восстанови старый обряд: кость — имя, камень — клятва, свеча — память.','Последнее имя снова слышно. Вернуть его на надгробие, чтобы к нему приходили, или прочесть вслух у входа — пусть слышат и те, у кого уже нет камней?'],
+ ['Ночью двое жителей снова не узнали родные лица. Я не хочу повторить ошибку Ирсы. Принеси синий тростник, лечебный мох и чистую воду у колодца травницы.','У меня хватит сбора либо на лекарство для тех, кому плохо сейчас, либо на образец для изучения настоев в будущем. Не стану решать за тебя, что важнее.'],
+ ['Сторож каравана оставил сумку с компасом. Его семья ждёт вестей, а башенка всё ещё может указать маршрут путникам. Найди сумку и донеси до башни у каменных врат.','Компас хранит последнюю дорогу. Сторож сможет открыть безопасный путь новым путешественникам, а семья получит единственную оставшуюся вещь владельца. Кто должен получить её первым?'],
+ ['На севере погас фонарь. Если рядом окажется человек в снегу, он не увидит дороги. Удержись в круге маяка семь секунд: кристалл ещё тёплый, огонь можно вернуть.','Маяк снова горит. Его свет может быть заметен всем издалека или чётко вести через безопасную тропу. Теперь хотя бы кто-то увидит путь домой.'],
+ ['Гарран говорил: сначала жар, потом воздух, и только потом закалка. Колесо старой кузницы запомнило этот порядок. Запусти горн, не повреди то, что мастер успел сохранить.','Образец сплава нужен и тем, кто чинит дома, и тем, кто защищает деревню. Отдашь мастерам — у них будет работа; стражникам — у людей будет крепкая защита.'],
+ ['На небе остались два сигнальных поста. Эрин держал мостик не ради приказа, а ради людей. Зажги западный и восточный огни у алтаря высоты.','Два огонька снова отвечают друг другу. Можно позвать дозорных, чтобы они восстановили мост, или странников, которые давно ищут дорогу обратно.'],
+ ['Кристаллы умеют хранить не только отражения, но и мелодии. Хранитель оставил три звука: высокий, низкий, затем средний. Настрой резонатор, пока зал ещё помнит песню.','Пещера снова поёт. Можно оставить ей эту мелодию или записать её в летописи, чтобы услышали даже те, кому никогда сюда не вернуться.'],
+ ['Один человек в Бездне потерял фонарь и прячется. Не отвечай голосам, которые зовут тебя из темноты. Найди его настоящий фонарь и доставь до укрытия.','Путник спасён, но боится, что вместе с именем Бездна сможет найти его снова. Уважить просьбу и хранить тайну или записать саму историю без имени?'],
+ ['Старый маршал оставил печать. Его клятва шла не к королю, а от народа: народ, правда, и только потом корона. Раскрой печать в зале регалий.','Печать открылась, и слова маршала снова читаются. Передать клятву людям, которым она принадлежала, или оставить у трона памятником той ошибке, чтобы её не повторили?']
+];
+for(let i=0;i<STORY25_QUEST.length;i++)if(Q21[i]){Q21[i].intro=STORY25_QUEST[i][0];Q21[i].finish=STORY25_QUEST[i][1]}
+const STORY25_END_BEATS={
+dawn:[
+[0,'Герой','Если разобью Корону, Мира уйдёт. Орен, Терен… Многие из тех, кто ждал меня, больше не проснутся. Я не могу назвать это победой.','dialogue'],
+[0,'Герой','Но никто не должен жить только потому, что я боюсь остаться без него. Вы слишком долго ждали возможности уйти.','dialogue'],
+[1,'','Ключ входит в последнюю клятву. Белый свет дрожит, словно сердце, и исчезает. Металл Короны рассыпается на ладони.','detail'],
+[2,'','На площади стрелка часов делает первый шаг. На крыше пустого дома блестит тонкая полоска света. Впервые колокол звенит не по мёртвым.','wide'],
+[3,'Герой','Мира? Я вернулся. Ты же помнишь наш уговор? Смотри, небо уже меняется.','medium'],
+[4,'Мира','Я помню. Оказывается, рассвет не всегда жёлтый. Сначала такой серый, что его можно перепутать с ночью. Потом становится теплее.','dialogue'],
+[4,'Мира','Я хотела увидеть его ещё раз. Думала, что придётся вспоминать, как он выглядит. А теперь понимаю: не надо. Он просто есть.'],
+[5,'Герой','Не уходи… Пока ещё не совсем светло. Давай посидим одну минутку.'],
+[5,'Мира','Хорошо. Смотри на крыши. Когда я спрашивала, какого цвета солнце, мне хотелось, чтобы ты увидел его. Не только ради меня.'],
+[5,'Герой','Я запомню. И карту сохраню. И то, как ты смеялась, когда я в первый раз заблудился.'],
+[6,'Мира','Ты больше не заблудишься. А если вдруг… Представляй красную точку у колодца. Спасибо, что вернулся.','dialogue',{action:'mira'}],
+[6,'','Мира закрывает глаза, словно наконец может уснуть. На скамье остаётся сложенная карта. Над деревней поднимается солнце.','medium',{action:'departure'}],
+[7,'Летопись','Герой долго сидит на пустой скамье. Потом складывает карту, берёт её с собой и выходит на дорогу, которая впервые ведёт к настоящему утру.','wide']
+],
+cycle:[
+[0,'Герой','Нет. Если она уйдёт, я уже никогда не услышу её шагов. Дайте мне ещё немного времени. Я найду способ, которого Альдар не нашёл.','dialogue'],
+[0,'Герой','Я знаю, что обещал не повторять его выбор. Но теперь, когда слышу их голоса… Не могу.','dialogue'],
+[1,'','Корона сомкнулась над меткой. В часах дрогнула стрелка и вернулась на прежнее место. Белый огонь поглотил первые лучи.','wide'],
+[2,'Орен','Кто оставил у меня этот ключ? Странно. Вся рукоять исписана моим клеймом, а я не помню даже, как расплавил металл.','medium'],
+[3,'Мира','Прости, ты кого-то ищешь? Я картограф. Если найдёшь дорогу назад, могу нарисовать её. Ты уже был здесь?','dialogue'],
+[3,'Герой','Мира… Ты обещала ждать у колодца. Мы говорили о рассвете.'],
+[3,'Мира','Не помню. Мне кажется, я рисовала это место сто раз. Прости, если обещала что-то и забыла. Познакомимся заново?'],
+[4,'Новый король','Ещё немного. Ещё одна ночь. Я только должен найти способ…','dialogue'],
+[4,'Новый король','Почему же так трудно вспомнить, как она смеялась? Я ведь хотел сделать это ради неё.'],
+[5,'Летопись','В Эмберфорде вновь зажигают фонари. На карте Миры появляется новая дорога, и никто не знает, что её уже рисовали.','wide']
+],
+chronicle:[
+[0,'Герой','Я собрал их имена. Не стану отдавать их Короне. Если ей нужна плата, пусть забирает то, что помню я.','dialogue'],
+[1,'Бездна','Не просто даты и дороги. Ты забудешь каждый голос, который привёл тебя сюда. Девушка у колодца станет чужой подписью. Кузнец — незнакомцем. Ты даже не вспомнишь, почему оставил имена.'],
+[1,'Герой','Тогда пусть они сами расскажут тем, кто придёт после. Не нужно, чтобы их удерживал я.'],
+[2,'Мира','Ты опять делаешь вид, что всё очень просто. Знаешь, мне страшно, что ты перестанешь помнить нашу первую встречу.','dialogue'],
+[2,'Герой','А мне страшно, что больше не узнаю тебя. Я знаю, для чего пришёл, но это не значит, что я перестал бояться.'],
+[3,'Мира','Тогда запиши последнее, что хочешь сохранить. Хотя бы одну фразу. Не для Короны — для себя.'],
+[3,'Герой','«Мира сказала, что у каждой дороги должен быть выход». Ты ведь говорила об этом у колодца?'],
+[3,'Мира','Нет. Но теперь сказала. Иди, пока ещё помнишь, почему.'],
+[4,'Мира','Я наконец-то отправлюсь домой. Если когда-нибудь найдёшь мою карту, не пытайся вспомнить меня до боли. Просто иди по ней дальше.','dialogue',{action:'mira',cast:[S25A('hero','kneel',.43,.72,{row:6}),S25A('mira','idle',.61,.71,{row:7,prop:'map'})]}],
+[4,'','Она складывает карту и уходит по дороге. С каждым шагом её образ становится менее различим, но имя в книге остаётся.','medium',{action:'departure',cast:[S25A('hero','kneel',.43,.72,{row:6}),S25A('mira','walk',.61,.71,{from:[.61,.71],to:[.76,.66],prop:'map',fade:true})]}],
+[5,'','Ключ размыкает последнюю клятву. Корона превращается в пепел. На оставшихся страницах проступают имена тех, кого пытались забыть.','detail'],
+[6,'Летопись','Спустя годы на площади Эмберфорда растёт дерево. Орен оставил у статуи книгу, а под стеклом — карту с красными точками. Странник останавливается возле неё, сам не зная зачем.','wide'],
+[7,'Ребёнок','Смотри, здесь дорога через лес. Кто нарисовал эту карту? Ты ведь был там?','dialogue'],
+[8,'Герой','Не знаю. Кажется, я когда-то хотел вспомнить, куда она ведёт. А здесь, внизу, видишь подпись? Мира.'],
+[8,'Ребёнок','Можно я возьму листок и перерисую её? Мама обещала показать мне море.'],
+[8,'Герой','Конечно. Только не забудь подписать имя на своей карте.'],
+[9,'','У колодца на новой карте появилась ещё одна дорога. В авторской строке осталась подпись: Мира. Странник идёт дальше, навстречу свету.','wide']
+]};
+const story25EndsPrev=story22EndingShots;
+story22EndingShots=function(key){
+ const old=story25EndsPrev(key),a=STORY25_END_BEATS[key];
+ if(!a)return old;
+ const seq=story25Sequence(old,a);
+ // Only a final narrated departure actually fades Mira; all replies should
+ // show her alive and present, with their posture maintained between beats.
+ if(key==='dawn')for(const z of seq){
+  if(z.speaker==='Мира'&&z.action==='departure')z.action='mira';
+  if(z.action==='departure'&&z.speaker){z.action='mira';if(z.cast)z.cast=story25HoldCast(z.cast);}
+ }
+ return seq;
+};
+Object.assign(STORY22_ENDS.dawn,{body:'Разбить Корону и вернуть рассвет. Мёртвые получат покой. Те, кто ждал героя в деревне, могут исчезнуть вместе с проклятием.',summary:'Над Эмберфордом наступило первое утро за восемнадцать лет. Мира ушла, оставив карту и обещание никогда не держать другого человека из страха его потерять.'});
+Object.assign(STORY22_ENDS.cycle,{body:'Надеть Корону и сохранить тех, кто ждёт тебя. Принять их проклятие, не позволяя ночи закончиться. Их имена и лица продолжат исчезать.',summary:'Корона вновь обрела хозяина. У колодца Мира рисует дорогу, которой не помнит. Эмберфорд снова живёт в ночи, ожидая утра, которого нет.'});
+Object.assign(STORY22_ENDS.chronicle,{body:'Разомкнуть Корону, сохранив имена жителей. Отдать Бездне собственную память о путешествии и позволить тем, кого полюбил, обрести покой.',summary:'Имена спасены. Мёртвые обрели покой. Герой не помнит путешествия, но однажды находит карту с подписью Миры и помогает ребёнку продолжить её дорогу.'});
+// Class-aware first-person narration: only the hero's own words change.
+// Other speakers retain their authored dialogue/identity.
+function story25Gender(shot){
+ if(P?.cl!==1||shot.speaker!=='Герой')return shot;
+ let t=shot.text;
+ const pairs=[['я очнулся','я очнулась'],['Я очнулся','Я очнулась'],['я пришёл','я пришла'],['Я пришёл','Я пришла'],['Я нашёл','Я нашла'],['я нашёл','я нашла'],['я слышал','я слышала'],['Я слышал','Я слышала'],['Я увидел','Я увидела'],['я увидел','я увидела'],['Я видел','Я видела'],['я видел','я видела'],['Я вернулся','Я вернулась'],['я вернулся','я вернулась'],['Я думал','Я думала'],['я думал','я думала'],['Я хотел','Я хотела'],['я хотел','я хотела'],['Я собрал','Я собрала'],['я собрал','я собрала'],['Я не знал','Я не знала'],['я не знал','я не знала'],['я заблудился','я заблудилась'],['Я заблудился','Я заблудилась'],['я был','я была'],['Я был','Я была'],['я должен','я должна'],['Я должен','Я должна'],['я обещал','я обещала'],['Я обещал','Я обещала'],['я сам','я сама'],['Я сам','Я сама'],['сам не','сама не'],['сам забуду','сама забуду'],['не узнал','не узнала'],['я не смог','я не смогла'],['Я не смог','Я не смогла']];
+ for(const [a,b] of pairs)t=t.replaceAll(a,b);
+ return {...shot,text:t};
+}
+const story25WrapGender=(f)=>function(...args){return f(...args).map(story25Gender)};
+story22Prologue=story25WrapGender(story22Prologue);
+story22ChapterOpen=story25WrapGender(story22ChapterOpen);
+story22BossIntro=story25WrapGender(story22BossIntro);
+story22BossOutro=story25WrapGender(story22BossOutro);
+story23Interlude=story25WrapGender(story23Interlude);
+story23MemoryShot=story25WrapGender(story23MemoryShot);
+story22VillageShots=story25WrapGender(story22VillageShots);
+story22EndingShots=story25WrapGender(story22EndingShots);
+
+// XXV — native organic boss motion. Pixel silhouettes are repainted, not
+// interpolated or rotated as bitmaps. Gameplay timing/positions remain read-only.
+// Place AFTER boss24.js; the original dead-frame dispatch is explicitly kept.
+const B25MOTION_CACHE=new Map(), B25DeadFrame=boss19Frame, B25PainterOld=b19painter;
+const B25W=[{mass:1.35,pace:.83,breath:.66},{mass:.92,pace:1.14,breath:.65},{mass:1.45,pace:.78,breath:1.20},
+ {mass:1.10,pace:.89,breath:.90},{mass:.94,pace:.75,breath:.84},{mass:1.6,pace:.74,breath:.60},
+ {mass:.82,pace:1.0,breath:1.30},{mass:1.25,pace:.91,breath:.75},{mass:.78,pace:.9,breath:1.52},
+ {mass:1.18,pace:1.03,breath:.71},{mass:1.10,pace:.85,breath:.76},{mass:.90,pace:1.20,breath:.65},
+ {mass:.8,pace:.89,breath:1.1}];
+const b25mx=(a,b,t)=>a+(b-a)*t,b25ease=z=>{z=b19cut(z);return z*z*(3-2*z)},b25cycle=z=>((z%1)+1)%1;
+function b25PoseState(id,po,v){
+ const k=B25W[id]||B25W[0],mass=k.mass,st={id:po,v,stage:'idle',step:0,bob:0,lean:0,wind:0,hit:0,rest:0,breath:0,death:-1,progress:0,phase:0,fluid25:true,bossId:id};
+ let u;
+ if(po<4){u=po/4;const a=u*2*Math.PI;st.progress=u;st.phase=a;st.breath=(.5-.5*Math.cos(a))*k.breath*1.6;
+  st.bob=-.67*st.breath/mass;st.lean=.6*Math.sin(a)/(mass+.25);return st;}
+ if(po<10){u=(po-4)/6;const a=u*2*Math.PI;
+  st.stage='walk';st.progress=u;st.phase=a;st.step=Math.sin(a)*4.65;
+  // Weight transfers between planted roots/feet. The torso arrives a little
+  // later than the stride, with a second smaller rise at the opposite foot.
+  st.lean=Math.sin(a-.33)*1.25/mass;
+  st.bob=-(.55-.55*Math.cos(a*2-.25))*(1.15/mass);
+  st.breath=.55+.35*Math.sin(a+.4);return st;}
+ if(po<14){u=b19cut((po-10)/4);let ease=b25ease(u/.79),drive=b25ease((u-.79)/.21);
+  st.stage='wind';st.progress=u;st.wind=ease*(1-drive);st.hit=drive;
+  // Gather weight over the rear leg first. The last fifth of the tell
+  // releases the arc so the exact first active frame equals contact pose:
+  // b17Fire applies damage at that boundary, never after the animation.
+  st.lean=b25mx(-3.1*ease*mass*.83,(v===2?5:3.1),drive);st.bob=b25mx(-1.85*ease+.60*Math.sin(u*Math.PI),2.4,drive);st.step=-1.8*ease*(1-drive)+2.4*drive;st.breath=.45+ease*.5;return st;}
+ if(po<19){u=b19cut((po-14)/5);let release=b25ease(u);
+  st.stage='act';st.progress=u;st.wind=0;st.hit=1-.66*release;
+  st.rest=release*.50;st.lean=(v===2?5:3.1)*(1-.67*release);st.bob=2.4*(1-.34*release);st.step=2.4*(1-release*.6);st.breath=.95-.40*release;return st;}
+ if(po<23){u=b19cut((po-19)/4);let a=1-b25ease(u);
+  st.stage='rec';st.progress=u;st.hit=.34*a;st.rest=.50*a;st.lean=(v===2?5:3.1)*.33*a;st.bob=1.58*a;st.step=.96*a;st.breath=.55*a;return st;}
+ if(po<26){u=b19cut((po-23)/3);let e=Math.sin(u*Math.PI)*.74;
+  st.stage='phase';st.progress=u;st.wind=e;st.bob=-e*1.9;st.lean=-e*.5;st.breath=.9+e;return st;}
+ u=b19cut((po-26)/3);let stun=1-b25ease(u);
+ st.stage='flinch';st.progress=u;st.lean=-2.7*stun;st.bob=1.4*stun;st.rest=.65*stun;st.breath=.35*stun;return st;
+}
+// A limb is a single tapered contour; elbow is a fold, never a ball/socket
+// stuck between two cylinders. The shoulder and actual weapon hand are
+// invariant constraints; only the intermediate bend is softened.
+b19painter=function(ct,c){
+ const p=B25PainterOld(ct,c);
+ p.limb=function(a,b,d,w1,w2,base='m',shade='s',lit='l'){
+  const dx=d[0]-a[0],dy=d[1]-a[1],dist=Math.hypot(dx,dy);
+  if(dist<2.1)return p.sphere(a[0],a[1],Math.max(2,w1*.45),Math.max(2,w1*.43),base,lit,shade,lit);
+  let u=[dx/dist,dy/dist],n=[u[1],-u[0]],v=[b[0]-a[0],b[1]-a[1]],
+  proj=v[0]*u[0]+v[1]*u[1],bend=v[0]*n[0]+v[1]*n[1];
+  // Pull impossible over-folds toward a real joint but retain the direction
+  // of the author's shoulder-elbow-wrist gesture and its full hand reach.
+  const along=b19cut(proj/dist,.31,.69),off=b19cut(bend,-Math.min(dist*.42,w1*1.25),Math.min(dist*.42,w1*1.25))*.78;
+  const e=[a[0]+dx*along+n[0]*off,a[1]+dy*along+n[1]*off];
+  let d1=[e[0]-a[0],e[1]-a[1]],l1=Math.hypot(...d1)||1,d2=[d[0]-e[0],d[1]-e[1]],l2=Math.hypot(...d2)||1;
+  let n1=[d1[1]/l1,-d1[0]/l1],n2=[d2[1]/l2,-d2[0]/l2],ne=[n1[0]+n2[0],n1[1]+n2[1]],le=Math.hypot(...ne)||1;ne=[ne[0]/le,ne[1]/le];
+  const aW=Math.max(2,w1*.49),eW=Math.max(1.7,(w1*.29+w2*.19)),dW=Math.max(1.25,w2*.37),
+  mk=(q,k,w)=>[q[0]+k[0]*w,q[1]+k[1]*w],
+  shoulder=a,fore=[b25mx(e[0],d[0],.48),b25mx(e[1],d[1],.48)];
+  let contour=[mk(shoulder,n1,aW),mk(e,ne,eW),mk(fore,n2,dW+1),mk(d,n2,dW),mk(d,n2,-dW),mk(fore,n2,-dW-1),mk(e,ne,-eW),mk(shoulder,n1,-aW)];
+  p.outline(shade,contour);
+  p.Y(base,[mk(a,n1,aW*.62),mk(e,ne,eW*.65),mk(fore,n2,dW*.6),mk(d,n2,dW*.57),mk(d,n2,-dW*.5),mk(fore,n2,-dW*.65),mk(e,ne,-eW*.54),mk(a,n1,-aW*.60)]);
+  // One continuous lit edge follows the bend, with a subtle material crease.
+  const A=mk(a,n1,-aW*.58),E=mk(e,ne,-eW*.62),D=mk(d,n2,-dW*.55);
+  p.L(lit,...A,...E,1);p.L(lit,...E,...D,1);
+  if(w1>=8&&Math.abs(off)>1.3){let lo=mk(e,ne,eW*.58),hi=mk(e,ne,-eW*.05);p.L(shade,...lo,...hi);}
+ };
+ return p;
+};
+// Articulated weapon hands follow a continuous weighted arc. The hand
+// endpoint is shared by the weapon, glove and tapered limb. Offhand leads
+// slightly (bracing), weapon trails (follow-through); no synchronous piston.
+const b25handsOld=b19hands;
+b19hands=function(s,x,y,reach=10){
+ if(!s.fluid25)return b25handsOld(s,x,y,reach);
+ const w=s.wind,h=s.hit,r=s.rest,cast=s.v===0,phase=s.phase||0,k=B25W[s.bossId]||B25W[0];
+ let near=[x+reach+3*w+14*h+5*r,y+17-14*w+(cast?-7:4)*h+3*r];
+ let far=[x-reach-1+5*h+2*r,y+13-6*w+(cast?-5:-4)*h+1.5*r];
+ let angle=-.66-1.10*w+.91*h+.58*r;
+ if(s.stage==='walk'){
+  let a=phase-.38,st=Math.sin(a),ot=Math.sin(a+Math.PI-.25);
+  near[0]+=st*1.85;near[1]+=st*2.35;far[0]+=ot*1.25;far[1]+=ot*1.92;
+  angle+=st*.18;
+ }else if(s.stage==='idle'){
+  near[0]+=.5*Math.sin(phase-.3);near[1]+=.8*Math.sin(phase-.6)*k.breath;
+  far[1]+=.6*Math.sin(phase-1.1)*k.breath;angle+=.06*Math.sin(phase);
+ }
+ return{near,far,ang:angle};
+};
+const b25legsOld=b19legs;
+b19legs=function(p,s,x,hip,spread=9,w=8,base='m',shade='s',lit='l'){
+ if(!s.fluid25)return b25legsOld(p,s,x,hip,spread,w,base,shade,lit);
+ const phase=s.phase||0,walk=s.stage==='walk',delta=s.step;
+ const feetX=x-s.lean*.75;
+ // Contact frame anchors both feet. Passing frame only lifts the trailing
+ // leg; the supporting leg remains at the fixed ground plane.
+ let f1=[feetX-spread+delta*.46,B19Y-(walk?Math.max(0,Math.sin(phase))**1.5*2.35:0)];
+ let f2=[feetX+spread-delta*.46,B19Y-(walk?Math.max(0,-Math.sin(phase))**1.5*2.35:0)];
+ let k1=[b25mx(x-spread*.72,f1[0],.55)-1,hip+8+(B19Y-f1[1])*.15],k2=[b25mx(x+spread*.65,f2[0],.58)+1,hip+9+(B19Y-f2[1])*.15];
+ p.limb([x-spread*.72,hip],k1,[f1[0],f1[1]-5],w,Math.max(4,w-2),shade,'d',base);b19boot(p,...f1,w+1,5,shade,'d',base);
+ p.limb([x+spread*.65,hip],k2,[f2[0],f2[1]-5],w,Math.max(4,w-2),base,shade,lit);b19boot(p,...f2,w+1,5,base,shade,lit);
+};
+// Use real simulation stage progress, not the former 3–6-frame discrete
+// selection. Quantized subposes generate new pixel clusters (12–24 samples
+// per cycle), bounded LRU cache for phones.
+const b25poseOld=boss19Pose;
+boss19Pose=function(e,t){
+ if(e.hp<=0)return b25poseOld(e,t);
+ const [base,v]=b25poseOld(e,t),a=e.anim12||{},m=B25W[e.k]||B25W[0],b=e.b17,pr=b&&b.tt>0?b19cut(1-b.t/b.tt):0,
+ within=(start,length,q)=>start+Math.min(length-.125,b19cut(q)*length);
+ if(b?.stage==='tele')return[within(10,4,pr),v];
+ if(b?.stage==='act')return[within(14,5,pr),v];
+ if(b?.stage==='phase')return[within(23,3,pr),0];
+ if(b?.stage==='link')return[10.9,v];
+ if(base>=26)return[within(26,3,1-b19cut((e.fl||0)/.10)),0];
+ if(b?.stage==='recover')return[within(19,4,pr),v];
+ if(a.walk&&(a.travel||0)>0)return[4+b25cycle((a.travel||0)/(24/m.pace))*6,0];
+ if(e.mode==='tele')return[within(10,4,1-(e.t||0)/(e.tt||1)),v];
+ if(e.mode==='act')return[within(14,5,1-(e.t||0)/(e.tt||1)),v];
+ return[b25cycle((a.flight??t*.001??0)*(.70/m.mass)+e.k*.083)*4,0];
+};
+boss19Frame=function(id,pose=0,variant=0){
+ if(!Number.isFinite(pose)||pose>=29||id<0||id>12)return B25DeadFrame(id,pose,variant);
+ if(typeof C22==='object'&&C22&&(!C22.shot?.scene||C22.shot.scene==='world')&&Number.isInteger(pose)){
+  // Live reveal and attack shots use the same timed contours at 12+ samples.
+  let t=C22.time||0,pr=b19cut(t/(C22.seconds||1)),act=C22.shot?.action;
+  if(pose<4)pose=b25cycle(t*.65)*4;
+  else if(act==='attack'&&pose>=10&&pose<23)pose=10+Math.min(12.75,pr*13);
+  else if(pose>=23&&pose<26)pose=23+Math.min(2.75,pr*4);
+ }
+ let quant=pose>=12.75&&pose<15?8:4,po=Math.floor(Math.max(0,pose)*quant+.0001)/quant,v=b19cut(variant|0,0,2);
+ if(po<10||po>=26)v=0;
+ const key=id+':'+po+':'+v;if(B25MOTION_CACHE.has(key)){let f=B25MOTION_CACHE.get(key);B25MOTION_CACHE.delete(key);B25MOTION_CACHE.set(key,f);return f;}
+ const [im,ct]=cvs(B19W,B19H),s=b25PoseState(id,po,v),p=b19painter(ct,b19colors(id));
+ B19Draw[id](p,s);
+ B25MOTION_CACHE.set(key,im);while(B25MOTION_CACHE.size>128)B25MOTION_CACHE.delete(B25MOTION_CACHE.keys().next().value);
+ return im;
+};
+
+// XXV — The reader decides the pace. The visual clock continues, but it no
+// longer controls the reading order. A victory's first beat is protected
+// against the same attack tap, held key, or click that killed the guardian.
+const C25_GUARD_MS=3000;
+const C25_INPUT={down:new Set(),blocked:new Set(),lateRelease:false};
+function cinema25Now(){
+ const n=typeof performance!=='undefined'&&typeof performance.now==='function'?performance.now():Date.now();
+ return Number.isFinite(n)?n:0;
+}
+function cinema25Remaining(c=C22,t=cinema25Now()){
+ if(!c||c.index!==0||!Number.isFinite(c.inputUnlock25))return 0;
+ return Math.max(0,c.inputUnlock25-Math.max(t,c.lastInputClock25??t));
+}
+function cinema25UIState(t=cinema25Now()){
+ const c=C22,u=C22UI;if(!c||!u)return;
+ c.lastInputClock25=Math.max(t,c.lastInputClock25??t);
+ const remaining=cinema25Remaining(c,t),lock=remaining>0;
+ const nextLabel=c.index===c.shots.length-1?'Завершить ›':'Далее ›';
+ const nextText=lock?nextLabel.split(' ')[0]+' · '+Math.ceil(remaining/1000)+' с':nextLabel;
+ const skipText=lock?'Пропустить · '+Math.ceil(remaining/1000)+' с':'Пропустить';
+ if(u.next.disabled!==lock)u.next.disabled=lock;
+ if(u.skip.disabled!==lock)u.skip.disabled=lock;
+ for(const [button,label,value] of [[u.next,nextText,'Следующая реплика'],[u.skip,skipText,'Пропустить сюжетную сцену']]){
+  if(button.textContent!==label)button.textContent=label;
+  button.style.opacity=lock?'.58':'';
+  button.style.cursor=lock?'not-allowed':'';
+  const desc=lock?value+' — доступно через '+Math.ceil(remaining/1000)+' с':value;
+  if(button.getAttribute('aria-label')!==desc)button.setAttribute('aria-label',desc);
+ }
+ // Discrete scene count, never an animated time bar. Each completed reading
+ // step remains filled even if the player reads this scene for several minutes.
+ const track=u.fill.parentNode;
+ const percent=Math.round(100*(c.index+1)/c.shots.length)+'%';
+ if(u.fill.style.width!==percent)u.fill.style.width=percent;
+ if(track&&(track.getAttribute('aria-valuenow')!==String(c.index+1)||track.getAttribute('aria-valuemax')!==String(c.shots.length))){
+  track.setAttribute('role','progressbar');track.setAttribute('aria-label','Положение в сюжетной сцене');
+  track.setAttribute('aria-valuemin','1');track.setAttribute('aria-valuemax',String(c.shots.length));
+  track.setAttribute('aria-valuenow',String(c.index+1));track.setAttribute('aria-valuetext','Реплика '+(c.index+1)+' из '+c.shots.length);
+ }
+}
+const cinema25PlayBefore=cinema22Play;
+cinema22Play=function(id,shots,done){
+ const opened=cinema25PlayBefore(id,shots,done);
+ if(!opened||!C22)return opened;
+ const now=cinema25Now();
+ // Only a real boss victory, not a deliberately selected replay in the album.
+ if(/^outro(?:[0-9]|1[0-2])$/.test(String(C22.id)))C22.inputUnlock25=now+C25_GUARD_MS;
+ C22.lastInputClock25=now;
+ C25_INPUT.blocked=new Set(C25_INPUT.down);C25_INPUT.lateRelease=false;
+ cinema25UIState(now);
+ return opened;
+};
+const cinema25ShotBefore=cinema22Shot;
+cinema22Shot=function(){cinema25ShotBefore();cinema25UIState()};
+const cinema25AdvanceBefore=cinema22Advance;
+cinema22Advance=function(){
+ if(!C22)return false;
+ if(cinema25Remaining()>0){cinema22ClearInput();cinema25UIState();return false}
+ cinema25UIState();return cinema25AdvanceBefore();
+};
+const cinema25FinishBefore=cinema22Finish;
+cinema22Finish=function(skipped=false){
+ if(!C22)return false;
+ if(cinema25Remaining()>0){cinema22ClearInput();cinema25UIState();return false}
+ cinema25UIState();return cinema25FinishBefore(skipped);
+};
+// Capture held/released inputs across the transition, including a finger
+// placed on the attack control before the overlay appears. Disabled buttons
+// prevent normal clicks; this also blocks late pointer-up synthesized click
+// and older Safari touch-click paths. A fresh press after unlock is accepted.
+function cinema25Stop(e){if(e.preventDefault)e.preventDefault();if(e.stopImmediatePropagation)e.stopImmediatePropagation();else if(e.stopPropagation)e.stopPropagation()}
+function cinema25PointerId(e){return Number.isFinite(e.pointerId)?e.pointerId:'legacy'}
+function cinema25InputDown(e){
+ const id=cinema25PointerId(e);C25_INPUT.down.add(id);
+ if(C22&&cinema25Remaining()>0){
+  C25_INPUT.blocked.add(id);
+  if(C25_INPUT.blocked.size>64)C25_INPUT.blocked.delete(C25_INPUT.blocked.values().next().value);
+  cinema25Stop(e);return;
+ }
+ C25_INPUT.blocked.delete(id);C25_INPUT.lateRelease=false;
+}
+function cinema25InputUp(e){
+ const id=cinema25PointerId(e);C25_INPUT.down.delete(id);
+ if(C22&&C25_INPUT.blocked.has(id)){C25_INPUT.lateRelease=true;cinema25Stop(e)}
+}
+function cinema25Click(e){
+ if(!C22)return;
+ const target=e.target&&e.target.closest?.('#cinema22 button');
+ if(!target)return;
+ const id=cinema25PointerId(e);
+ if(cinema25Remaining()>0||C25_INPUT.blocked.has(id)||C25_INPUT.lateRelease&&e.detail>0){
+  C25_INPUT.lateRelease=false;cinema25Stop(e);
+ }
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('pointerdown',cinema25InputDown,true);
+ window.addEventListener('pointerup',cinema25InputUp,true);
+ window.addEventListener('pointercancel',cinema25InputUp,true);
+ // Do not register duplicate pointer+touch trackers on browsers that provide
+ // both. The fallback covers browsers whose click lacks a pointer identifier.
+ if(typeof PointerEvent==='undefined'){
+  window.addEventListener('touchstart',cinema25InputDown,{capture:true,passive:false});
+  window.addEventListener('touchend',cinema25InputUp,{capture:true,passive:false});
+  window.addEventListener('touchcancel',cinema25InputUp,{capture:true,passive:false});
+ }
+ window.addEventListener('click',cinema25Click,true);
+ window.addEventListener('blur',()=>{C25_INPUT.down.clear();C25_INPUT.blocked.clear();C25_INPUT.lateRelease=false});
+}
+// No timer advances a dialogue. c.seconds remains its authored choreography
+// duration, so camera motion and scripted actions settle at normalized 1.
+// Real time keeps running for water, flames, breathing, rain and idle poses.
+cinema22Frame=function(t){
+ const c=C22;if(!c)return;
+ const dt=c.last===null?0:c22cl((t-c.last)/1000,0,.25);
+ c.last=t;c.time+=dt;c.elapsed+=dt;
+ cinema25UIState(Number.isFinite(t)?t:cinema25Now());
+ const s=c.shot;
+ if(!s.scene||s.scene==='world')c22World(c,t);else c22Custom(c,t);
+ c22Atmos(c);
 };
 
 let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=last?Math.min(.075,Math.max(0,(t-last)/1000||0)):.016;last=t;try{if(cinema22Active())cinema22Frame(t);else{if(ST==='play')runFrame21(dt);if(cinema22Active())cinema22Frame(t);else draw(t)}}catch(e){showFault(e)}requestAnimationFrame(loop)}
