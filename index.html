@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Эмберфорд: Пепел короны — v26</title>
+<title>Эмберфорд: Пепел короны — v27</title>
 <meta name="claude:search" content="Пиксельная экшен-RPG с забегом на девяносто уровней: три сердца, никаких чекпоинтов, виды сверху и сбоку, десять биомов и десять боссов с уникальными атаками и оружием, ручной выстрел и супервыстрел для дальнобойного оружия, анимации ходьбы и ударов. Играется пальцами на телефоне вертикально и горизонтально, а также с клавиатуры.">
 <style>
 :root{--bg:#0d0b14;--ui:#f2e9d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2082,7 +2082,7 @@ function coverArt(){if(cover9)return cover9;const[c,x]=cvs(320,180),r=sr(211);co
  return cover9=c}
 const drawOld9=draw;draw=function(t){if(ST!=='menu')return drawOld9(t);cx.fillStyle='#192b31';cx.fillRect(0,0,W,H);const c=coverArt(),scale=Math.max(W/c.width,H*.62/c.height),ww=c.width*scale,hh=c.height*scale;cx.drawImage(c,Math.round((W-ww)/2),0,Math.round(ww),Math.round(hh));cx.fillStyle='#131c1e';cx.fillRect(0,hh,W,H-hh)};
 const oldMenu9=menu;menu=function(t,s,b){$('#menu').classList.remove('home');oldMenu9(t,s,b)};
-title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 26<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
+title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 27<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
  CL.forEach((cl,i)=>{let b=document.createElement('button');b.className='cc'+(SEL.c===i?' on':'');b.dataset.c=i;let im=document.createElement('canvas');im.width=16;im.height=21;im.getContext('2d').drawImage(PFC[i].d[0],0,0);b.append(im);b.insertAdjacentHTML('beforeend','<strong>'+cl.n+'</strong><small>'+cl.d.split('.')[0]+'</small>');m.querySelector('.classes').append(b)})};
 // Clearer path and scenery without oversized mixed-resolution stickers.
 forestDecor=function(t,vil){const g=LV.g,w=LV.w,h=LV.h,bi=theme23(LVD.i);let x0=Math.max(1,cam.x/TS|0),x1=Math.min(w-2,(cam.x+W)/TS+2|0),y0=Math.max(1,(cam.y/TS|0)-2),y1=Math.min(h-2,(cam.y+H)/TS+2|0);
@@ -2284,7 +2284,7 @@ forestDecor=function(t,vil){if(vil||!LV||!texReady10)return;const w=LV.w,h=LV.h,
  if(g[i]===1&&r%9===0&&[g[i-1],g[i+1],g[i-w],g[i+w]].filter(v=>v===1).length<=2){const n=bi===0||bi===2?(r%3===0?'oak2':'oak'):bi===3?'rock':bi===4||bi===7?'pine':bi===5||bi===8?'rock':'fir';stamp10(cx,n,wx-18,wy-33,36,37)}
  else if(g[i]===0&&r%53===0&&(!LV.path||!LV.path.has(i))){const n=bi===0||bi===2?['bush','flowerpink','flowerwhite','rock'][r%4]:['rock','stump','bush2'][r%3];stamp10(cx,n,wx-5,wy-9,11,11)}
  }};
-const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / F'};
+const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 27 · WASD / J / K / F'};
 const oldCover10=coverArt;coverArt=function(){const c=oldCover10();if(texReady10&&!c._v10){const x=c.getContext('2d');x.fillStyle='#192d2e';x.fillRect(141,118,40,44);stamp10(x,'hero_0_0',143,118,38,44);c._v10=true}return c};
 // Faster, wider weapons with genuine build roles. Low stamina still matters.
 const P10={sword:[.28,.40,7,30,.83],dagger:[.18,.38,5,25,.75],axe:[.38,.47,10,32,1],
@@ -2424,7 +2424,7 @@ function stamp11(ctx,key,x,y,w,h){const im=asset11(key);if(!im)return false;cons
 const classKeys11=['hero','female','berserk'];
 function baseHero11(cls,row,frame){let cl=clampClass11(cls),im=cl===0?asset10('hero_'+row+'_'+frame):asset11(classKeys11[cl]+'_'+row+'_'+frame);return im||PFC[cl].d[frame%3]}
 function clampClass11(i){return Math.max(0,Math.min(2,Number(i)||0))}
-const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 26 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
+const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 27 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
 const baseCover11=coverArt;coverArt=function(){const c=baseCover11();if(ready11&&c._class11!==SEL.c){const x=c.getContext('2d'),im=baseHero11(SEL.c,0,0);x.fillStyle='#192d2e';x.fillRect(141,118,40,44);const h=43,w=h*im.width/im.height;x.drawImage(im,161-w/2,119,w,h);c._class11=SEL.c}return c};
 // Restore the textured grass/cobblestone from v9. The original atlas now
 // supplements terrain again, while real tree sprites occupy obstacle tiles.
@@ -3397,7 +3397,7 @@ fit12();
 function layout12(){const b=$('#btns');if(!b)return;if(LVD?.v==='s')b.classList.add('side12');else b.classList.remove('side12')}
 const oldHudHero12=hud;hud=function(){layout12();oldHudHero12()};const oldBarHero12=wbar;wbar=function(){oldBarHero12();layout12()};
 // The class picker never shows the provisional idle asset if the proper frame atlas is still decoding.
-const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / F'};
+const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 27 · WASD / J / K / F'};
 // Directional original villagers; the two roaming villagers retain their
 // native articulated walk sprites from the expansion module.
 function hasNpcArt12(k){return heroReady12&&k!=='huntress12'&&k!=='chronicler12'&&!!HERO_MAP12['npc12_'+k+'_0']}
@@ -4299,7 +4299,7 @@ function drawProjectile13(p,t){const kind=p.kind13||p.w10?.k||(p.f?'magic':'enem
  else if(kind==='wand'||kind==='magic'){cx.globalAlpha=.34;pixPoly13(cx,p.c||'#a6caf0',[[4,0],[0,-3],[-5,0],[0,3]]);cx.globalAlpha=1;pixPoly13(cx,p.c||'#a6caf0',[[3,0],[0,-2.3],[-3,0],[0,2.3]]);pixPoly13(cx,'#f3edc8',[[1.5,0],[0,-1],[-1.5,0],[0,1]])}
  else{cx.fillStyle='#633d35';cx.fillRect(-4,-2,7,4);cx.fillStyle=p.c||'#e6a16c';cx.fillRect(-2,-1.4,5,2.8);cx.fillStyle='#f1d0ab';cx.fillRect(1,-.6,2,1.2)}
  cx.restore()}
-const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // ===== Emberford 13: separate quick-select potion slot and healing-first loot =====
 // A native button is distinct from the flask action: switching never consumes a dose.
@@ -4811,7 +4811,7 @@ function drawCombatHero15(t){const wp=WP[P.ws[P.wi]],a=P.action,w=a?.w||wp;if(!w
  if(back){equip();renderBody()}else{renderBody();equip();cx.fillStyle='#594337';cx.fillRect(q13(grip.x-.5),q13(grip.y-.5),1,1);cx.fillStyle=P.ar?'#b09a80':'#c8a07b';cx.fillRect(q13(grip.x),q13(grip.y-.5),.5,.5)}cx.restore();if(a)detailTrail15(w,s,a,ph,aim,px,P.y,dir)
 }
 drawHero10=drawCombatHero15;
-const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // EMBERFORD v14: voluntary, sandboxed session test mode. Never stored in a save.
 let testMode14=false,testRun14=false,testSafe14=null;
@@ -6136,7 +6136,7 @@ function drawCombatHero16(t){
  cx.restore();if(a)weaponTrail16(w,s,a,ph,aim,side,sign,r,px,P.y);
 }
 drawHero10=drawCombatHero16;
-const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // Extracted from owner-supplied sprite sheet; native opaque pixel art and original animation frames.
 const H17PAL=["#000000","#f8eed8","#e7dac1","#e2cfb2","#d7cdb2","#d2c1a7","#b5a692","#a79e8d","#a09581","#9a8f7a","#928572","#7c756b","#6f675b","#6e5e4a","#665c4d","#5e5a59","#5e5847","#5f513e","#54504a","#554a3b","#53422d","#4a4749","#4a4439","#483d37","#483920","#403e40","#403c2f","#3c383a","#3f3829","#3c3436","#343334","#403420","#373324","#3f2d1a","#382c20","#342d2f","#342b1b","#2f2d2e","#2c292d","#2e2b1f","#2c271e","#342413","#2c241c","#282426","#282317","#2e1f0e","#271f17","#2a1b0b","#291504","#232320","#221f1d","#201d20","#211d12","#211a1b","#211909","#1a191b","#1a180f","#1d1413","#201402","#161417","#16130a","#190f08","#190b04","#0f0d0b","#0b0504"];
@@ -7420,7 +7420,7 @@ const staminaPlayer17=player;player=function(dt){if(ST!=='play'||!P)return stami
 // The top boss UI is a single compact DOM bar. On boss maps other counters
 // move down just enough to avoid overlap. Actual boss HP and poise untouched.
 const previousHUD17=hud;hud=function(){previousHUD17();if(ST!=='play')return;const el=$('#hud10'),boss=enemies.find(e=>e.boss&&e.hp>0);if(el)el.classList.toggle('boss17active',!!boss);if(boss){const toast=$('#toast10');if(toast)toast.style.top='95px';const fill=$('#bossfill10');if(fill)fill.style.width=(100*cl(boss.hp/boss.mhp,0,1))+'%';const st=$('#bossstance10');if(st)st.style.transform='scaleX('+cl(boss.pz/(boss.pzmax17||boss.mhp*.14),0,1)+')'}};
-const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // Emberford XVII — one canonical price list, applied before shop UI and purchase checks.
 // A player pays for convenience: stronger healing NEVER undercuts its constituent small potions.
@@ -8261,7 +8261,7 @@ drawHero10=drawCombatHero18;
 // User asked for a modest real boss HP increase as well as a wider display.
 // Retain the progression/attack scripts and all poise/recovery windows.
 for(let i=0;i<BS.length;i++)BS[i].hp=Math.ceil(BS[i].hp*1.10);
-const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // EMBERFORD XVIII: persistent, physically small village revival shrine.
 // A death is committed after the combat tick. Keep the failed encounter's
@@ -9200,7 +9200,7 @@ function drawCombatHero19(t){
  cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
 }
 drawHero10=drawCombatHero19;
-const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
+const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 27 · WASD / J / K / E / F'};
 
 // Emberford v19 · one captured pointer owns each action. Existing keyboard
 // bindings remain untouched, and the original pr/hold10 input contract is
@@ -11850,7 +11850,7 @@ draw=function(t){const res=cover22DrawPrev(t);if(ST==='menu'){
  cx.save();cx.globalAlpha=.68;
  for(let i=0;i<24;i++){let xx=((i*43.791+Math.sin(t*.00065+i)*14+t*.003*(i%3+1))%W+W)%W, yy=H*.53-((t*.007*(i%3+1)+i*17.82)%(H*.52));cx.fillStyle=i%4===0?'#e7cb8e':i%3===0?'#a36749':'#6e735c';cx.fillRect(Math.floor(xx),Math.floor(yy),i%8===0?2:1,1)}cx.restore();}return res;};
 const cover22TitlePrev=title;
-title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 26';m.classList.add('cover22-home')}return result};
+title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 27';m.classList.add('cover22-home')}return result};
 const cover22MenuPrev=menu;
 menu=function(...args){$('#menu').classList.remove('cover22-home');return cover22MenuPrev(...args)};
 
@@ -16970,6 +16970,536 @@ shrine18Draw=function(t){
  if(phase>=3||end){const n=phase>=8||end?5:phase>=5?3:2;
   for(let j=0;j<n;j++){let a=x-12+j*6,b=y+10+((j%2)*2);v26Candle(cx,a,b,end!=='cycle'&&(!late||j===0||j===n-1),j===0||j===n-1);}
  }
+};
+
+
+// XXVII: restore the original compact native knight silhouette, with
+// authentic swept hair and narrow face planes.  Never scale a whole sprite.
+// Head art is authored once in the 48x46 coordinate space before armor,
+// limbs or cinematic poses: all eight directions share exact body/feet rigs.
+const CHAR27CACHE=new Map(),CHAR27BASE=new Map();
+const C27CLASS=[
+ {skin:'#ccba9a',hair:'#585044',eye:'#635340',style:'fringe'},
+ {skin:'#d1a888',hair:'#8b5339',eye:'#586e62',style:'braid'},
+ {skin:'#b99773',hair:'#70513a',eye:'#675141',style:'horns'}
+];
+const c27Mix=(a,b,t)=>h17hex(h17mix(a,b,t));
+const c27Back=row=>row===2||row===3||row===5;
+const c27Sign=row=>row===1||row===2||row===5||row===7?-1:1;
+const c27Mask=(p,x,y)=>x>=0&&x<H17W&&y>=0&&y<H17H&&h17alpha(p,x,y);
+const c27Dot=(p,x,y,c)=>{if(x>=0&&x<H17W&&y>=0&&y<H17H)h17pix(p,x,y,c)};
+const c27HairRamp=hair=>['#211e22',c27Mix(hair,'#211d21',.65),c27Mix(hair,'#292329',.40),c27Mix(hair,'#312a2b',.15),hair,c27Mix(hair,'#bdb19a',.28),c27Mix(hair,'#d7c8ad',.50)];
+const c27SkinRamp=skin=>[c27Mix(skin,'#48382e',.64),c27Mix(skin,'#725844',.43),c27Mix(skin,'#857054',.19),skin,c27Mix(skin,'#e1cfa9',.26)];
+function c27Raw(row,pose,frame){
+ // Original unpainted source head, exactly the approved native-style fringe.
+ // The lower half stays the corrected XXIV gait from h25SrcBefore.
+ return hero24SourcePrev(row,pose,frame);
+}
+function c27FaceZone(row,x,y){
+ if(c27Back(row)||y<17||y>22)return false;
+ const mirror=row===1||row===7,u=mirror?47-x:x,j=y-17;
+ const a=row===4?[[22,25],[22,25],[22,25],[22,26],[22,26],[23,25]]:row>=6?[[25,27],[24,28],[24,27],[24,28],[23,27],[24,27]]:[[24,27],[23,28],[23,28],[24,28],[23,27],[24,27]];
+ return u>=a[j][0]&&u<=a[j][1];
+}
+function c27Head(p,src,row,skin,hair,iris,style='fringe',detail='',role='',preserve=false){
+ const hpal=c27HairRamp(hair),spal=c27SkinRamp(skin),sign=c27Sign(row),front=row===4,back=c27Back(row),side=row>=6;
+ // Keep the neck and collar, which attach to the native body at y23.
+ // The topmost lone tuft moves only on children's shorter head shapes.
+ for(let y=0;y<23;y++)p.fill(0,y*H17W*4,(y+1)*H17W*4);
+ const child=N24CHILD.has(role),tight=child||['thin','narrow'].includes(N23[role]?.[0]),cx=h17mean(src,11,16,24);
+ const shade=(col,l)=>{
+  if(preserve)return col;
+  return hpal[l<34?0:l<49?1:l<68?2:l<86?3:l<111?4:l<149?5:6];
+ };
+ let keepFace=[];
+ for(let y=10;y<=22;y++){
+  let a=[],l=H17W,r=-1;
+  for(let x=10;x<38;x++)if(c27Mask(src,x,y)){l=Math.min(l,x);r=Math.max(r,x);a.push(x)}
+  for(const x of a){
+   const col=h17color(src,x,y),v=h17lum(col),face=c27FaceZone(row,x,y)&&h17face(col);
+   // Taper excess 1px contour at temples. Keep the angular native crown of
+   // hair and recognise the original tuft; never inflate forehead or jaw.
+   if(!face&&r-l>=13&&(x===l||x===r)&&y>=15&&y<=20&&v<65)continue;
+   if(tight&&!face&&r-l>=11&&(x===l||x===r)&&y>=16&&y<=20&&v<45)continue;
+   if(child&&y===10)continue;
+   const yy=child&&y===11?12:y,xx=x;
+   let c=face?spal[v<127?1:v<172?2:v<215?3:4]:shade(col,v);
+   // At the neck, original armored trim/necklet stays dark and narrow. No
+   // peach rectangular skin blocks outside the existing native highlights.
+   c27Dot(p,xx,yy,c);
+   if(face)keepFace.push([xx,yy]);
+  }
+ }
+ const d=h17ras(p),mx=x=>row===1||row===7?47-x:x;
+ const maskDot=(x,y,c)=>{let xx=mx(x);if(c27Mask(p,xx,y))d.dot(xx,y,c)};
+ const ink='#292127',ebrow=c27Mix(hair,'#2d2423',.68),eye=c27Mix(iris,'#2e2925',.62),eyeLift=c27Mix(iris,spal[2],.18);
+ if(!back){
+   // The eye is a one-cell shadowed pupil beneath the fringe, and a tiny
+   // muted reflection, never a white rectangular sclera. At phone scale
+   // natural face shading supplies the contrast around the pupil.
+   if(front){
+    maskDot(22,19,eye);maskDot(25,19,eye);
+    maskDot(22,18,ebrow);maskDot(25,18,spal[1]); // asymmetrical swept fringe
+    maskDot(23,19,spal[2]);maskDot(24,19,spal[3]);
+    maskDot(22,20,spal[1]);maskDot(25,20,eyeLift);
+    maskDot(23,21,spal[3]);maskDot(24,21,spal[4]);maskDot(25,21,spal[2]);
+    maskDot(24,22,spal[1]);
+   }else{
+    // One near eye is visible in profile/quarter. The far eye is tucked
+    // under the native hair, as in the actual original sprite sheet.
+    maskDot(26,18,eye);maskDot(25,18,spal[2]);
+    maskDot(26,17,ebrow);maskDot(26,19,eyeLift);
+    maskDot(27,19,spal[2]);maskDot(27,20,spal[3]);
+    maskDot(25,21,spal[3]);maskDot(26,21,spal[2]);
+    maskDot(26,22,spal[1]);
+   }
+   if(detail==='scar'){maskDot(front?23:24,20,'#a07960');maskDot(front?22:24,21,spal[1])}
+   if(detail==='freckle'){maskDot(front?23:25,20,spal[2])}
+   if(detail==='glasses'){
+    // A small brass bridge / temple; no ring around the entire eye.
+    if(front){maskDot(24,18,'#8f7e62');maskDot(21,19,'#9b8a6e');maskDot(26,19,'#9b8a6e')}
+    else{maskDot(24,18,'#8f7e62');maskDot(27,18,'#a79776')}
+   }
+ }
+ // The silhouette belongs to the underlying native character, not a generic
+ // portrait stamped on every body.  Every profession retains its own head
+ // accessory, beard, braid, cap or veil, all small and socketed to the scalp.
+ const rear=front?cx-4:cx-sign*4,clothRole=role?N23[role]?.[6]:'#4d6947',trim=role?N23[role]?.[7]:'#b5a16e',
+       hc=hair,hs=hpal[2],hm=hpal[4],hl=hpal[5],out=hpal[0],dark=hpal[1],
+       cloth=clothRole||'#514737',cm=c27Mix(cloth,'#242329',.34),cl=c27Mix(cloth,'#b9b19a',.34);
+ const ln=(c,x,y,u,v,w=1)=>d.line(x,y,u,v,c,w),dot=(c,x,y)=>d.dot(x,y,c),poly=(c,pts)=>d.poly(pts,c),box=(c,x,y,w,h)=>d.box(x,y,w,h,c);
+ if(['braid','hoodbraid','longhair','sidepart','bob'].includes(style)){
+  let a=back?cx+1:rear,b=a-(front?0:sign),end=style==='bob'?24:style==='sidepart'?26:child?25:style==='longhair'?29:28;
+  // Curl descends behind the shoulder, not across the eyes.
+  ln(out,a,17,b,end,3);ln(hs,a,18,b,end-1,2);ln(hm,a,19,b,end-1);
+  ln(hl,a-1,19,b-1,end-3);
+  if(['braid','hoodbraid'].includes(style)){for(let j=20;j<end-1;j+=3)dot(hl,b,j);dot(trim,b,end-1)}
+  if(style==='longhair'&&front){ln(out,cx+4,18,cx+4,end-1,3);ln(hs,cx+4,18,cx+4,end-2,2);ln(hl,cx+4,18,cx+4,22)}
+ }else if(style==='bun'||style==='topknot'){
+  let a=style==='topknot'?cx:rear,b=style==='topknot'?11:14;
+  poly(out,[[a-2,b],[a-1,b-2],[a+1,b-2],[a+2,b],[a+1,b+2],[a-1,b+2]]);box(hs,a-1,b-1,3,2);dot(hl,a-1,b-1);dot(hm,a,b+1);
+ }else if(style==='curly'){
+  dot(out,cx-4,13);dot(hs,cx-3,13);dot(hl,cx-2,14);dot(hm,cx+3,14);dot(out,cx+4,15)
+ }
+ if(style==='baldbeard'){
+  // The bald top is visibly small, shaded by the side fringe.
+  for(let y=12;y<=15;y++)for(let x=cx-2;x<=cx+2;x++)if(c27Mask(p,x,y))dot(y===12||x===cx+2?spal[1]:spal[2],x,y);
+  dot(spal[3],cx-1,13);dot(hs,cx-3,16)
+ }
+ if(['merchantcap','eldercap','guardcap'].includes(style)){
+  poly(out,[[cx-5,15],[cx-4,12],[cx-2,10],[cx+2,10],[cx+4,12],[cx+5,15]]);
+  poly(cm,[[cx-4,14],[cx-3,12],[cx-1,11],[cx+2,11],[cx+4,14]]);
+  ln(cl,cx-3,12,cx+1,11);ln(cl,cx-4,14,cx+4,14);
+  if(style==='guardcap')dot(trim,cx+2,13)
+ }
+ if(['hood','hoodbraid','bonnet','veil'].includes(style)){
+  let c=style==='bonnet'||style==='veil'?c27Mix(cloth,'#b5b4aa',.47):cloth;
+  const shadow=c27Mix(c,'#222128',.44),light=c27Mix(c,'#cac4b0',.29);
+  poly(out,[[cx-6,17],[cx-5,13],[cx-3,10],[cx+1,10],[cx+5,13],[cx+6,17],[cx+3,14],[cx+1,12],[cx-2,12],[cx-4,15]]);
+  ln(shadow,cx-4,14,cx-2,11,2);ln(c,cx-2,11,cx+1,11,2);ln(c,cx+1,11,cx+4,15,2);ln(light,cx-3,12,cx-1,11);
+  if(back){poly(shadow,[[cx-4,13],[cx+3,13],[cx+5,18],[cx+3,22],[cx-3,22],[cx-5,17]]);ln(c,cx-2,13,cx-3,20,2);dot(light,cx-3,14);ln(c,cx,14,cx+1,19)}
+  if(style==='veil'||style==='bonnet'){ln(out,rear-1,16,rear,25,3);ln(shadow,rear-1,16,rear,24,2);dot(light,rear-1,19)}
+ }
+ if(style==='goggles'){
+  ln(out,cx-4,13,cx+4,13,2);
+  for(let dx of side?[sign*2]:[-2,2]){box(out,cx+dx-1,11,3,3);dot('#767c79',cx+dx,12);dot('#a6aa96',cx+dx-1,11)}
+ }
+ if(style==='horns'){
+  for(let j of [-1,1]){let x=cx+5*j;ln(out,x,14,x+2*j,10,2);ln('#8b7557',x,13,x+j,11);dot('#beab84',x+j,11)}
+  ln(hs,cx-3,14,cx+3,14);dot('#887c60',cx-2,13)
+ }
+ if(!back&&!N24FEMALE.has(role)&&['beard','stubble','moustache','shortbeard','baldbeard'].some(a=>a===detail||a===style)){
+  let x=front?24:sign>0?26:21;
+  // Modest beard taper is inside the jaw and merges with neck.
+  if(detail==='beard'||style==='baldbeard'||style==='beard'){
+   poly(out,[[x-2,21],[x+2,21],[x+1,24],[x,25],[x-1,24]]);
+   ln(hs,x-1,22,x,24);dot(hl,x-1,22);dot(hm,x+1,22)
+  }else if(detail==='moustache'){ln(hs,x-1,21,x+1,21);dot(hl,x-1,21)}
+  else{dot(hs,x-1,22);dot(hs,x+1,22);if(style==='shortbeard')dot(hm,x,23)}
+ }
+ if(style==='crown'){
+  // Fitted and narrow royal band sits above the shaded head, not floating.
+  npc25StampCrown(p,row,10,cx)
+ }
+ return p;
+}
+h19source=function(row,pose,frame){
+ row=Math.max(0,Math.min(7,row|0));frame=((frame|0)%4+4)%4;
+ const key=[row,pose,frame].join('|');let p=CHAR27CACHE.get(key);
+ if(!p){
+  p=h25SrcBefore(row,pose,frame);const a=C27CLASS[0],src=c27Raw(row,pose,frame);
+  c27Head(p,src,row,a.skin,a.hair,a.eye,a.style,'','',true);
+  CHAR27CACHE.set(key,p);
+ }
+ return p.slice();
+};
+h19base=function(cls,row,pose,frame){
+ const key=[cls,row,pose,frame].join('|');let b=CHAR27BASE.get(key);if(b)return b.slice();
+ const p=h25BaseBefore(cls,row,pose,frame),style=h17style(null,cls),a=C27CLASS[cls]||C27CLASS[0];
+ if(cls>0)c27Head(p,c27Raw(row,pose,frame),row,a.skin,a.hair,a.eye,a.style);
+ b=f26Garments(p,cls===0?FACE26_BASE_PALETTE:f26Palette(style));
+ CHAR27BASE.set(key,b);return b.slice();
+};
+// Keep original role accessories/materials and all body/armor/pose caches.
+// Reintroducing the huge generic f26 face plane is expressly avoided.
+n24head=function(p,src,s,row,key){
+ c27Head(p,c27Raw(row,'idle',0),row,s.skin,s.hair,s.n23.eye,s.n23.hair,s.n23.detail,key)
+};
+H19CACHE.clear();N24CACHE.clear();
+
+// EMBERFORD XXVII — The last name.
+// A continuity and clarity pass: present-day inciting incident, concrete
+// chapter discoveries, an escalating personal mystery and an in-world journal.
+// No changes to stage IDs, save schema, seen/seals/trust/quest gates, HP,
+// cinematic input, or reward callbacks. All dialogue remains manually advanced.
+const ST27A=(role,pose,x,y,e={})=>story24A(role,pose,x,y,e);
+const st27Text=(z,text,speaker=z.speaker,extra={})=>({...z,speaker,text,seconds:Math.max(7,Math.ceil(text.length/16)),...extra});
+const st27Hold=(z,speaker,text,extra={})=>st27Text(z,text,speaker,{title:'',cast:story25HoldCast(z.cast)?.map(a=>{let q={...a};delete q.fade;if(['work','strike','write','pray','gesture','carry'].includes(q.pose))q.pose='idle';return q}),action:'arrival',...extra});
+const st27World=(speaker,text,focus='hero',mood='mist',e={})=>s22world(speaker,text,8,mood,focus,{framing:'dialogue',...e});
+const st27G=shot=>{
+ if(P?.cl!==1||shot.speaker!=='Герой')return shot;
+ let t=shot.text;
+ const pairs=[['я очнулся','я очнулась'],['Я очнулся','Я очнулась'],['я пришёл','я пришла'],['Я пришёл','Я пришла'],['Я нашёл','Я нашла'],['я нашёл','я нашла'],['я слышал','я слышала'],['Я слышал','Я слышала'],['Я увидел','Я увидела'],['я увидел','я увидела'],['Я видел','Я видела'],['я видел','я видела'],['Я вернулся','Я вернулась'],['я вернулся','я вернулась'],['Я думал','Я думала'],['я думал','я думала'],['Я хотел','Я хотела'],['я хотел','я хотела'],['Я собрал','Я собрала'],['я собрал','я собрала'],['Я не знал','Я не знала'],['я не знал','я не знала'],['я заблудился','я заблудилась'],['Я заблудился','Я заблудилась'],['я был','я была'],['Я был','Я была'],['я должен','я должна'],['Я должен','Я должна'],['я обещал','я обещала'],['Я обещал','Я обещала'],['я сам','я сама'],['Я сам','Я сама'],['сам не','сама не'],['сам забуду','сама забуду'],['не узнал','не узнала'],['я не смог','я не смогла'],['Я не смог','Я не смогла'],['сам попросил','сама попросила'],['я искал','я искала'],['Я искал','Я искала'],['я не помнил','я не помнила'],['Я не помнил','Я не помнила'],['я сохранил','я сохранила'],['Я сохранил','Я сохранила'],['сам прошу','сама прошу'],['сам спросил','сама спросила'],['сам хотел','сама хотела']];
+ // Match complete Cyrillic words. V25 already gender-converted its own
+ // beats; do not corrupt an existing feminine ending while wrapping them.
+ for(const [a,b] of pairs)t=t.replace(new RegExp('(^|[^А-Яа-яЁё])'+a+'(?=$|[^А-Яа-яЁё])','g'),(_,prefix)=>prefix+b);
+ return {...shot,text:t};
+};
+const st27GAll=a=>a.map(st27G);
+
+// The opening starts with the player's own inexplicable resurrection. The
+// distant royal tragedy then answers the world's question, not the hero's
+// identity. A remembered line becomes the personal thread through the route.
+const st27PrologueOld=story22Prologue;
+story22Prologue=function(){
+ const old=st27PrologueOld();
+ const clue=['На оружии вырезан герб королевской стражи.','Руки помнят, как натягивать тетиву, хотя имя потерялось.','На топоре осталась насечка старой клятвы.'][P?.cl||0]||'Оружие знакомо, но имя забыто.';
+ const out=[
+  st27Text(old[16],'ЛЕС. НАШЕ ВРЕМЯ. Ещё миг назад удар сбил путника с ног. В холодной земле остановилось сердце. Теперь оно снова бьётся.','',{title:'ПРОЛОГ · Второе дыхание',action:'lie',cast:[ST27A('hero','lie',.49,.72,{prop:'map',row:5})],framing:'detail'}),
+  st27Hold(old[16],'Голос в памяти','Держи карту. Не возвращайся за мной. Иди на красную точку.',{action:'lie',cast:[ST27A('hero','lie',.49,.72,{prop:'map',row:5})],framing:'detail'}),
+  st27Text(old[0],'ВОСЕМНАДЦАТЬ ЛЕТ НАЗАД. Безмолвие — болезнь, против которой не помогали ни настои, ни молитвы. Колокола звонили о мёртвых с утра до ночи.','Летопись',{title:'ЭМБЕРФОРД · Последний рассвет'}),
+  st27Text(old[1],'Держись за мою руку. В столице закрывают дома с больными. Мы уйдём, пока ворота открыты.','Горожанка'),
+  st27Text(old[2],'Мама, а Адела тоже болеет? У неё же есть целый дворец и все лекари.','Ребёнок'),
+  st27Text(old[3],'Да. Даже королевские дети умирают. Идём, пока я ещё могу нести тебя.','Горожанка'),
+  st27Text(old[4],'Адела, я принёс книгу про море. Ты хотела узнать, почему вода становится золотой на рассвете.','Альдар'),
+  st27Text(old[5],'Врач сказал, что ты умерла вчера. Я велел ему уйти. Я ещё слышу, как ты просишь открыть ставни… Как можно приказать отцу смириться?','Альдар'),
+  st27Text(old[6],'Он садится рядом с неподвижной дочерью. За дверью дворца сотни родителей просят о том же чуде. Никому из них король не отвечает.','Летопись'),
+  st27Text(old[7],'Корона удержит мёртвых в их телах. Десять клятв закрепят её силу в десяти землях. Но заклятие требует платы: воспоминания живых и мёртвых.','Гарран'),
+  st27Text(old[8],'Тогда возьми мои. Пусть я забуду всё, лишь бы моя дочь открыла глаза.','Альдар'),
+  st27Text(old[9],'Ваше величество, это не одна жизнь за другую. Корона будет брать память у целого королевства каждый день, пока её носят.','Гарран'),
+  st27Text(old[10],'Если она не вернётся, больше нечего спасать. Дай мне Корону. Я найду способ остановить плату, когда Адела проснётся.','Альдар'),
+  st27Text(old[11],'Учитель! Пять часов сорок семь. Все часы остановились одновременно. Солнце не поднялось.','Селена'),
+  st27Text(old[12],'Корона удержала не только мёртвых. Она забрала у мира рассвет и сделала эту ночь бесконечной.','Астроном'),
+  st27Text(old[13],'Мама? Я же дома. Почему ты не обнимаешь меня?','Ребёнок'),
+  st27Text(old[14],'Я знаю, что ты моя… Но не помню, как тебя зовут. Простите… как вас зовут?','Горожанка'),
+  st27Text(old[15],'Мёртвые вернулись, но их память начала исчезать. С каждым новым кругом ночи они становились чужими. Десять печатей Короны приковали к местам тех, чьи клятвы были использованы.','Летопись'),
+  st27Text(old[17],'Сердце снова бьётся. Там, где была рана, горит метка. Но в памяти только чьи-то слова и обрывок карты.','Герой',{title:'ВОЗВРАЩЕНИЕ · Лес забытых',framing:'dialogue',cast:[ST27A('hero','rise',.49,.72,{prop:'map',row:5,endPose:'idle'})]}),
+  st27Text(old[18],clue+' Почему не удаётся вспомнить своё имя? И кому принадлежит голос?','Герой',{framing:'medium'}),
+  st27World('Герой','На обрывке карты красная точка за лесом. Пойду по старой дороге. Нужно найти человека, который оставил карту, и выяснить, почему смерть не смогла забрать меня.','hero','rain',{framing:'medium'})
+ ];
+ return st27GAll(out);
+};
+
+// Indexed by stable region id (not by campaign ordinal). The journal shows
+// these discoveries only after the actual matching seal is returned.
+const STORY27_CASES=[
+ {open:'Среди повозок остались детские вещи. Корни перекрыли последнюю дорогу, будто лес боится выпустить своих пленников.',goal:'Найти источник метки, пройти лес и добраться до красной точки на обрывке карты.',bossGoal:'Освободить дорогу из леса: Страж Корней не пускает никого дальше.',guardian:'Не уходите! За деревьями они умрут. Я обещал, что дети вернутся домой…',reason:'Корона превратила клятву лесника защищать детей в приказ никого не выпускать из леса. Он сторожил даже тех, кого давно похоронил.',result:'Страж освободил первую печать. Корни больше не держат его на могиле; за ними обнаружился проход к незнакомому селению. Первый колокольчик остался у путника.',next:'Выйти из леса через открывшийся проход. За красной точкой горит огонь.'},
+ {open:'На открытых саркофагах выскоблены имена. Кто-то всё ещё ведёт книгу погребённых, но из неё исчезают целые строки.',goal:'Снять печать Катакомб и найти книгу мёртвых: проверить, какие имена исчезают первыми.',bossGoal:'Освободить Авеля, Костяного короля, и прочитать последнюю страницу его книги.',guardian:'Назови себя! Без имени я не могу тебя похоронить. Если забуду последнюю строку, не останется ни одного человека.',reason:'Смотритель Авель пытался спасать имена умерших. Корона связала его труд с печатью и заставила бессмысленно переписывать пустые страницы.',result:'Печать Катакомб снята. В книге уцелело имя Миры — рядом с именами умерших. Это не доказательство её гибели, но Терен слишком настойчиво скрывает страницу.',next:'Отнести книгу в деревню, спросить Терена и Миру, затем идти к последнему колоколу.'},
+ {open:'Зелёный настой разлился по болотам. Исцелённые этой водой продолжали дышать, но переставали узнавать родных.',goal:'Найти дневник Ирсы и снять печать болот; выяснить, можно ли лечить потерю памяти.',bossGoal:'Остановить Болотную Мать и спасти её лечебные записи для Савы.',guardian:'Ещё одна капля. Я вылечила их тела! Почему же мальчик плачет? Почему мать не узнаёт его?',reason:'Ирса пыталась остановить Безмолвие и затем исцелить тех, кого вернула Корона. Память не поддалась её лекарству. При последней попытке она сама стала пленницей печати.',result:'Печать болот освобождена. Дневник доказывает: можно облегчить боль тела, но нельзя вернуть воспоминания, пока действует Корона. Сава получит записи.',next:'Вернуться к Саве; дальше найти компас пропавшего каравана в песках.'},
+ {open:'В песке каждую ночь проступают те же следы повозок. Сорок три места в караване, но никто не может вспомнить ни одного лица.',goal:'Проследить путь пропавшего каравана и проверить, куда ведёт его компас.',bossGoal:'Освободить Матео, пленённого в теле Песчаного червя, и забрать компас.',guardian:'Держитесь за верёвку! Сорок три человека. Утром пересчитаю… У кого я только что спросил имя?',reason:'Матео поклялся довести всех до моря. Печать заставляла его повторять путь, пока он не забыл и море, и тех, кого вёз.',result:'Печать песков снята. Компас Матео указывает на колодец Эмберфорда; старая карта отмечает это место как кладбище. Теперь тайна деревни становится опаснее.',next:'Сравнить старую и новую карты; затем идти в Серый лазарет по следу королевской печати.'},
+ {open:'Во льду остались люди, которых закрыли в домах по королевскому приказу. Север больше не отличает сон от смерти.',goal:'Добраться до приказа о заморозке города и выяснить, почему Альдар запретил спасать его жителей.',bossGoal:'Победить Ледяного владыку и забрать подписанный приказ.',guardian:'Пусть они спят! Король обещал, что летом я снова услышу голоса. Если открою дверь, придётся признать, что их нет.',reason:'По приказу Альдара хранитель запер северный город во льду: остановил тела, надеясь когда-нибудь вернуть память. Корона держала его при дверях пустого города.',result:'Печать зимы снята. Лёд начал отпускать город. Королевский приказ доказывает: Альдар знал о последствиях, но предпочёл задержать смерть любой ценой.',next:'Предъявить приказ Терену и найти мастера, выковавшего Корону, в Горне.'},
+ {open:'Горн, где изготовили Корону, всё ещё горит. Мастер пытался разрушить собственное творение, но металл сомкнулся вокруг него.',goal:'Отыскать клеймо Гаррана: Орен сможет сделать из него ключ размыкания Короны.',bossGoal:'Освободить Гаррана, Магмового колосса, и передать его клеймо Орену.',guardian:'Не подходи к горну! Я сделал замок, из которого нет выхода. Ученик… зачем ты вернулся?',reason:'Гарран понимал, что создал не спасение, а ловушку. Попытка разомкнуть Корону связала кузнеца с её огнём.',result:'Печать Горна снята. Клеймо Гаррана сохранило форму замка Короны; Орен может выковать настоящий ключ. Теперь есть способ завершить ритуал, а не просто прервать его.',next:'Передать клеймо Орену, затем в Обсерватории узнать, куда ушёл свет рассвета.'},
+ {open:'По этим небесным мостам бежали семьи из столицы. Последний страж продолжает охранять пустой переход.',goal:'Найти путь через небесные мосты. Открыть последнюю дорогу эвакуации и узнать правду о статуе деревни.',bossGoal:'Освободить Эрина, Грозового серафима, который держит мост закрытым.',guardian:'Назад! Пока последний ребёнок не перейдёт, я не могу закрыть мост. Но если дверь открою, тьма придёт за ними.',reason:'Эрин удерживал мост для беженцев и погиб, спасая их. Заклятие сделало его верность приказом бесконечно охранять дорогу, на которой больше никого нет.',result:'Печать неба освобождена. Мост указывает в столицу. Много дорог эвакуации вели на кладбище Эмберфорда: Терен должен наконец объяснить, какую цену платит деревня.',next:'Вернуться к статуе и Терену, узнать, откуда берутся жители, затем идти к кристаллам памяти.'},
+ {open:'Кристаллы хранят то, что Корона не успела стереть. В отражении видна карта, спрятанная много лет назад.',goal:'Найти источник собственной метки и выяснить, что произошло с Мирой во время эвакуации.',bossGoal:'Освободить хранителя Кристаллов, который удерживает последнюю память о ритуале.',guardian:'Посмотри в стекло. Узнаешь ли ты себя без имени? Корона ждёт того, кто заполнит пустое звено.',reason:'Хранитель отражений спрятал в кристаллах свидетельства ритуала. Корона превратила его в стража чужой памяти, чтобы никто не нашёл незамкнутую клятву.',result:'Печать кристаллов снята. Мира когда-то помогла спастись ребёнку, которым был герой; она погибла, возвращаясь за последними детьми. Незанятое звено Короны выбрало спасшегося носителем метки. Потому герой воскресает и не помнит прошлое.',next:'Поговорить с Мирой, принять её карту и решить, ради чего освобождать мёртвых. Дальше — Бездна.'},
+ {open:'Бездна питается именами, которые Корона уже отняла. Она не придумала проклятие, но предлагает самую страшную сделку: вернуть любимых, забрав ещё одно воспоминание.',goal:'Пройти мимо ложных обещаний Бездны, найти последнее свидетельство и открыть путь к столице.',bossGoal:'Погасить Глаз Бездны, который удерживает украденную память.',guardian:'Мира ждёт тебя. Надень Корону, и она останется. Ты ведь уже знаешь, как больно терять близких.',reason:'Глаз вырос вокруг воспоминаний людей, подобных Нери, обменявших себя на иллюзию возвращённых близких. Он кормится той же платой, что и Корона.',result:'Печать Бездны снята. Обещание вернуть людей оказалось обманом. Осталась последняя печать в тронном зале; есть возможность разорвать цепь и сохранить имена, если собрать свидетельства.',next:'Проверить Летопись, доверие и ключ. Затем пройти к трону Альдара.'},
+ {open:'В столице остановились часы, не гаснут огни и не заканчивается траур. Все дороги ведут к человеку, который не смог попрощаться с дочерью.',goal:'Пройти во дворец и освободить последнюю печать. Сделать выбор: разбить Корону, надеть её или — при собранной Летописи — сохранить имена ценой своей памяти.',bossGoal:'Победить Альдара и забрать последний незамкнутый обет. Не дать ему начать ночь заново.',guardian:'Ты видел их. Скажи, когда Мира исчезнет, разве ты не захочешь вернуть её так же, как я Аделу?',reason:'Альдар отказался снять Корону, хотя знал её цену. За восемнадцать лет страх остаться без дочери пережил даже память о ней.',result:'Альдар по-настоящему умер, услышав имя дочери. Последняя печать снята. Корона без хозяина тянется к метке героя; теперь всё зависит от выбора.',next:'Решить судьбу Короны у последнего прохода.'},
+ {open:'Монастырь стоит под водой. Последний колокол звонил, чтобы дети нашли берег; теперь он снова и снова зовёт тех, кто уже погиб.',goal:'Найти последнюю звонницу и освободить Агату. Узнать, кого она вывела из затопленной обители.',bossGoal:'Освободить Хранительницу последнего колокола и снять её печать.',guardian:'Не обрывай звон! Мира ещё ведёт их к берегу. Если замолчу, никто не найдёт дорогу.',reason:'Агата погибла, удерживая звон для беженцев. Её добровольный обет стал одной из трёх новых печатей Короны, хотя она не просила воскрешения.',result:'Печать обители освобождена, колокол стих. Мира была проводницей беженцев, а не просто сельской картографкой. Бирка Агаты сохраняет знакомый узел.',next:'Отнести Мире бирку с узлом; выяснить в болотах, можно ли лечить потерянную память.'},
+ {open:'Королевский карантин запер больных за воротами. Лекари меняли собственную память на несколько часов ясности у пациентов.',goal:'Найти реестр Серого лазарета: доказать, что король знал цену Короны до приказа о карантине.',bossGoal:'Освободить Лазаря, Безымянного лекаря, и унести реестр пациентов.',guardian:'Кто я? Палата номер семь… Не трогай склянки, я ещё не вылечил ребёнка. Как его зовут?',reason:'Лазарь отдал заклятию своё имя, чтобы больные помнили детей. Корона связала его спасительный обет с новой печатью и отняла даже причину, по которой он лечил.',result:'Печать лазарета снята; Лазарь вспомнил имя. Королевский реестр подтверждает, что приказ о карантине был издан после предупреждения о памяти. Сава получит список пациентов.',next:'Передать реестр Саве и Терену; найти на севере следующий приказ Альдара.'},
+ {open:'Во всех часах застряла одна минута. Астрономы искали ошибку в механизме, пока Корона не связала саму попытку исправить время с новым обетом.',goal:'Найти запись Селены и прибор, который измерил кражу рассвета. Дополнить ключ Орена.',bossGoal:'Освободить Хранителя остановленного неба и получить звёздное стекло.',guardian:'Последняя поправка… Если стрелка двинется, они увидят солнце. Почему же ключ не отпускает мою руку?',reason:'Хранитель пытался вернуть рассвет. Его обет той ночи связался с Короной, и последняя поправка сделала человека частью часов.',result:'Печать обсерватории снята. Селена записала точную минуту остановки. Стекло покажет Орену, куда ушёл свет, и позволит настроить ключ. Ночь можно прекратить только разомкнув Корону.',next:'Передать звёздное стекло Орену. Перейти небесные мосты по дороге беженцев.'}
+];
+for(let i=0;i<STORY27_CASES.length;i++){
+ const c=STORY27_CASES[i],d=STORY22_CHAPTERS[i];
+ Object.assign(d,{opening:c.open,ob:c.goal,guardian:c.guardian,reveal:c.result});
+}
+const st27ChapterOld=story22ChapterOpen;
+story22ChapterOpen=function(b){
+ const a=st27ChapterOld(b),c=STORY27_CASES[b];if(!c||!a.length)return a;
+ const first=st27Text(a[0],c.open,'Летопись',{framing:'wide'});
+ const second=st27World('Герой',c.goal,'hero',STORY22_CHAPTERS[b].mood,{framing:'medium'});
+ return st27GAll([first,second]);
+};
+
+// Each encounter ends with the actual arena shot. Narrate why the person
+// became a guardian directly before the hostile confrontation; no generic
+// "you were a keeper once" repetition, no extra simulation or boss sprite.
+const st27IntroOld=story22BossIntro;
+story22BossIntro=function(b){
+ const a=st27IntroOld(b),c=STORY27_CASES[b];if(!a.length||!c)return a;
+ const at=a.findIndex(z=>z.scene==='world');if(at<0)return a;
+ const p=a.slice(0,at),live=a.slice(at),last=p.at(-1);
+ const narration=st27Hold(last,'Летопись',c.reason,{framing:'medium'});
+ live[0]=st27Text(live[0],c.guardian,STORY22_CHAPTERS[b].boss,{framing:'wide'});
+ if(b!==9)live.push(st27World('Герой',b===0?'Если корни держат печать, придётся её освободить. За ними моя единственная дорога.':c.bossGoal,'hero',STORY22_CHAPTERS[b].mood,{framing:'medium'}));
+ else {
+  live[1]=st27Text(live[1]||live[0],'Я знаю, что потеряю. Но смерть Аделы не даёт нам права отнимать жизнь и память у остальных.','Герой',{focus:'hero',framing:'medium'});
+  live.push(st27World('Альдар','Тогда испытай этот выбор сам. Если выдержишь — сними Корону с моей головы.','boss','dark',{framing:'wide'}));
+ }
+ return st27GAll([...p,narration,...live]);
+};
+
+const st27OutroOld=story22BossOutro;
+story22BossOutro=function(b){
+ const a=st27OutroOld(b),c=STORY27_CASES[b];if(!a.length||!c)return a;
+ // The actual dead boss remains on the arena. All historical shots after
+ // it keep their own staging. Only the live arena is used for the closing note.
+ const first=[
+  'Ливия давно ушла. Корона держала меня у её могилы. Теперь лес открыт. Пожалуйста, унеси её колокольчик.',
+  'Книга больше не стирается. Прочти последнюю страницу. Одно имя я всё-таки успел сохранить.',
+  'Я помню своё имя. Ирса. Печать больше не удерживает меня в этой воде. Передай запись Саве.',
+  'Я водил сорок три человека к морю. А потом остался один. Возьми компас: он всё ещё помнит дорогу.',
+  'Я выполнял приказ. Не хотел открывать дверь и узнавать правду. Возьми его, пока лёд отпускает руки.',
+  'Клеймо ещё цело? Орен сможет разомкнуть то, что я запер. Не дай ему стать вторым мной.',
+  'Я слышу тишину. Мост свободен. Ступай по дороге, которую мы пытались удержать для детей.',
+  'Печать рассыпается. Последнее отражение не принадлежит Короне. Посмотри на него внимательно.',
+  'Ты тоже попросишь ещё одну ночь. Знаю, как зовут ту, которую ты боишься потерять…',
+  'Я уже не помню её голоса. Дочь… как звали мою дочь? Почему я не могу вспомнить?',
+  'Звон стих. Я больше не слышу детских шагов. Она довела их до берега? Тогда можно отпустить верёвку.',
+  'Лазарь… Значит, меня тоже помнили. Забери реестр: там не номера, а люди.',
+  'Стрелка больше не держит меня. Возьми звёздное стекло. Селена записала минуту, когда мы потеряли утро.'
+ ][b];
+ a[0]=st27Text(a[0],first,a[0].speaker);
+ if(b===7){
+  // The actual historical scene already contains Mira and children. Add an
+  // explicit close cut showing the child receiving the torn map (the hero's
+  // past), then preserve the separate shot of Mira making her final choice.
+  const x=a.findIndex(z=>z.scene==='refuge');
+  if(x>=0){
+    a.splice(x,0,s22shot('refuge','Мира','Держи карту. Не возвращайся за мной. Иди на красную точку.',9,'rain','center',{
+      title:'ПАМЯТЬ · Обрывок карты',action:'evacuation',framing:'dialogue',
+      cast:[ST27A('mira','gesture',.475,.70,{prop:'map',row:6}),ST27A('child','idle',.525,.71,{row:7})]}),
+    s22shot('refuge','Голос ребёнка','А ты пойдёшь с нами? Я не хочу потерять тебя.',8,'rain','center',{
+      action:'arrival',framing:'dialogue',cast:[ST27A('mira','kneel',.475,.70,{row:6}),ST27A('child','idle',.525,.71,{prop:'map',row:7})]}),
+    s22shot('refuge','Мира','Я должна проверить ещё один дом. Слушай Эльну и не оглядывайся. Мы встретимся у красной точки.',10,'rain','center',{
+      action:'arrival',framing:'dialogue',cast:[ST27A('mira','gesture',.475,.70,{row:6}),ST27A('child','idle',.525,.71,{prop:'map',row:7})]}));
+  }
+  // Existing reflection farewell ends with the hero. Pay off the opening
+  // without inventing a new quest flag or a separate player copy.
+  let f=a.findIndex(z=>z.speaker==='Хранитель отражений');
+  if(f>=0)a[f]=st27Text(a[f],'Последняя клятва осталась без хозяина. Из круга ритуала она потянулась за тем, кого Мира вывела живым. Поэтому метка на твоей руке не даёт умереть, но забирает твоё давнее прошлое.');
+  let l=a.findLastIndex(z=>z.speaker==='Герой');
+  if(l>=0)a[l]=st27Text(a[l],'Голос из леса… это Мира. Ребёнок с картой — я. Она спасла меня, а сама вернулась в огонь. Всё это время я искал дорогу, по которой она вывела меня из столицы.');
+ }
+ if(b===9){
+  const i=a.findIndex(z=>z.speaker==='Альдар'&&z.scene!=='world');
+  if(i>=0)a[i]=st27Text(a[i],'Я обещал показать ей море. Потом решил, что могу купить это обещание целым королевством. Скажи мне хотя бы её имя. Я забыл его первым.');
+  const j=a.findIndex(z=>z.speaker==='Герой'&&z.scene==='palace');
+  if(j>=0)a[j]=st27Text(a[j],'Адела. Ей нравилось море и она хотела увидеть рассвет. Сегодня не тебе одному решать, кто должен остаться.');
+ }
+ const ending=st27World('Летопись',c.result,'hero',STORY22_CHAPTERS[b].mood,{title:'ПЕЧАТЬ СНЯТА · '+STORY22_CHAPTERS[b].title,framing:'medium',action:'arrival'});
+ // No new real corpse or ghost is created here; the existing renderer
+ // shows the persistent fallen body whenever the arena is visible.
+ return st27GAll([...a,ending]);
+};
+
+// Village conversations are the investigation's connective tissue. The player
+// learns what was found, why it matters, and whose testimony to seek next.
+const ST27_VILLAGE_LINES={
+ 1:[
+  'За лесом — огонь, крыши и колодец. Красная точка с обрывка карты совпадает с этим местом. Впервые этой ночью рядом слышны человеческие голоса.',
+  'Подожди! Дай посмотреть на этот клочок. Красная точка — как я отмечаю дороги. Откуда он у тебя?',
+  'Из леса, больше не помню. Был удар, а потом ожог вместо раны. В памяти голос: «Держи карту. Не возвращайся за мной».',
+  'Странно. Почерк похож на мой, но я не помню, когда рисовала эту дорогу. Меня зовут Мира. Не уходи пока: наш летописец знает старые знаки.',
+  'Твоя метка похожа на незамкнутую клятву Короны. Десять печатей держат её силу в землях, а ещё три возникли из обетов тех, кто спасал людей. Всего тринадцать. Страж в лесу был одной из них.',
+  'Значит, если освобождать тех, кого Корона удерживает, дороги будут открываться? И когда освободится последний, можно разомкнуть Корону?',
+  'Да. Пока они держат печати, в столицу не пройти. Но ты хотя бы можешь выйти за нашу границу. Метка вернёт тебя к жизни, а теперь и к этой статуе, если погибнешь. Я не знаю, почему выбрала именно тебя.',
+  'Вот новая карта. Красная точка — здесь, у колодца. Следующие следы ведут в Катакомбы. Найди книгу умерших: может, там сохранилось твоё имя. И пожалуйста, возвращайся.'
+ ],
+ 2:[
+  'Терен, в книге умерших осталось имя Миры. Посмотри на страницу. Ты же знаешь, что значит этот знак возле имени?',
+  'Имена могут повторяться. Дай книгу, я проверю дату. Не тревожь её прежде времени.',
+  'Ты закрыл строку рукой, ещё не прочитав. Если это не совпадение, почему скрываешь?',
+  'Я был при дворце, когда Корону надели. Того, что случилось с беженцами, не исправить одним разговором. Мне нужно сверить записи.',
+  'Я слышала вас. У меня нет воспоминаний о детстве. Но на обрывке карты такие же точки, как на моей. Может, книга не ошиблась?',
+  'Не буду требовать ответа, которого ещё нет. Мы найдём другие записи. Я узнаю, почему возвращаюсь после смерти, а ты — откуда помнишь карту.',
+  'Я отмечу монастырь. Там когда-то шли беженцы. Если найдёшь человека, который помнит мой почерк, спроси его обо мне.'
+ ],
+ 3:[
+  'Дневник Ирсы доказывает: настоем можно унять жар, но нельзя вернуть прошлое. Корона каждый день отнимает память. Лекарства от неё не существует.',
+  'Она уже знала это, но всё равно пыталась. Когда наконец остановилась, печать не дала ей уйти.',
+  'Тогда я буду лечить живых, а не обещать им невозможное. И запишу имя Ирсы. Может, память хоть на бумаге не исчезнет.',
+  'Сегодня я не могла вспомнить, как держать карандаш. Метка на твоей руке светится всё сильнее. Мне страшно, что скоро я не узнаю тебя.',
+  'Если забудешь, я представлюсь снова. Если нужно — каждый день. Только не прячься от меня.',
+  'Договорились. Посмотри: я отметила след каравана на западе. Его проводник вёз беженцев; может, он знает настоящую дорогу сюда.'
+ ],
+ 4:[
+  'Компас каравана указывает на наш колодец. А на старой карте Терена здесь отмечены кресты. Посмотри, они точно совпадают.',
+  'Кладбище. Почему все дороги беженцев возвращаются сюда, если тут не было деревни?',
+  'Поселения строили рядом с могилами. Не делайте выводов, пока я не сверю даты.',
+  'Терен, ты прятал книгу, теперь карту. Когда мне станет хуже, не говори, что это ещё одно совпадение.',
+  'Пожалуйста, дайте мне время. В реестре карантина может быть ответ, который вы ищете. Его вывезли в Серый лазарет.',
+  'Компас показывает сюда. Значит, хотя бы сейчас здесь есть те, кому я нужна. Найди реестр и возвращайся.'
+ ],
+ 5:[
+  'На севере закрыли последнюю печь по приказу Альдара. Он знал, что память исчезает. И всё же не снял Корону.',
+  'Я стоял рядом, когда он подписывал приказ. Один из тех, кого Корона вернула, был мне дорог. Я ждал чуда и молчал.',
+  'Ты видел чужих детей за запертой дверью и всё равно молчал?',
+  'Да. Это моя вина. Я сохранил чертежи кузнеца Гаррана. Он сделал Корону и потом пытался её разомкнуть.',
+  'Тогда помоги не оправдывать прошлое, а закончить его. Мне нужен настоящий способ освободить всех.',
+  'Гарран остался в Горне. Его ученик Орен здесь, в деревне. Принеси клеймо мастера — возможно, сохранилась форма замка.'
+ ],
+ 6:[
+  'Орен, Гарран передал тебе своё клеймо. Сказал, чтобы ты не забывал рукавицы.',
+  'Даже сейчас… Старик всё ещё боится, что я обожгусь. Я думал, он проклял меня за то, что я выбежал из кузницы.',
+  'Я мог вернуться. Но побоялся. И теперь клеймо на твоей ладони — единственное, что осталось от него.',
+  'Он хотел, чтобы ты жил. И знал, что сможешь сделать то, чего не смог он.',
+  'Я выкую ключ к Короне. Для последнего зубца нужно понять, куда ушёл свет. В обсерватории работала Селена; найди её записи. Это будет не меч, а ключ, которым можно отпустить мёртвых.'
+ ],
+ 7:[
+  'Окна в Эмберфорде одно за другим тухнут. На скамье остался шарф, но его хозяйка больше не вернулась. Статуя светится слабее.',
+  'Я обещал рассказать. Статуя стоит над кладбищем. Она удерживает души возвращённых Короной и не даёт им рассеяться. Многие жители давно погибли.',
+  'Поэтому компас показывал на кладбище. Поэтому метка тянет меня к статуе после смерти. И имя Миры… Ты знал?',
+  'Я знал про деревню, не про каждого. С каждой освобождённой печатью сила Короны ослабевает. Люди, которых статуя удерживает, начинают уходить. Я надеялся остановить это, но солгал вам обоим.',
+  'Я рисую карты, мерзну, смеюсь, жду возвращения. Если умерла тогда… Разве это всё не было жизнью?',
+  'Было. Ты не обязана перестать быть человеком только потому, что когда-то погибла. Мы найдём твою историю, даже если правда причинит боль.',
+  'Пожалуйста, дай мне побыть одной. Потом, если смогу, вернусь к колодцу. В кристаллах ещё хранятся отражения той ночи… Найди их.'
+ ],
+ 8:[
+  'Я вспомнила красную точку. Я вручила карту ребёнку у ворот и вернулась в охваченный огнём дом. Я больше не вышла.',
+  'В отражении тот ребёнок — это я. Твой голос вернул меня на дорогу в лесу, через восемнадцать лет. Ты уже однажды спасла мне жизнь.',
+  'Значит, я всё-таки довела тебя. Я так долго боялась, что ни один ребёнок не добрался до берега.',
+  'Ты не просто вернула меня тогда. Ты ждала здесь, снова помогла найти путь. Мне страшно потерять тебя, но я не хочу превратить тебя в ещё одну печать.',
+  'Возьми карту. На каждой красной точке есть имя. Если меня не станет, пусть дорога достанется тем, кто продолжит жить.',
+  'Ключ почти готов. Можно разбить Корону, но вместе с ней погибнут её украденные воспоминания. Если собрать достаточно имён и свидетельств, отпустишь души, сохранив их истории. Плата — твоя собственная память о путешествии.',
+  'То есть я перестану помнить даже этот разговор? А кто скажет мне, что ты существовала?',
+  'Тот, кто прочтёт Летопись. Я положу карту под стекло. Мы не можем удержать человека, но можем не дать миру забыть его.'
+ ],
+ 9:[
+  'До столицы осталась одна печать. Если хочешь сохранить имена, в Летописи должны быть не меньше шести восстановленных имён, три выполненных дела и три свидетельства: мой рассказ, ключ Орена и карта Миры.',
+  'Если всё собрано, смогу отпустить души, не отдав их имена Бездне? Но потеряю собственные воспоминания об этом пути?',
+  'Да. Иначе выбор другой: разбить Корону с её украденной памятью или надеть и снова удержать ночь. Никто не имеет права решать за тебя.',
+  'Не выбирай из страха потерять меня. Представь, что я однажды перестану узнавать тебя и снова буду рисовать эту дорогу. Это страшнее конца.',
+  'Мне страшно в любом случае. Но я не хочу снова и снова удерживать тебя у колодца ради себя, как Альдар удерживал дочь.',
+  'Проверь Летопись перед дорогой к трону. Я не смогу пойти с тобой. Если мир всё-таки увидит рассвет, я буду у горна. Приходи, даже если не вспомнишь, кто я.'
+ ],
+ 11:[
+  'Агата осталась у колокола. На бирке было твоё имя. Ты вела детей через затопленную переправу.',
+  'Узел… Я сама так связывала рукава, чтобы дети не разошлись в воде. Почему помню узел, но не её лицо?',
+  'Она погибла, удерживая путь. Её обет спасения стал ещё одной печатью Короны. Она не давала согласия на это.',
+  'Я обещала ей довести детей. Если бы хоть один из них нашёл дорогу сюда, это стоило бы всего.',
+  'На берегу был список спасённых. Я помогу его восстановить. Мира, тебе не нужно всякий раз заново переживать ту ночь.'
+ ],
+ 12:[
+  'Почерк Лазаря. Учитель никогда не позволял писать номер палаты вместо имени. Даже когда больных было слишком много.',
+  'Он отдал Короне своё имя, думая, что этим спасёт остальных. Корона превратила его обет в собственную клетку.',
+  'Спасибо, что принёс его список. Я буду хранить имена пациентов вместо стёртых номеров.',
+  'Печать Альдара стоит под приказом о карантине. Врач предупредил о забираемой памяти до того, как закрылись ворота.',
+  'Я знал. Всё ждал, что король исправит свою ошибку, а люди продолжали погибать. На севере остался ещё один приказ, связанный с Короной.',
+  'Я вспомнила руки детей у ворот. Они держались за рукава, чтобы их не разлучили. Пожалуйста, не дай их истории снова стать одним номером.'
+ ],
+ 13:[
+  'Звёздное стекло отзывается на клеймо Гаррана. Теперь знаю, как сделать последний зубец ключа. Корона удерживает сам рассвет.',
+  'Селена записала время: пять сорок семь. Хранитель пытался исправить часы и оказался внутри печати.',
+  'Три обета спасателей — Агаты, Лазаря и Хранителя — Корона забрала уже после первых десяти клятв. Теперь их нет в цепи. Впереди дорога эвакуации через небесные мосты.',
+  'Я рисую солнце одинаковым кружком, хотя не помню настоящего. Если ты увидишь его, расскажешь мне, какого оно цвета?',
+  'Мы посмотрим. Но только если ты сама захочешь остаться до утра.',
+  'Не обещай невозможного. Просто пообещай, что не оставишь людей в этой ночи. Мне этого хватит.'
+ ]
+};
+const st27VillageOld=story22VillageShots;
+story22VillageShots=function(id){
+ const a=st27VillageOld(id),lines=ST27_VILLAGE_LINES[id];
+ if(!lines||!a.length)return a;
+ const out=a.map((z,i)=>lines[i]?st27Text(z,lines[i]):z);
+ // End village dialogue with a brief real-world goal. Do not create another
+ // scene id or require a new action to proceed; follow the existing portal.
+ const c=STORY27_CASES[id-1];
+ if(c)out.push(st27World('Летопись',c.next,'hero','mist',{title:'СЛЕДУЮЩАЯ ДОРОГА',framing:'medium'}));
+ return st27GAll(out);
+};
+
+// The last scene of each ending speaks plainly about the cost. No new ending
+// gate; the secret still requires six names, three tasks and all three trusts.
+Object.assign(STORY22_ENDS.dawn,{body:'Разбить Корону. Наступит рассвет; мёртвые, удерживаемые статуей, исчезнут, включая Миру. Путник сохранит собственную память, но многие украденные имена навсегда исчезнут.',summary:'Первый рассвет за восемнадцать лет. Мира обрела покой. Путник сохранил память о ней и карту, но тысячи имён, украденных Короной, больше не вернуть.'});
+Object.assign(STORY22_ENDS.cycle,{body:'Стать новым носителем Короны. Мира и другие души пока останутся, но память продолжит исчезать. Ночь начнётся снова, а любимые станут незнакомцами.',summary:'Корона выбрала нового хозяина. У колодца Мира рисует карту и не узнаёт героя. Солнце не поднялось. Началась очередная ночь.'});
+Object.assign(STORY22_ENDS.chronicle,{body:'Разомкнуть Корону и сохранить имена в Летописи. Мёртвые обретут покой. Взамен Корона заберёт личную память путника об этом путешествии и его друзьях.',summary:'Корона рассыпалась, рассвет вернулся, имена остались в Летописи. Путник не помнит Миру, но её карта спасает других людей. Цена была уплачена добровольно.'});
+const st27EndOld=story22EndingShots;
+story22EndingShots=function(key){
+ const a=st27EndOld(key);if(!a.length)return a;
+ if(key==='dawn'){
+  a[0]=st27Text(a[0],'Разобью Корону — статуя отпустит мёртвых. Мира, Орен, Терен… Многие из тех, кто ждал меня, исчезнут. Чужие имена, украденные Короной, тоже не вернутся.');
+  a[1]=st27Text(a[1],'Я сохраню то, что успел узнать о них сам. Но не стану удерживать человека только потому, что боюсь остаться без него.');
+  a[a.length-1]=st27Text(a[a.length-1],'Странник берёт карту с пустой скамьи. Впервые память осталась с живым человеком, а душа Миры не обязана возвращаться. За деревней начинается утро.');
+ }else if(key==='cycle'){
+  a[0]=st27Text(a[0],'Если она уйдёт, я снова потеряю ту, кто спас меня. Я не могу второй раз остаться один. Мне нужно ещё время.');
+  a[1]=st27Text(a[1],'Я обещал Мире не повторять выбор Альдара. Но теперь сам прошу у Короны то, чего он просил ради Аделы.');
+  a[a.length-1]=st27Text(a[a.length-1],'Эмберфорд возвращается в ту же ночь. Мира опять ставит красную точку на чистой карте. Под короной медленно забывается её голос. Так начинается ещё один круг.');
+ }else if(key==='chronicle'){
+  a[0]=st27Text(a[0],'Я собрал имена, помог жителям, сохранил карту, ключ и свидетельство. Теперь Корона не сможет забрать их истории. Если нужна плата, пусть возьмёт мою память об этом пути.');
+  a[1]=st27Text(a[1],'Ты забудешь все голоса, которые привели тебя сюда. В том числе голос женщины, спасшей тебя в детстве. Сам не узнаешь, почему тебе так дорога красная точка.');
+  a[a.length-1]=st27Text(a[a.length-1],'На карте появилась новая дорога. Подпись Миры осталась. Человек, который так долго пытался найти её, идёт навстречу утру и не помнит почему. Но другие теперь смогут найти свой путь.');
+ }
+ return st27GAll(a);
+};
+// Existing memory collectibles remain optional. Their final beat now tells
+// the player why a recovered name matters before revealing later evidence.
+const st27MemOld=story23MemoryShot;
+story23MemoryShot=function(b){
+ const a=st27MemOld(b);if(a.length>1){
+  const suffix=' Имя останется в Летописи, даже если Корона попытается его стереть.';
+  a[1]=st27Text(a[1],a[1].text+suffix);
+ }
+ return st27GAll(a);
+};
+// Journal is still the actual pause/shop screen, with exactly the original
+// controls. Show the real checkpoint/stage and the last confirmed discovery.
+// No unearned plot spoilers: only viewed and sealed chapters show their result.
+function story27Objective(){
+ if(!P||!LVD)return 'Начать путешествие.';
+ const s=story22State(),ending=story22Ending();
+ if(ending)return STORY22_ENDS[ending].summary;
+ if(LVD.vil&&P.respawn18&&Number.isInteger(P.respawn18.li)){
+  const li=P.respawn18.li,b=region23(li);return 'Статуя вернула тебя в Эмберфорд. Подойди к порталу возвращения, чтобы продолжить «'+STORY22_CHAPTERS[b].title+'», этап '+(step23(li)+1)+' из '+chapterStages23(b)+'.';
+ }
+ if(LVD.vil){
+  const n=LVD.next,b=region23(n),d=STORY22_CHAPTERS[b];
+  if(!d)return 'Поговори с жителями и продолжай путь через портал.';
+  const prev=story23VillagePrevious(n);return (STORY27_CASES[prev]?.next||'Подготовься к следующему пути.')+' Следующая глава: «'+d.title+'».';
+ }
+ const b=region23(LI),c=STORY27_CASES[b],d=STORY22_CHAPTERS[b];
+ if(!c||!d)return 'Продолжай путь.';
+ if(s.seals[b]&&LVD.boss&&!enemies.some(e=>e.boss&&e.hp>0))return c.next;
+ if(LVD.boss)return 'Глава '+(chapterOrder23(b)+1)+' · Последний этап. '+c.bossGoal;
+ return 'Глава '+(chapterOrder23(b)+1)+' · Этап '+(step23(LI)+1)+' из '+chapterStages23(b)+'. '+c.goal+' Продолжай через проход в конце этапа.';
+}
+story22Journal=function(){
+ const s=story22State(),g=story22Progress(),b=story22VillagePhase(),endKey=story22Ending();
+ const current=LVD?.vil?(P?.respawn18?.li??LVD.next):LI,d0=STORY22_CHAPTERS[region23(current)];
+ const p=story22Panel('Пепел короны','ЛЕТОПИСЬ · ГЛАВНАЯ ИСТОРИЯ',endKey?STORY22_ENDS[endKey].summary:s.seals[0]?'Освобождай хранителей печатей, собирай имена и найди способ разомкнуть Корону.':'Найди выход из леса и того, кто оставил обрывок карты.');
+ const done=STORY23_ORDER.filter(i=>s.seals[i]&&s.seen['outro'+i]),last=done.at(-1);
+ if(!endKey){
+  const info=story22Node(p,'article','story22-entry');
+  story22Node(info,'small','story22-entry-num','ЧТО ПРОИЗОШЛО');
+  story22Node(info,'p','story22-note',last!=null?STORY27_CASES[last].result:(testMode14||testRun14)?'Испытание из Атласа. Пропущенные главы не считаются пройденными; в летописи показываются только подтверждённые находки.':'Ты очнулся в лесу после смертельного удара. Метка сохранила твою жизнь; обрывок карты и незнакомый голос — единственные свидетельства прошлого.');
+  const q=story22Node(p,'article','story22-entry');
+  story22Node(q,'small','story22-entry-num','КУДА ИДТИ');
+  story22Node(q,'p','story22-note',story27Objective());
+ }
+ const progress=story22Node(p,'div','story22-meter');story22Node(progress,'span','',(testMode14||testRun14)&&LVD?.vil?'Этап испытания · фаза деревни '+b+' / 13':'Печати '+b+' / 13');const track=story22Node(progress,'div','story22-track');story22Node(track,'i').style.width=(100*b/13)+'%';
+ story22Node(p,'p','story22-hint',endKey?'Путешествие закончено. Деревню можно исследовать.':'Золотые метки на дорогах содержат имена. Не пропускай поручения и разговоры жителей. После Горна поговори с Ореном, после Неба — с Тереном, после Кристаллов — с Мирой.');
+ const stats=story22Node(p,'aside','story22-counters');
+ for(const [name,value] of [['Имена',g.names+' / 6'],['Помощь жителям',g.help+' / 3'],['Доверие',g.trust+' / 3']]){const r=story22Node(stats,'div','story22-counter');story22Node(r,'strong','',value);story22Node(r,'small','',name)}
+ if(!endKey)story22Node(p,'p','story22-hint',g.ready?'Летопись, карта и ключ собраны. Открыта третья возможность.':'Имена из добровольных поручений тоже считаются. Не упускай возможность поговорить с теми, кто ждёт тебя в деревне.');
+ const list=story22Node(p,'div','story22-list');
+ for(const i of STORY23_ORDER){
+  const d=STORY22_CHAPTERS[i],ord=chapterOrder23(i),row=story22Node(list,'article','story22-entry'),known=ord<=b||story22Test()||s.seals[i];
+  story22Node(row,'small','story22-entry-num',String(ord+1).padStart(2,'0')+' · '+(s.seals[i]?'Печать снята':known?'Путь открыт':'Впереди'));
+  story22Node(row,'strong','',known?d.title:'Неизвестный край');
+  if(s.seen['outro'+i]&&s.seals[i])story22Node(row,'p','story22-note',STORY27_CASES[i].result);
+  if(s.memory[i]||P.q21?.r?.[i]?.claimed)story22Node(row,'p','story22-memory',s.memory[i]?'Имя: '+d.name:'История местных жителей записана');
+ }
+ const f=story22Node(p,'footer','story22-actions');
+ if(story22Test()&&!STORY22_TEST_BYPASS)story22Button(f,'Просмотреть катсцены · ТЕСТ','previewmenu');
+ story22Button(f,'Назад','backjournal');
 };
 
 let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=last?Math.min(.075,Math.max(0,(t-last)/1000||0)):.016;last=t;try{if(cinema22Active())cinema22Frame(t);else{if(ST==='play')runFrame21(dt);if(cinema22Active())cinema22Frame(t);else draw(t)}}catch(e){showFault(e)}requestAnimationFrame(loop)}
