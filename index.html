@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Эмберфорд: Пепел короны — v25</title>
+<title>Эмберфорд: Пепел короны — v26</title>
 <meta name="claude:search" content="Пиксельная экшен-RPG с забегом на девяносто уровней: три сердца, никаких чекпоинтов, виды сверху и сбоку, десять биомов и десять боссов с уникальными атаками и оружием, ручной выстрел и супервыстрел для дальнобойного оружия, анимации ходьбы и ударов. Играется пальцами на телефоне вертикально и горизонтально, а также с клавиатуры.">
 <style>
 :root{--bg:#0d0b14;--ui:#f2e9d8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2082,7 +2082,7 @@ function coverArt(){if(cover9)return cover9;const[c,x]=cvs(320,180),r=sr(211);co
  return cover9=c}
 const drawOld9=draw;draw=function(t){if(ST!=='menu')return drawOld9(t);cx.fillStyle='#192b31';cx.fillRect(0,0,W,H);const c=coverArt(),scale=Math.max(W/c.width,H*.62/c.height),ww=c.width*scale,hh=c.height*scale;cx.drawImage(c,Math.round((W-ww)/2),0,Math.round(ww),Math.round(hh));cx.fillStyle='#131c1e';cx.fillRect(0,hh,W,H-hh)};
 const oldMenu9=menu;menu=function(t,s,b){$('#menu').classList.remove('home');oldMenu9(t,s,b)};
-title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 25<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
+title=function(){ST='menu';const m=$('#menu');menu('','',[]);m.classList.add('home');m.innerHTML='<div class="brand">Эмберфорд</div><div class="subtitle">Пепел короны</div><p class="intro">Тринадцать земель. Тринадцать владык. Один путь к павшей короне.</p><div class="sectionHead">Выбери странника</div><div class="classes"></div><div class="sectionHead">Своя история</div><div class="row">'+['Странствие','Испытание'].map((n,i)=>'<button class="cc'+(SEL.h===i?' on':'')+'" data-h="'+i+'">'+n+'<small>'+(i?'3 сердца · без сохранений':'6 сердец · контрольные точки')+'</small></button>').join('')+'</div><button class="primary" data-a="start">Начать странствие</button>'+(hasCk()?'<button data-a="cont">Продолжить путь</button>':'')+'<div class="record">Лучший путь: '+best()+' / 90 · Версия 26<br>Клавиатура: WASD · J удар · K тяжёлый · Space рывок · F действие</div>';
  CL.forEach((cl,i)=>{let b=document.createElement('button');b.className='cc'+(SEL.c===i?' on':'');b.dataset.c=i;let im=document.createElement('canvas');im.width=16;im.height=21;im.getContext('2d').drawImage(PFC[i].d[0],0,0);b.append(im);b.insertAdjacentHTML('beforeend','<strong>'+cl.n+'</strong><small>'+cl.d.split('.')[0]+'</small>');m.querySelector('.classes').append(b)})};
 // Clearer path and scenery without oversized mixed-resolution stickers.
 forestDecor=function(t,vil){const g=LV.g,w=LV.w,h=LV.h,bi=theme23(LVD.i);let x0=Math.max(1,cam.x/TS|0),x1=Math.min(w-2,(cam.x+W)/TS+2|0),y0=Math.max(1,(cam.y/TS|0)-2),y1=Math.min(h-2,(cam.y+H)/TS+2|0);
@@ -2284,7 +2284,7 @@ forestDecor=function(t,vil){if(vil||!LV||!texReady10)return;const w=LV.w,h=LV.h,
  if(g[i]===1&&r%9===0&&[g[i-1],g[i+1],g[i-w],g[i+w]].filter(v=>v===1).length<=2){const n=bi===0||bi===2?(r%3===0?'oak2':'oak'):bi===3?'rock':bi===4||bi===7?'pine':bi===5||bi===8?'rock':'fir';stamp10(cx,n,wx-18,wy-33,36,37)}
  else if(g[i]===0&&r%53===0&&(!LV.path||!LV.path.has(i))){const n=bi===0||bi===2?['bush','flowerpink','flowerwhite','rock'][r%4]:['rock','stump','bush2'][r%3];stamp10(cx,n,wx-5,wy-9,11,11)}
  }};
-const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / F'};
+const oldTitle10=title;title=function(){oldTitle10();if(texReady10){const buttons=$('#menu').querySelectorAll('[data-c]');buttons.forEach((b,i)=>{const can=b.querySelector('canvas'),im=asset10('hero_0_0');if(can&&im){can.width=im.width;can.height=im.height;can.getContext('2d').drawImage(im,0,0)}})}const r=$('#menu .record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / F'};
 const oldCover10=coverArt;coverArt=function(){const c=oldCover10();if(texReady10&&!c._v10){const x=c.getContext('2d');x.fillStyle='#192d2e';x.fillRect(141,118,40,44);stamp10(x,'hero_0_0',143,118,38,44);c._v10=true}return c};
 // Faster, wider weapons with genuine build roles. Low stamina still matters.
 const P10={sword:[.28,.40,7,30,.83],dagger:[.18,.38,5,25,.75],axe:[.38,.47,10,32,1],
@@ -2424,7 +2424,7 @@ function stamp11(ctx,key,x,y,w,h){const im=asset11(key);if(!im)return false;cons
 const classKeys11=['hero','female','berserk'];
 function baseHero11(cls,row,frame){let cl=clampClass11(cls),im=cl===0?asset10('hero_'+row+'_'+frame):asset11(classKeys11[cl]+'_'+row+'_'+frame);return im||PFC[cl].d[frame%3]}
 function clampClass11(i){return Math.max(0,Math.min(2,Number(i)||0))}
-const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 25 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
+const previousTitle11=title;title=function(){previousTitle11();const m=$('#menu');const choices=m.querySelectorAll('[data-c]');choices.forEach((b,i)=>{const canvas=b.querySelector('canvas'),im=baseHero11(i,0,0);if(canvas&&im){canvas.width=im.width;canvas.height=im.height;canvas.getContext('2d').imageSmoothingEnabled=false;canvas.getContext('2d').drawImage(im,0,0)}});const rec=m.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 26 · WASD / J / K / F';const start=m.querySelector('[data-a="start"]'),cont=m.querySelector('[data-a="cont"]');[start,cont].filter(Boolean).forEach(b=>{b.disabled=loading11;if(loading11)b.textContent='Загрузка графики…'});if(failed11&&rec)rec.textContent='Не удалось загрузить часть графики · версия 11'};
 const baseCover11=coverArt;coverArt=function(){const c=baseCover11();if(ready11&&c._class11!==SEL.c){const x=c.getContext('2d'),im=baseHero11(SEL.c,0,0);x.fillStyle='#192d2e';x.fillRect(141,118,40,44);const h=43,w=h*im.width/im.height;x.drawImage(im,161-w/2,119,w,h);c._class11=SEL.c}return c};
 // Restore the textured grass/cobblestone from v9. The original atlas now
 // supplements terrain again, while real tree sprites occupy obstacle tiles.
@@ -3397,7 +3397,7 @@ fit12();
 function layout12(){const b=$('#btns');if(!b)return;if(LVD?.v==='s')b.classList.add('side12');else b.classList.remove('side12')}
 const oldHudHero12=hud;hud=function(){layout12();oldHudHero12()};const oldBarHero12=wbar;wbar=function(){oldBarHero12();layout12()};
 // The class picker never shows the provisional idle asset if the proper frame atlas is still decoding.
-const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / F'};
+const oldTitleHero12=title;title=function(){oldTitleHero12();const m=$('#menu'),busy=!heroReady12&&!heroFailed12;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Загрузка графики…'};const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / F'};
 // Directional original villagers; the two roaming villagers retain their
 // native articulated walk sprites from the expansion module.
 function hasNpcArt12(k){return heroReady12&&k!=='huntress12'&&k!=='chronicler12'&&!!HERO_MAP12['npc12_'+k+'_0']}
@@ -4299,7 +4299,7 @@ function drawProjectile13(p,t){const kind=p.kind13||p.w10?.k||(p.f?'magic':'enem
  else if(kind==='wand'||kind==='magic'){cx.globalAlpha=.34;pixPoly13(cx,p.c||'#a6caf0',[[4,0],[0,-3],[-5,0],[0,3]]);cx.globalAlpha=1;pixPoly13(cx,p.c||'#a6caf0',[[3,0],[0,-2.3],[-3,0],[0,2.3]]);pixPoly13(cx,'#f3edc8',[[1.5,0],[0,-1],[-1.5,0],[0,1]])}
  else{cx.fillStyle='#633d35';cx.fillRect(-4,-2,7,4);cx.fillStyle=p.c||'#e6a16c';cx.fillRect(-2,-1.4,5,2.8);cx.fillStyle='#f1d0ab';cx.fillRect(1,-.6,2,1.2)}
  cx.restore()}
-const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const titleAttack13Prev=title;title=function(){titleAttack13Prev();const m=$('#menu'),busy=!attackReady13&&!attackFailed13;for(const b of [m.querySelector('[data-a="start"]'),m.querySelector('[data-a="cont"]')])if(b&&busy){b.disabled=true;b.textContent='Подготовка кадров…'}const r=m.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // ===== Emberford 13: separate quick-select potion slot and healing-first loot =====
 // A native button is distinct from the flask action: switching never consumes a dose.
@@ -4811,7 +4811,7 @@ function drawCombatHero15(t){const wp=WP[P.ws[P.wi]],a=P.action,w=a?.w||wp;if(!w
  if(back){equip();renderBody()}else{renderBody();equip();cx.fillStyle='#594337';cx.fillRect(q13(grip.x-.5),q13(grip.y-.5),1,1);cx.fillStyle=P.ar?'#b09a80':'#c8a07b';cx.fillRect(q13(grip.x),q13(grip.y-.5),.5,.5)}cx.restore();if(a)detailTrail15(w,s,a,ph,aim,px,P.y,dir)
 }
 drawHero10=drawCombatHero15;
-const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const combatTitle15Prev=title;title=function(){combatTitle15Prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // EMBERFORD v14: voluntary, sandboxed session test mode. Never stored in a save.
 let testMode14=false,testRun14=false,testSafe14=null;
@@ -6136,7 +6136,7 @@ function drawCombatHero16(t){
  cx.restore();if(a)weaponTrail16(w,s,a,ph,aim,side,sign,r,px,P.y);
 }
 drawHero10=drawCombatHero16;
-const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const title16prev=title;title=function(){title16prev();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // Extracted from owner-supplied sprite sheet; native opaque pixel art and original animation frames.
 const H17PAL=["#000000","#f8eed8","#e7dac1","#e2cfb2","#d7cdb2","#d2c1a7","#b5a692","#a79e8d","#a09581","#9a8f7a","#928572","#7c756b","#6f675b","#6e5e4a","#665c4d","#5e5a59","#5e5847","#5f513e","#54504a","#554a3b","#53422d","#4a4749","#4a4439","#483d37","#483920","#403e40","#403c2f","#3c383a","#3f3829","#3c3436","#343334","#403420","#373324","#3f2d1a","#382c20","#342d2f","#342b1b","#2f2d2e","#2c292d","#2e2b1f","#2c271e","#342413","#2c241c","#282426","#282317","#2e1f0e","#271f17","#2a1b0b","#291504","#232320","#221f1d","#201d20","#211d12","#211a1b","#211909","#1a191b","#1a180f","#1d1413","#201402","#161417","#16130a","#190f08","#190b04","#0f0d0b","#0b0504"];
@@ -7420,7 +7420,7 @@ const staminaPlayer17=player;player=function(dt){if(ST!=='play'||!P)return stami
 // The top boss UI is a single compact DOM bar. On boss maps other counters
 // move down just enough to avoid overlap. Actual boss HP and poise untouched.
 const previousHUD17=hud;hud=function(){previousHUD17();if(ST!=='play')return;const el=$('#hud10'),boss=enemies.find(e=>e.boss&&e.hp>0);if(el)el.classList.toggle('boss17active',!!boss);if(boss){const toast=$('#toast10');if(toast)toast.style.top='95px';const fill=$('#bossfill10');if(fill)fill.style.width=(100*cl(boss.hp/boss.mhp,0,1))+'%';const st=$('#bossstance10');if(st)st.style.transform='scaleX('+cl(boss.pz/(boss.pzmax17||boss.mhp*.14),0,1)+')'}};
-const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const previousTitle17=title;title=function(){previousTitle17();const el=$('#menu')?.querySelector('.record');if(el)el.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // Emberford XVII — one canonical price list, applied before shop UI and purchase checks.
 // A player pays for convenience: stronger healing NEVER undercuts its constituent small potions.
@@ -8261,7 +8261,7 @@ drawHero10=drawCombatHero18;
 // User asked for a modest real boss HP increase as well as a wider display.
 // Retain the progression/attack scripts and all poise/recovery windows.
 for(let i=0;i<BS.length;i++)BS[i].hp=Math.ceil(BS[i].hp*1.10);
-const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const prevTitle18=title;title=function(){prevTitle18();const rec=$('#menu')?.querySelector('.record');if(rec)rec.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // EMBERFORD XVIII: persistent, physically small village revival shrine.
 // A death is committed after the combat tick. Keep the failed encounter's
@@ -9200,7 +9200,7 @@ function drawCombatHero19(t){
  cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
 }
 drawHero10=drawCombatHero19;
-const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 25 · WASD / J / K / E / F'};
+const v19TitlePrev=title;title=function(){v19TitlePrev();const r=$('#menu')?.querySelector('.record');if(r)r.textContent='90 уровней · Версия 26 · WASD / J / K / E / F'};
 
 // Emberford v19 · one captured pointer owns each action. Existing keyboard
 // bindings remain untouched, and the original pr/hold10 input contract is
@@ -11850,7 +11850,7 @@ draw=function(t){const res=cover22DrawPrev(t);if(ST==='menu'){
  cx.save();cx.globalAlpha=.68;
  for(let i=0;i<24;i++){let xx=((i*43.791+Math.sin(t*.00065+i)*14+t*.003*(i%3+1))%W+W)%W, yy=H*.53-((t*.007*(i%3+1)+i*17.82)%(H*.52));cx.fillStyle=i%4===0?'#e7cb8e':i%3===0?'#a36749':'#6e735c';cx.fillRect(Math.floor(xx),Math.floor(yy),i%8===0?2:1,1)}cx.restore();}return res;};
 const cover22TitlePrev=title;
-title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 25';m.classList.add('cover22-home')}return result};
+title=function(...args){const result=cover22TitlePrev(...args),m=$('#menu');if(m&&m.nodeType===1){const intro=m.querySelector('.intro'),crest=m.querySelector('.ui21-crest'),rec=m.querySelector('.record');if(intro)intro.textContent='В мире, где никто не может умереть, самым страшным становится то, что люди забывают, ради чего жили.';if(crest)crest.textContent='✦  XVIII  ✦';if(rec)rec.textContent='Сюжетная кампания · 13 глав · 90 этапов · Версия 26';m.classList.add('cover22-home')}return result};
 const cover22MenuPrev=menu;
 menu=function(...args){$('#menu').classList.remove('cover22-home');return cover22MenuPrev(...args)};
 
@@ -16046,6 +16046,930 @@ cinema22Frame=function(t){
  const s=c.shot;
  if(!s.scene||s.scene==='world')c22World(c,t);else c22Custom(c,t);
  c22Atmos(c);
+};
+
+
+// XXVI — directional native eye clusters, controlled material ramps.
+// No change to a character's dimensions, movement, anchors or equipment identity.
+const FACE26_COLORS=[['#d8b69b','#61594b','#676f8a'],['#e1b695','#9e6548','#487a7b'],['#c8a287','#75513c','#79674a']];
+const f26mix=(a,b,t)=>h17hex(h17mix(a,b,t));
+const f26visible=r=>[0,1,4,6,7].includes(r);
+function f26Face(p,row,skin,hair,iris,detail='',female=false){
+ if(!f26visible(row))return p;
+ const front=row===4,profile=row>=6,mirror=row===1||row===7,center=front?24:26,mask=p.slice();
+ const ink='#33272c',shade=f26mix(skin,'#77504e',.4),light=f26mix(skin,'#f9dfbb',.43),cheek=f26mix(skin,'#af7469',.25),deep=f26mix(skin,'#684b4c',.66),lash=f26mix(hair,ink,.68);
+ // A 4x4 eye is a deliberate shape: upper lid, lower lid, sclera and colored
+ // iris/pupil. Light sclera has two sampling rows, not a dot of dark pixels.
+ const white=f26mix('#f4eee8',skin,.12),pearl=f26mix('#e8e2d9',skin,.18),idark=f26mix(iris,'#2c303a',.4),imid=f26mix(iris,'#9fb5bb',.16),pupil=f26mix(iris,'#26242d',.72);
+ const mx=x=>mirror?47-x:x;
+ const dot=(x,y,c)=>{x=mx(x);if(h17alpha(mask,x,y))h17pix(p,x,y,c)};
+ const band=(l,r,y,c)=>{for(let x=l;x<=r;x++)dot(x,y,c)};
+ // Repaint the entire face plane as coherent light, middle and cheek planes.
+ // Face silhouette is unchanged, and the back of a head is never given eyes.
+ const rows=front?[[21,27],[20,28],[19,28],[19,28],[20,28],[20,27],[21,26],[22,25]]:profile?[[24,28],[22,29],[22,29],[22,30],[22,29],[23,28],[23,27],[24,27]]:[[23,28],[21,29],[21,29],[21,30],[21,30],[22,29],[23,28],[24,27]];
+ for(let j=0;j<rows.length;j++){
+  const [l,r]=rows[j],y=j+16;
+  for(let x=l;x<=r;x++){
+   let c=y===23?shade:x===l?shade:x===r&&y>19?cheek:y<=21?skin:cheek;
+   if(y===16&&Math.abs(x-center)<=2||y===17&&x>l&&x<r||y===20&&x===center)c=light;
+   if(y===22&&x===center)c=light;
+   dot(x,y,c);
+  }
+ }
+ // The front uses two separate eyes, quarter uses a narrower far eye, and
+ // profile has the one visible eye aimed towards the nose. A bright bridge
+ // between the eyes is important at the smaller map raster.
+ const eye=(l,w,look=1)=>{
+   // The eyelid is stepped, leaving a bright upper corner; the long vertical
+   // iris is two native cells high, with a separately colored lower edge.
+   // Narrower eyes with much more space between them read as faces, not goggles.
+   const whiteX=look>0?l:l+2,irisX=look>0?l+1:l,pupilX=look>0?l+2:l+1;
+   dot(irisX,17,lash);dot(pupilX,17,lash);
+   dot(whiteX,17,skin);
+   dot(whiteX,18,white);dot(irisX,18,pupil);dot(pupilX,18,idark);
+   dot(whiteX,19,pearl);dot(irisX,19,imid);dot(pupilX,19,pupil);
+   dot(whiteX,20,skin);dot(irisX,20,skin);dot(pupilX,20,cheek);
+   // Gentle sloping inner brow on serious/older characters; don't project
+   // directly into the face or give identical wide-eyed expression to all.
+   if(['scar','brow','stubble','beard'].includes(detail)){
+     dot(pupilX,16,shade);dot(whiteX,17,shade);
+   }
+ };
+ if(front){eye(21,3,1);eye(25,3,-1);dot(24,18,light);dot(24,19,skin);dot(21,16,f26mix(hair,ink,.2));dot(22,16,f26mix(hair,ink,.18));dot(20,17,f26mix(hair,ink,.4))}
+ else if(profile){eye(24,3,1)}
+ else{eye(22,3,1);eye(27,3,1)}
+ // The lower eyelids end above the cheeks. Nose is a single coherent light
+ // ridge; the mouth is a restrained warm shadow, never another dark square.
+ if(front){dot(24,21,light);band(23,24,22,shade)}
+ else {dot(29,20,light);dot(29,21,shade);band(profile?26:25,27,22,shade)}
+ if(female){dot(front?20:22,21,cheek);if(front)dot(27,21,cheek)}
+ if(detail==='scar'){dot(front?19:22,20,deep);dot(front?20:23,21,deep)}
+ if(detail==='freckle'){dot(front?20:22,21,shade)}
+ if(detail==='glasses'){
+   // Slim brass bridge only, and outside corners; don't paint through iris.
+   if(front){dot(24,17,'#b89f78');dot(19,18,'#8e795d');dot(29,18,'#8e795d')}
+   else{dot(profile?23:26,17,'#a79377');dot(profile?23:21,18,'#8e795d')}
+ }
+ // Honor the older men's existing beard and mouth silhouette. Recreate
+ // joined beard masses beneath the eyes, with shadow at jaw and light edge.
+ if(!female&&['beard','stubble','moustache'].includes(detail)){
+   const h=f26mix(hair,ink,.24),hs=f26mix(hair,ink,.55),hl=f26mix(hair,'#e2c5a5',.25);
+   if(detail==='beard'){
+    for(let y=21;y<=25;y++){const w=y===21?2:y===22?3:y===23?3:y===24?2:1;for(let x=center-w;x<=center+w;x++)dot(x,y,y===25||x===center+w?hs:x===center-w+1?hl:h)}
+    band(center-1,center,22,hs);
+   }else if(detail==='moustache'){band(center-2,center+2,22,hs);band(center-1,center,21,h)}
+   else {dot(center-3,22,hs);dot(center+2,22,hs)}
+ }
+ return p;
+}
+// Keep every pixel of the authentic native silhouette. Sweep a few large
+// angled hair locks over the upper skull; no per-pixel brightness speckling.
+function f26Hair(p,row,hair,src=p,top=10){
+ const back=!f26visible(row),front=row===4||row===5,sign=[1,-1,-1,1,1,-1,1,-1][row],center=h17mean(src,top+2,top+7,24),
+ ink='#28232a',shade=f26mix(hair,ink,.55),mid=f26mix(hair,ink,.16),lite=f26mix(hair,'#d7bca2',.23),gleam=f26mix(hair,'#e7d4be',.39);
+ const map=(x,y)=>h17alpha(src,x,y),mask=p.slice();
+ for(let y=top;y<=(back?23:17);y++)for(let x=14;x<34;x++){
+  if(!map(x,y)||!h17alpha(mask,x,y))continue;
+  const u=(x-center)*sign,v=y-top;
+  if(!back&&y>=16){
+   // Directional bangs retain the shape at the far temple, and the face
+   // painter then opens the proper visible face plane.
+   if(y===17&&(front?Math.abs(u)<4:u>=-1)||h17face(h17color(mask,x,y)))continue;
+  }
+  let edge=!map(x-1,y)||!map(x+1,y)||!map(x,y-1),c=edge?ink:shade;
+  if(!edge){
+    // Angled coherent locks follow direction and preserve a dark outer mass.
+    const a=front?u+v*.45:u-v*.44;
+    c=a<-3||a>4?shade:a<-1?lite:mid;
+    if(v<=4&&a>=-2.7&&a<=.3)c=lite;
+    if(v>=2&&v<=4&&a>=-3.1&&a<=-1.6)c=gleam;
+    if(v>=5&&a>=1&&a<=2.4)c=lite;
+    if(v>=7&&a>=-2&&a<=-1)c=shade;
+    if(back&&v>=9&&((u<=-1&&u>-4)||(u>=2&&u<=4)))c=shade;
+  }
+  h17pix(p,x,y,c)
+ }
+ return p;
+}
+const FACE26_BASE_PALETTE=['#211c20','#302a29','#433a33','#594b3b','#76654e','#99846a','#bca78b','#e2ccb0','#3d3945','#625d68','#807d82'];
+const FACE26_BODY_CACHE=new Map();
+function f26Palette(style){
+ const pal=h17palette(style),leather='#66503d',lshade='#44372f',skin=style.skin||'#d8b59a';
+ return [...new Set([pal.x,pal.a,pal.b,pal.c,pal.d,pal.e,pal.r,pal.t,pal.u,pal.g,pal.k,pal.v,leather,lshade,'#29282c','#49434a','#756b63',skin,f26mix(skin,'#654b42',.45)])];
+}
+function f26Garments(p,palette,top=25,end=43){
+ const colors=palette.map(c=>[c,h17rgb(c)]),memo=new Map(),orig=p.slice(),q=p.slice(),distance=(a,b)=>(a[0]-b[0])**2*.8+(a[1]-b[1])**2*1.25+(a[2]-b[2])**2;
+ const nearest=c=>{const k=c.join(',');if(memo.has(k))return memo.get(k);let best=colors[0],dist=1e9;for(const z of colors){const n=distance(c,z[1]);if(n<dist){best=z;dist=n}}memo.set(k,best[0]);return best[0]};
+ // Restrict palette, retaining outline, color families and existing armor
+ // geometry. Single-pixel tone jitter is suppressed only when neighbours
+ // strongly agree; intentionally bright emblems/rivets are preserved.
+ for(let y=top;y<=end;y++)for(let x=10;x<38;x++)if(h17alpha(orig,x,y))h17pix(q,x,y,nearest(h17color(orig,x,y)));
+ for(let y=top+1;y<end;y++)for(let x=11;x<37;x++)if(h17alpha(q,x,y)){
+  const c=h17color(q,x,y),n=[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>h17alpha(q,a,b)).map(([a,b])=>h17color(q,a,b));
+  let best=null,num=0;
+  for(let z of n){const nn=n.filter(k=>distance(k,z)<1).length;if(nn>num){num=nn;best=z}}
+  const change=num>=3&&best&&distance(c,best)<4500&&h17lum(c)>45&&h17lum(c)<195;
+  h17pix(p,x,y,change?best:c)
+ }
+ for(let y=top;y<=end;y++)for(let x=10;x<38;x++)if(h17alpha(q,x,y)&&(y===top||y===end||x===10||x===37))h17pix(p,x,y,h17color(q,x,y));
+ return p
+}
+const F26SRC=new Map();
+h19source=function(row,pose,frame){
+ const key=[row,pose,frame].join('|');let p=F26SRC.get(key);
+ if(!p){
+  p=h25SrcBefore(row,pose,frame);
+  f26Hair(p,row,FACE26_COLORS[0][1]);f26Face(p,row,...FACE26_COLORS[0]);
+  F26SRC.set(key,p);
+ }
+ return p.slice()
+};
+h19base=function(cls,row,pose,frame){
+ const p=h25BaseBefore(cls,row,pose,frame),style=h17style(null,cls);
+ // Original base face or class-specific hair/tails/horns from the authentic
+ // base cutter. Keep horn over the forehead; repaint only native skull mask.
+ if(cls>0){const src=h19source(row,pose,frame);f26Hair(p,row,FACE26_COLORS[cls][1],src);f26Face(p,row,...FACE26_COLORS[cls],'',cls===1)}
+ return f26Garments(p,cls===0?FACE26_BASE_PALETTE:f26Palette(style))
+};
+const f26TailorBefore=h19tailor;
+h19tailor=function(origin,a,cls,row,pose){
+ const out=f26TailorBefore(origin,a,cls,row,pose);
+ f26Garments(out.p,f26Palette(out.style));
+ return out
+};
+H19CACHE.clear();
+// NPCs use the same face design but keep their individual hair, hats, beard,
+// eyewear and clothes. We overwrite the face deliberately as the final step;
+// no stale dark square or old eye painted over the new eye cluster.
+const f26NPCHeadBefore=n24head;
+n24head=function(p,src,s,row,key){
+ f26NPCHeadBefore(p,src,s,row,key);
+ const hair=s.n23.hair;
+ if(!['hood','hoodbraid','bonnet','veil','merchantcap','eldercap','guardcap','goggles','crown','baldbeard'].includes(hair))f26Hair(p,row,s.hair,src);
+ f26Face(p,row,s.skin,s.hair,s.n23.eye,s.n23.detail,N24FEMALE.has(key));
+};
+const f26NPCOutfitBefore=n24outfit;
+n24outfit=function(p,src,s,key,row){
+ f26NPCOutfitBefore(p,src,s,key,row);
+ f26Garments(p,f26Palette(n24style(s,key)))
+};
+N24CACHE.clear();
+
+// XXVI — directional native gait and anatomically layered combat.
+// The authored eight-direction poses already contain complete shoulders,
+// sleeves, wrists and boots. Do not stack a mechanical second set of arms
+// over them just because the character is moving. All changes are visual.
+const motion26GripPrev=grip19;
+function m26Dot(a,b){return a.x*b.x+a.y*b.y}
+function m26Elbow(sh,h,mid,axis,avoidBlade,back){
+ // This is a projection of a bent arm in three dimensions. At near-body
+ // poses its apparent length is shorter, not a fully projected rigid hinge.
+ const d=sub16(h,sh),len=ld16(sh,h),v=norm19(d),n=v16(-v.y,v.x),
+   reachBend=Math.max(.15,Math.min(back?.42:.78,.90-len*.13)),
+   base=add16(sh,mul16(d,.52)),out=Math.sign(sh.x-mid.x)||1,
+   want=add16(base,v16(out*(back?.06:.17),.48));
+ let best,score=Infinity;
+ for(const amount of [-1,-.55,0,.55,1]){
+  const e=add16(base,mul16(n,amount*reachBend)),v0=ld16(e,want);
+  // A blade's cutting edge starts in front of the wrist. The projected
+  // elbow should stay beside the hilt / behind it, not intrude along that ray.
+  const rel=sub16(e,h),along=m26Dot(rel,axis),across=Math.abs(rel.x*axis.y-rel.y*axis.x);
+  const blade=avoidBlade&&along>-.05&&across<1.1?(along+.10)*3+(1.1-across):0;
+  const flaring=Math.max(0,Math.abs(e.x-mid.x)-Math.max(Math.abs(sh.x-mid.x),Math.abs(h.x-mid.x))-.35)*4;
+  const s=v0+blade+flaring;
+  if(s<score){score=s;best=e}
+ }
+ return best||base;
+}
+function m26NativeRest(w,row,side,face,aim,body,anch,moving){
+ const r=anatomy19(body,anch,aim,row,face),back=[2,3,5].includes(row),
+  phase=moving?(WALK21.get(P)?.phase||0)*Math.PI/2:0,
+  swing=moving?Math.sin(phase)*.075:0,right=Math.sign(r.sh.x-r.os.x)||face,
+  dual=w.k==='dualblade',long=POLE16.has(w.k)||w.k==='claymore'||w.k==='katana';
+ const hand=r.hand,off=r.off;
+ let angle=aim,offAngle=aim;
+ if(!w.ranged){
+  // Resting weapons travel with the actual baked wrist. Long shafts aren't
+  // raised like an attack while walking; the character carries them low.
+  const shift=long?(w.k==='scythe'?-.54:side?.42:.29):side?.30:back?.40:.53;
+  angle=aim+(row===5?right:face)*shift+swing;
+  if(back&&row===2)angle=-1.19+swing; // the rear-right wrist is visible outside the cloak
+  if(dual)offAngle=aim-right*.53-swing;
+ }
+ if(w.k==='bow'&&!side&&back)angle=Math.atan2(-.42,right);
+ if(w.ranged&&back&&row===2&&w.k!=='bow')angle=-1.19;
+ return {...r,back,drawArms:false,nativeCarry:true,hand,off,pivot:hand,angle,offAngle,
+   span:0,two:false,dual,scale:r.unit,e1:avg16(r.sh,hand),e2:avg16(r.os,off),dir:face};
+}
+grip19=function(w,s,a,ph,side,row,face,aim,body,anch,shot,moving){
+ if(!a&&body?.im)return m26NativeRest(w,row,side,face,aim,body,anch,moving);
+ const r=motion26GripPrev(w,s,a,ph,side,row,face,aim,body,anch,shot,moving);
+ if(!r?.drawArms)return r;
+ let hand=r.hand,off=r.off,pivot=r.pivot,angle=r.angle,span=r.span;
+ const axis=uv16(angle);
+ if(!w.ranged&&r.two&&!r.dual&&span>.1){
+  // Anatomical right hand always grips the front of a two-handed shaft:
+  // don't let the far arm swap onto the blade halfway through a left slash.
+  // The actual positions are solved together on ONE hilt, with a tighter
+  // grip for short sword handles and a broad grip for pole/long weapons.
+  const long=POLE16.has(w.k)||w.k==='claymore';
+  const sep=long?Math.min(span,2.7):Math.min(span,w.k==='greatshield'?1.45:1.55);
+  let target=pivot;
+  if(row>=6){
+   // Raised blade belongs just in front of the profile, never directly
+   // above its face (the old centre-point grip read as a blade in the hair).
+   const clear=cl((-axis.y-.10)/.68,0,1),from=m26Dot(sub16(target,r.mid),v16(face,0));
+   target=add16(target,v16(face*Math.max(0,2.4-from)*clear,0));
+  }
+  const got=twoGrip19(target,axis,sep,r.sh,r.os,r.reach,false);
+  ({hand,off,pivot,span}=got);
+  // A short hilt is below the guard. Move the sprite's handle center just
+  // ahead of the joined palms, so the support hand meets the pommel, never
+  // the exposed edge. Geometry and blade effects still share this pivot.
+  if(!long&&w.k!=='greatshield')pivot=add16(pivot,mul16(axis,.27));
+ }
+ if(!w.ranged&&!r.two&&!r.dual&&row>=6){
+  const clear=cl((-axis.y-.10)/.68,0,1),from=m26Dot(sub16(hand,r.mid),v16(face,0));
+  hand=proj19(add16(hand,v16(face*Math.max(0,2.45-from)*clear,0)),r.sh,r.reach);pivot=hand;
+ }
+ // Slightly lowered compact free hand, without a jutting mechanical elbow.
+ if(!r.two&&!r.dual&&!w.ranged){
+  const sg=Math.sign(r.os.x-r.mid.x)||-face;
+  off=proj19(add16(r.os,v16(side?-face*.08:sg*.10,2.6)),r.os,r.reach);
+ }
+ const e1=m26Elbow(r.sh,hand,r.mid,axis,!w.ranged,r.back);
+ const e2=m26Elbow(r.os,off,r.mid,r.dual?uv16(r.offAngle):axis,r.dual||r.two&&!w.ranged,r.back);
+ return {...r,hand,off,pivot,span,angle,e1,e2};
+};
+// A continuous slim sleeve outline rather than two visible hinge pads.
+// Keep native palette and only one cluster highlight at the upper sleeve.
+arm19=function(sh,el,ha,pal,scale,far=false){
+ const fold=add16(mul16(el,.90),mul16(avg16(sh,ha),.10)),
+   sw=scale*2.7,ew=scale*2.12,hw=scale*1.72;
+ const capsule=(a,b,w1,w2,c)=>hero25Capsule(a,b,w1,w2,c);
+ capsule(sh,fold,sw+.30,ew+.32,pal.outline);capsule(fold,ha,ew+.32,hw+.34,pal.outline);
+ capsule(sh,fold,sw-.26,ew-.25,pal.shadow);capsule(fold,ha,ew-.25,hw-.22,pal.shadow);
+ capsule(sh,fold,sw*.66,ew*.62,far?pal.shadow:pal.main);
+ capsule(fold,ha,ew*.62,hw*.54,far?pal.shadow:pal.main);
+ if(!far){
+  const ax=norm19(sub16(fold,sh)),sl=v16(-ax.y*scale*.3,ax.x*scale*.3);
+  const a=add16(add16(sh,mul16(sub16(fold,sh),.12)),sl),b=add16(avg16(sh,fold),sl);
+  pixLine13(cx,pal.light,a.x,a.y,b.x,b.y,.5);
+ }
+};
+// Use the original authored glove pixels in idle / walking poses, never a
+// second floating glove. Copy only a tiny anchored patch from the same
+// native body (the weapon is behind that hand in depth).
+function m26NativeHand(body,ox,oy,p){
+ const scale=body.scale||.5,sx=Math.round((p.x-ox)/scale),sy=Math.round((p.y-oy)/scale),
+  x0=Math.max(0,sx-1),y0=Math.max(0,sy-1),x1=Math.min(body.im.width,sx+2),y1=Math.min(body.im.height,sy+2);
+ if(x1>x0&&y1>y0){cx.imageSmoothingEnabled=false;cx.drawImage(body.im,x0,y0,x1-x0,y1-y0,ox+x0*scale,oy+y0*scale,(x1-x0)*scale,(y1-y0)*scale)}
+}
+function drawCombatHero26(t){
+ const w=P.action?.w||WP[P.ws[P.wi]],a=P.action;if(!w)return;const m=motionFrame12(t),side=LVD.v==='s',px=q13(P.x),py=q13(P.y+P.r),shot=rangedShotPose14()||{phase:'idle',draw:0,release:0,fx:P.fx,fy:P.fy};
+ let fx=P.fx,fy=P.fy,face=P.fx<-.05?-1:1;
+ if(side){const elevated=a&&!w.ranged?a.sideAim19:null;if(elevated){fx=elevated.fx;fy=elevated.fy;face=elevated.face||face}else if(a&&w.ranged){fx=shot.fx;fy=shot.fy;face=Math.abs(fx)>.12?(fx<0?-1:1):face}else{fx=face;fy=0}}
+ else if(a&&w.ranged){fx=shot.fx;fy=shot.fy}else if(!a){if(P.roll>0&&(P.rollX||P.rollY)){fx=P.rollX;fy=P.rollY}else if(m.moving){const [ix,iy]=moveInput9(),d=Math.hypot(ix,iy);if(d>.18){fx=ix/d;fy=iy/d}}}
+ if(!fx&&!fy){if(side)fx=face;else fy=1}if(!side)face=fx<-.1?-1:fx>.1?1:(m.row===1||m.row===2?-1:1);
+ const row=direction19(fx,fy,side,face),aim=a?Math.atan2(fy,fx):walkAim21(row,fx,fy,side),ph=phase13(a),s=attackStyle13(w,a?.kind??P.kind),back=row===2||row===3||row===5;
+ let z=jumpVisual19.get(P);if(!z){z={ground:P.gr,land:0};jumpVisual19.set(P,z)}if(side&&P.gr&&!z.ground)z.land=t+110;z.ground=P.gr;
+ let pose=m.moving?'walk':'idle',frame=m.frame;if(P.roll>0)pose='roll';else if(side&&!P.gr)pose=P.vy<0?'jump':'fall';else if(side&&z.land>t)pose='land';
+ if(a&&P.roll<=0){if(w.ranged){if(side&&!P.gr&&(shot.phase==='draw'||shot.phase==='release'))pose='jumpbow';else if(shot.phase==='draw')pose='bowdraw';else if(shot.phase==='release')pose='bowrelease';else if(shot.phase==='recover'&&!m.moving)pose='recover';frame=m.moving?m.frame:shot.phase==='draw'?Math.min(3,Math.floor(shot.draw*4)):0}
+ else{if(ph.stage==='ready')pose='ready';else if(ph.stage==='anticipation')pose=s.style==='smash'||s.style==='chop'||s.style==='great'?'overhead':'windup';else if(ph.stage==='smear1'||ph.stage==='smear2'||ph.stage==='follow')pose=s.shape==='thrust'?'thrust':'sweep';else pose='recover';frame=Math.min(3,Math.floor(ph.p*4))}}
+ const body=heroBody15(P.cl,P.ar,row,pose,frame),scale=body.scale||.5,ox=q13(px-body.foot.x*scale),oy=q13(py-body.foot.y*scale),anch=p=>({x:q13(ox+(p?.x??body.foot.x)*scale),y:q13(oy+(p?.y??body.foot.y)*scale)}),r=grip19(w,s,a,ph,side,row,face,aim,body,anch,shot,m.moving),unit=r.unit;
+ const im=r.drawArms&&body.bare?body.bare:body.im,render=()=>{cx.imageSmoothingEnabled=false;cx.drawImage(im,ox,oy,im.width*scale,im.height*scale)};
+ const rh=()=>arm19(r.sh,r.e1,r.hand,r.pal,unit,row===7),lh=()=>arm19(r.os,r.e2,r.off,r.pal,unit,row!==7);
+ const rg=()=>glove19(r.hand,r.pal,unit,row===7),lg=()=>glove19(r.off,r.pal,unit,row!==7);
+ function equip(){
+  if(w.k==='dualblade'){heldMetal16(w,r.hand,r.angle,face,false,0);heldMetal16(w,r.off,r.offAngle,face,false,0);return}
+  if(typeof gear17Held==='function'&&['flail','greatshield','chakram','tome'].includes(w.k)&&gear17Held(w,cx,r.pivot,r.angle,face,{...ph,...shot,ph,aim,rig:r,side,active:!!a}))return;
+  if(w.k==='chakram'&&typeof gear17Flight==='function'&&gear17Flight(w))return;
+  if(w.k==='bow'){if(r.drawArms)bow19(w,r,r.angle,shot);else heldRangedArt15(w,r.hand,r.off,r.angle,shot,back);return}
+  if(w.ranged&&['crossbow','wand'].includes(w.k)){heldRangedArt15(w,r.drawArms?r.pivot:r.hand,r.off,r.angle,shot,back);return}
+  heldMetal16(w,r.pivot,r.angle,face,r.two,r.span);
+ }
+ cx.save();cx.globalAlpha=P.roll>0?.83:P.inv>0?.88+.1*Math.sin(t*.013)**2:1;
+ if(!side||P.gr){cx.fillStyle='rgba(12,18,16,.29)';cx.beginPath();cx.ellipse(px,py,4.5,1.55,0,0,Math.PI*2);cx.fill()}
+ if(r.drawArms&&back){
+  // Rear cloak/body is foreground; foreshortened arms and armaments are
+  // farther from camera. The outer hand on its visible side is not erased.
+  lh();rh();equip();lg();rg();render();
+ }else if(r.drawArms){
+  // Looking left exposes the left shoulder. The right (dominant) arm passes
+  // behind the torso until it reaches the strike direction. Looking right
+  // exposes the right shoulder and swaps ONLY depth, never grip handedness.
+  const left=row===7,far=left?rh:lh,near=left?lh:rh;
+  const farGlove=left?rg:lg,nearGlove=left?lg:rg;
+  const raised=row>=6&&r.hand.y<r.sh.y-1.55;
+  far();if(raised){near();equip();farGlove();nearGlove();render()}
+  else{
+   render();near();
+   // Sleeves are always painted before metal; only the gripping fingers
+   // occlude the hilt. This removes the blade-through-forearm artefact.
+   if(!r.two&&!w.ranged&&!r.dual){lg();equip();rg()}
+   else{equip();farGlove();nearGlove()}
+  }
+ }else if(back){equip();render()}
+ else{
+  render();equip();m26NativeHand(body,ox,oy,r.hand);
+  if(r.dual)m26NativeHand(body,ox,oy,r.off);
+ }
+ cx.restore();if(a)attackEffect17(w,s,a,ph,aim,side,face,r,px,py);
+}
+// Keep the existing cinematic draw path and its dedicated pose handling.
+const m26WorldHeroBefore=drawHero10;
+drawCombatHero19=drawCombatHero26;
+drawHero10=function(t){if(C22&&(!C22.shot.scene||C22.shot.scene==='world'))return m26WorldHeroBefore(t);return drawCombatHero26(t)};
+
+// XXVI • The ash-worn guardians. Region-specific material art and hand-posed
+// facial detail; no screen tint, changes to collision, or replacement AI.
+// Install after XXV organic boss motion; all geometry stays in native pixels.
+const B26MATERIAL=[
+ // charcoal root / rotting bark / autumn gold / diseased moss
+ ['#302929','#493d33','#755a42','#a38962','#c5a77d','#2d4039','#48684a','#7f925a','#b9ce7a','#f0dfa0'],
+ // sepulchral ivory, iron-grey joints, clotted wine mantle
+ ['#372f35','#655957','#9e8e7c','#c7b6a0','#ded1b5','#382833','#693544','#975763','#be9659','#f5d490'],
+ // drowned flesh, damp lichen and violet sores
+ ['#273636','#3c5044','#596b4f','#89936b','#b6b989','#3d293b','#68485d','#966d83','#b5bb67','#ead59b'],
+ // scorched ochre sandstone / blackened cracks and broken teeth
+ ['#432c2c','#694835','#95683f','#c19563','#d9b786','#422c30','#724637','#ae7750','#cb9b55','#f4e1b4'],
+ // deep frozen steel, glacial blue edges, sunken indigo shroud
+ ['#253442','#42596c','#66889b','#97b8c5','#c6dce0','#343046','#514c70','#8298b4','#a5d9db','#e4f7ed'],
+ // volcanic obsidian with burning fissures
+ ['#2b2830','#40383c','#635052','#947467','#baa18a','#613833','#ae5436','#ea8844','#ffc060','#fff0ad'],
+ // fallen seraph: raven ash wings, weathered pallid steel and storm robes
+ ['#30303b','#4f505b','#797b7c','#a5a9a8','#d2d3c5','#293c50','#4b667a','#819bab','#c4a46a','#fce4a6'],
+ // dark amethyst facets and spectral aquamarine
+ ['#2e2a41','#49445f','#6c658a','#9a90b9','#c9c4e0','#293e53','#437a88','#75acb7','#aee1de','#e8fafa'],
+ // bruised violet membranous shell, red iris
+ ['#2d2536','#482e40','#6a4053','#9a657a','#cfacb1','#382333','#783345','#b9576c','#e29aa2','#f8e3cc'],
+ // soot-black steel, cold royal silver, old dried wine and antique brass
+ ['#292731','#403e49','#666771','#96949b','#c4bcb4','#382633','#703641','#ab6562','#bd9252','#f5d28c'],
+ // sea-glass face / ruined salt-stained cassock
+ ['#28343a','#405354','#63837d','#94aca2','#c9d4bf','#372d43','#5b506b','#8b7b99','#b39055','#f0d195'],
+ // waxed burial coat and stained bone mask
+ ['#2c2d33','#504a47','#777368','#b0aa97','#d5cab0','#3d2937','#79515e','#af7a87','#bbaa72','#f2dcb0'],
+ // night iron / antiqued astronomical brass and dark-violet glass
+ ['#27313e','#41495f','#6a8199','#9eb1c5','#d0dbe2','#342d46','#5a507a','#9685b4','#b99b63','#f8dfaf']
+];
+const b26ColorsOld=b19colors;
+b19colors=function(id){const c=b26ColorsOld(id),a=B26MATERIAL[id];if(!a)return c;
+ return {...c,o:'#201c28',d:a[0],s:a[1],m:a[2],l:a[3],h:a[4],a:a[5],b:a[6],c:a[7],g:a[8],e:a[9],w:'#493138',u:'#796045',k:'#231d29',material26:id};};
+const b26PainterOld=b19painter;
+b19painter=function(ct,c){const p=b26PainterOld(ct,c);if(c.material26==null)return p;
+ const sphere=p.sphere,plate=p.plate;
+ // A matte, angular upper-left light plane and an unlit underside, rather
+ // than two round concentric highlights: consistent light throughout a pose.
+ p.sphere=function(x,y,r,s,k='m',lit='l',shade='s',hi='h'){
+  if(r<5||s<5)return sphere(x,y,r,s,k,lit,shade,hi);
+  const {E,Y,L,P}=p;E('o',x,y,r,s);E(shade,x,y,r-1,s-1);E(k,x-.6,y-.8,r-2,s-2);
+  Y(lit,[[x-r*.61,y-s*.28],[x-r*.28,y-s*.62],[x+r*.17,y-s*.62],[x+r*.36,y-s*.39],
+    [x-r*.02,y-s*.16],[x-r*.32,y+s*.09],[x-r*.53,y+s*.08]]);
+  if(r>=8&&s>=7){Y(shade,[[x+r*.47,y-s*.25],[x+r*.64,y-s*.03],[x+r*.52,y+s*.33],[x+r*.18,y+s*.58],[x-r*.22,y+s*.59],[x+r*.01,y+s*.32],[x+r*.4,y+s*.17]]);
+   L('d',x+r*.20,y+s*.58,x+r*.57,y+s*.24);}
+  L(hi,x-r*.42,y-s*.38,x-r*.16,y-s*.53);
+  if(r>=12&&s>=8){L(lit,x-r*.53,y+s*.36,x-r*.35,y+s*.48);}
+ };
+ // Bevels have coherent broad cast shadows; small decoration remains crisp.
+ p.plate=function(x,y,w,h,base='m',shade='s',lit='l',hi='h'){
+  plate(x,y,w,h,base,shade,lit,hi);
+  if(w<17||h<13)return;
+  const {Y,L}=p;
+  Y(shade,[[x+w*.31,y-h*.20],[x+w*.39,y-h*.12],[x+w*.35,y+h*.29],[x+w*.14,y+h*.40],[x-w*.24,y+h*.32],[x+w*.14,y+h*.23]]);
+  L('d',x-w*.23,y+h*.32,x+w*.17,y+h*.36);
+  L(lit,x-w*.31,y-h*.25,x-w*.30,y+h*.04);
+  // Two connected facets of a weathered metal or stone surface; not specks.
+  if(w>=23){L(shade,x-w*.26,y-h*.07,x-w*.12,y-h*.14);L(shade,x-w*.12,y-h*.14,x-w*.06,y-h*.05);L(base,x-w*.24,y-h*.05,x-w*.11,y-h*.09);}
+ };
+ return p;
+};
+// A different material-specific expression for each guardian. These accents
+// sit INSIDE the already-painted facial volume and follow its native pose;
+// no floating lights, sprite stickers, changing dimensions, or stray pixels.
+function b26Face(p,s,id){const {P,L,Y,E}=p,x=B19X+s.lean;
+ const eyes=(y,near='#f0dfa0',shadow='d')=>{Y('o',[[x-6,y-2],[x-2,y-1],[x-1,y],[x-2,y+2],[x-5,y+1]]);Y('o',[[x+1,y],[x+5,y-3],[x+7,y-2],[x+6,y],[x+2,y+1]]);P(near,x-4,y,2,1);P(near,x+3,y-1,2,1);L(shadow,x-1,y+1,x,y+3);};
+ if(id===0){const y=46+s.bob-16;eyes(y-1,'e');L('d',x-4,y-8,x-2,y-4,2);L('l',x-5,y-8,x-3,y-5);L('d',x+5,y-5,x+6,y-3);L('d',x-2,y+3,x+4,y+2);}
+ else if(id===1){const y=41+s.bob-18;eyes(y,'e');L('s',x-6,y+2,x-4,y+4,2);L('s',x+5,y+1,x+4,y+4);L('o',x-3,y+5,x+3,y+5);L('d',x-4,y+6,x-3,y+7);}
+ else if(id===2){const y=47+s.bob-18-s.hit*2;for(let d of [-1,1]){
+  const a=x+d*11+1;Y('s',[[a-5,y-10],[a-2,y-12],[a+2,y-11],[a+4,y-8],[a+3,y-6],[a-4,y-7]]);
+  Y('o',[[a-4,y-9],[a-1,y-8],[a+3,y-10],[a+3,y-7],[a,y-5],[a-3,y-6]]);
+  P('g',a-2,y-8,4,2);P('o',a,y-8,1,2);P('e',a-2,y-8,1,1);
+ }
+ // Deep furrows on the sunken bridge between the eyes; make it a drowned
+ // beast rather than a smiling mascot. Keep real opening/closing jaw.
+ L('s',x-6,y-5,x-3,y-2,2);L('d',x-3,y-2,x-2,y,1);L('s',x+5,y-5,x+3,y-1,2);
+ P('d',x-6,y,2,1);P('d',x+4,y-1,2,1);L('s',x-11,y+1,x-7,y+3);L('s',x+11,y,x+8,y+2);
+ const gape=2+5*s.hit;
+ // A crooked, weighted maw with uneven old fangs; never a bright smile.
+ Y('s',[[x-12,y+2],[x-8,y+2],[x-3,y+1],[x+5,y+1],[x+11,y+2],[x+12,y+4],[x+8,y+4+gape],[x-6,y+5+gape],[x-10,y+4+gape]]);
+ Y('o',[[x-11,y+3],[x-7,y+3],[x-4,y+2],[x+5,y+2],[x+10,y+3],[x+11,y+4],[x+7,y+4+gape],[x-6,y+4+gape],[x-9,y+3+gape]]);
+ L('d',x-11,y+3,x-12,y+5+gape);L('s',x+11,y+3,x+12,y+4+gape);
+ for(let [dx,dy] of [[-8,3],[-3,2],[4,2],[8,3]]){Y('h',[[x+dx,y+dy],[x+dx+2,y+dy],[x+dx+1,y+dy+Math.min(3,1+gape*.5)]]);}
+ if(s.hit>.45){Y('b',[[x-5,y+3+gape],[x+3,y+4+gape],[x+7,y+3+gape],[x+3,y+2+gape],[x-3,y+2+gape]]);}
+ L('m',x-8,y+6+gape,x-4,y+7+gape);L('m',x+4,y+6+gape,x+7,y+5+gape);
+ }
+ else if(id===3){const hx=x+14+8*s.hit,hy=31-4*s.wind;Y('o',[[hx-11,hy-5],[hx-5,hy-4],[hx-4,hy-2],[hx-9,hy]]);P('e',hx-9,hy-3,3,1);P('d',hx-7,hy-3,1,2);L('s',hx-10,hy-7,hx-6,hy-8,2);L('l',hx-9,hy-8,hx-7,hy-9);}
+ else if(id===4){const y=40+s.bob-19;eyes(y-1,'e');L('s',x-2,y-6,x-1,y-3);L('d',x+3,y+3,x+2,y+5);L('h',x-3,y-7,x-4,y-3);}
+ else if(id===5){const y=43+s.bob-24;eyes(y-3,'g');L('a',x-2,y-8,x+2,y-5,2);L('c',x-1,y-7,x+1,y-6);L('d',x-3,y+3,x+4,y+4);}
+ else if(id===6){const y=39+s.bob-19;eyes(y-1,'e');L('s',x-4,y-6,x-3,y-3);L('d',x+4,y+2,x+3,y+4,2);P('d',x-4,y+4,2,1);}
+ else if(id===7){const y=40+s.bob;L('d',x-12,y-6,x-9,y-9);L('h',x-10,y-9,x-7,y-13);L('s',x+9,y+2,x+8,y+7,2);}
+ else if(id===8){const y=42+s.bob,ic=x+4*s.hit,ry=11+s.wind*2-s.rest*2-(s.stage==='flinch'?4:0);
+  // Angular fleshy lids narrow the stare, leaving the true iris intact.
+  Y('d',[[x-16,y-4],[x-10,y-8],[x-5,y-ry+1],[x-1,y-ry+2],[x-7,y-ry+4],[x-12,y-4]]);
+  Y('s',[[x+5,y-ry+2],[x+10,y-ry+1],[x+16,y-5],[x+11,y-6],[x+7,y-ry+4]]);
+  L('a',x-14,y+3,x-10,y+6,2);L('a',x+10,y+5,x+14,y+3,2);
+  L('o',ic,y-Math.min(ry-3,7),ic,y+Math.min(ry-3,7),2);
+  P('e',ic-4,y-2,2,2);P('c',ic+3,y+3,2,1);
+ }
+ else if(id===9){const y=42+s.bob-20;eyes(y-1,'c');L('d',x-4,y+2,x-2,y+5);L('s',x+4,y+1,x+4,y+5,2);L('g',x,y+1,x,y+6,1);}
+ else if(id===10){const y=41+s.bob-20;eyes(y,'g');L('s',x-4,y+2,x-3,y+4);L('s',x+3,y+2,x+2,y+5);L('d',x-2,y+5,x+2,y+5);}
+ else if(id===11){const y=40+s.bob-21;L('s',x+1,y-7,x+2,y-5);L('d',x+11,y+4,x+14,y+5);P('d',x+13,y+4,2,1);P('e',x-4,y-3,1,1);P('c',x+4,y-2,1,1);}
+ else if(id===12){const y=42+s.bob-18;eyes(y,'e');L('d',x-3,y+2,x-2,y+5);L('s',x+4,y+4,x+2,y+6);}
+}
+const B26_DrawOld=B19Draw.slice();
+const B26_DrawNew=B26_DrawOld.map((f,id)=>(p,s)=>{f(p,s);b26Face(p,s,id);});
+for(let id=0;id<13;id++)B19Draw[id]=B26_DrawNew[id];
+// Original dead-frame painter uses same updated native palettes. Original
+// cache entries (if a preview generated before installation) must not leak.
+boss19cache.clear();B23_CACHE.clear();B25MOTION_CACHE.clear();
+
+// EMBERFORD XXVI — region-specific low-key lighting, scenic depth and coherent
+// material colour. All changes below affect scenery rasters or ambient backdrops
+// only. Collision, routes, actors, loot, warning telegraphs and HUD are untouched.
+// Village and its interiors are deliberately left to the village phase artist.
+const WD26_PROFILES=[
+ // gain, saturation, shadow RGB, pale atmosphere RGB, local illumination
+ [.67,.67,[1,6,23],[83,111,135],[220,162,94],[.92,.88,1.18]], // roots: rain, deep blue-green woods
+ [.78,.81,[2,6,12],[85,101,123],[221,169,102]], // catacombs: slate and candle-warm ruins
+ [.68,.78,[1,7,15],[87,111,108],[130,164,111],[.97,.94,1.10]], // marsh: sickly sage, not neon
+ [.72,.84,[7,3,7],[135,104,96],[210,158,103]], // caravan: red dusk
+ [.73,.82,[1,6,19],[123,152,176],[154,198,219]], // ice: threatening blue hour
+ [.75,.88,[8,2,7],[114,77,80],[235,137,68]], // furnace: soot and embers
+ [.69,.75,[2,6,17],[102,121,140],[155,172,189]], // bridge: storm light
+ [.74,.89,[6,3,12],[112,99,145],[176,154,231]], // crystal: amethyst gloom
+ [.78,.81,[3,1,7],[92,70,113],[162,108,149]], // abyss: violet-black with readable stone
+ [.73,.84,[6,2,8],[105,93,117],[218,172,112]], // capital: stained metal and old gold
+ [.73,.82,[3,5,12],[104,109,131],[213,178,112]], // monastery: drowning arches
+ [.74,.80,[2,6,8],[105,122,109],[178,187,129]], // lazaret: stale green-gray
+ [.73,.85,[3,5,14],[101,116,153],[211,178,114]] // observatory: star-dark brass
+];
+const WD26_DONE=new WeakSet(), WD26_SPRITES=new WeakMap(), WD26_SET_DONE=new WeakSet();
+const wd26Valid=L=>L&&!L.vil&&!L.int&&Number.isInteger(L.i)&&L.i>=0&&L.i<90;
+const wd26Clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function wd26Profile(i){return WD26_PROFILES[wd26Clamp(region23(i),0,12)]||WD26_PROFILES[0]}
+function wd26RGB(c,a){return `rgba(${c[0]},${c[1]},${c[2]},${a})`}
+function wd26Color(d,i,p,gain,fog){
+ let r=d[i],g=d[i+1],b=d[i+2],y=(r*54+g*183+b*19)/256;
+ if(p[5]){const k=p[5],a=.35+.65*(1-y/255);r*=1+(k[0]-1)*a;g*=1+(k[1]-1)*a;b*=1+(k[2]-1)*a;y=(r*54+g*183+b*19)/256;}
+ // A chroma-preserving shoulder leaves luminous metal, embers and water
+ // highlights substantially brighter than shadowed walls and undergrowth.
+ let peak=wd26Clamp((Math.max(r,g,b)-142)/105,0,1),yLit=wd26Clamp((y-112)/140,0,1),sat=p[1]+peak*.09;
+ let k=gain+yLit*.075,sh=(1-y/255),shadow=p[2],air=p[3],veil=fog*(.78+.22*y/255);
+ d[i]=Math.round(((y+(r-y)*sat)*k+shadow[0]*sh)*(1-veil)+air[0]*veil);
+ d[i+1]=Math.round(((y+(g-y)*sat)*k+shadow[1]*sh)*(1-veil)+air[1]*veil);
+ d[i+2]=Math.round(((y+(b-y)*sat)*k+shadow[2]*sh)*(1-veil)+air[2]*veil);
+}
+// Soft world-fixed bands rather than a flickering screen overlay. The paths
+// keep the brighter core. Spatial illumination is stored into the scenery
+// canvas once, and never sampled across the hero or hostile attack graphics.
+function wd26ScenicGrade(c,L,mode,map){
+ if(!c||!wd26Valid(L)||WD26_DONE.has(c))return c;WD26_DONE.add(c);
+ const x=c.getContext('2d'),w=c.width,h=c.height,p=wd26Profile(L.i),reg=region23(L.i),top=mode==='top',back=mode==='back',plat=mode==='platform';
+ const px=x.getImageData(0,0,w,h),d=px.data;
+ let n=chapterStages23(reg),late=step23(L.i)/Math.max(1,n-1),shadowExtra=.025*late;
+ // Smooth coarse illumination map centred on the stone paths, never marking a
+ // wall as safe. Broad low-frequency clouds create local tone variation while
+ // the raster remains sharp without per-frame dirt, dithering or full-screen noise.
+ const stride=8,cols=Math.ceil(w/stride)+1,rows=Math.ceil(h/stride)+1,gainField=new Float32Array(cols*rows),fogField=new Float32Array(cols*rows);
+ for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
+  let a=gx*stride,b=gy*stride,phase=L.i*.31;
+  let cloud=.5+.24*Math.sin(a*.019+b*.009+phase)+.19*Math.sin(a*.009-b*.023-phase*.7);
+  let gain=p[0]-.080+cloud*.125-shadowExtra,fog=.009+(1-cloud)*.017;
+  if(top){
+   // Two overlapping pools are softly localised around the real entrances and
+   // the boss's clearing, not around an arbitrary viewport or player position.
+   let light=0;
+   if(map){
+    let i0=wd26Clamp(Math.floor(a/TS),0,map.w-1),j0=wd26Clamp(Math.floor(b/TS),0,map.h-1),path=map.path;
+    if(path?.size){for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+     let x0=i0+i,y0=j0+j;if(x0<0||y0<0||x0>=map.w||y0>=map.h||!path.has(y0*map.w+x0))continue;
+     let dist=Math.hypot((x0+.5)*TS-a,(y0+.5)*TS-b),g=wd26Clamp(1-dist/26,0,1);if(g>light)light=g;
+    }}
+    const near=(x0,y0,r)=>wd26Clamp(1-Math.hypot(a-x0,b-y0)/r,0,1);
+    light=Math.max(light,near(map.sx,map.sy,78),near(map.px,map.py,65));
+    if(L.boss)light=Math.max(light,near(w*.5,h*.45,Math.min(w,h)*.47));
+   }
+   gain+=light*(reg===0?.16:.13);fog*=1-light*.75;
+  }else if(back){
+   // Distant side-view scenery is much darker than the playable ledges. Low
+   // drifting mist BANKS are static world-space fields, so no shimmer/repetition.
+   let base=b/h,low=Math.exp(-(((base-.64)/.16)**2)),shaft=.5+.5*Math.cos(a*.030-b*.013+phase);
+   gain-=.10+.07*(1-base);gain+=.06*shaft*base;fog+=low*(.035+.035*cloud);
+  }else if(plat){gain+=.105;fog*=.4;}
+  gainField[gy*cols+gx]=gain;fogField[gy*cols+gx]=fog;
+ }
+ // Use packed RGBA words and a memoised colour transform, with a tiny
+ // 1/512 lighting quantisation (maximum channel error ~1). Pixel colours in
+ // these hand-painted maps repeat heavily. This avoids recomputing chroma,
+ // luma and clamps for every pixel, including on mobile WebKit. Each field
+ // segment is linearly stepped across eight pixels rather than resampling it
+ // individually. Never cache whole map buffers or add any per-frame work.
+ const bytesLE=new Uint8Array(new Uint32Array([0x01020304]).buffer)[0]===4;
+ if(bytesLE&&d.byteOffset%4===0){
+  const words=new Uint32Array(d.buffer,d.byteOffset,d.byteLength>>>2),memo=new Map(),tmp=new Uint8ClampedArray(4);
+  let lastKey=-1,lastValue=0;
+  for(let b=0;b<h;b++){
+   let gy=b>>3,v=(b&7)*.125,vm=1-v,row=gy*cols,idx=b*w;
+   for(let gx=0,a=0;a<w;a+=8,gx++){
+    let r=row+gx,g0=(gainField[r]*vm+gainField[r+cols]*v)*512,f0=(fogField[r]*vm+fogField[r+cols]*v)*512;
+    let gs=((gainField[r+1]*vm+gainField[r+cols+1]*v)*512-g0)*.125,fs=((fogField[r+1]*vm+fogField[r+cols+1]*v)*512-f0)*.125;
+    let stop=idx+Math.min(8,w-a);for(;idx<stop;idx++,g0+=gs,f0+=fs){
+     let rgba=words[idx];if(!(rgba>>>24))continue;
+     let rgb=rgba&0xffffff,gi=(g0+.5)|0,fi=(f0+.5)|0,key=(gi*128+fi)*16777216+rgb,vv;
+     if(key===lastKey)vv=lastValue;else{vv=memo.get(key);if(vv===undefined){tmp[0]=rgb&255;tmp[1]=rgb>>>8&255;tmp[2]=rgb>>>16;wd26Color(tmp,0,p,gi/512,fi/512);vv=tmp[0]|tmp[1]<<8|tmp[2]<<16;memo.set(key,vv)}lastKey=key;lastValue=vv;}
+     words[idx]=(rgba&0xff000000)|vv;
+    }
+   }
+  }
+ }else{ // portable byte-array fallback for a non-little-endian JS host
+  for(let b=0;b<h;b++){
+   let gy=b>>3,v=(b&7)*.125,row=gy*cols;
+   for(let a=0,i=b*w*4;a<w;a++,i+=4){if(!d[i+3])continue;
+    let gx=a>>3,u=(a&7)*.125,r=row+gx,g0=gainField[r]*(1-u)+gainField[r+1]*u,g1=gainField[r+cols]*(1-u)+gainField[r+cols+1]*u,f0=fogField[r]*(1-u)+fogField[r+1]*u,f1=fogField[r+cols]*(1-u)+fogField[r+cols+1]*u;
+    wd26Color(d,i,p,g0*(1-v)+g1*v,f0*(1-v)+f1*v);
+   }
+  }
+ }
+ x.putImageData(px,0,0);return c;
+}
+// Attach at final builds and backup reconstruction: all 90 routes use one
+// scene raster transform, including saved maze restoration and the three later
+// inserted chapters which directly call their own painters.
+const wd26TopBefore=buildTop;buildTop=function(L){const r=wd26TopBefore(L);if(wd26Valid(L)&&r?.c)wd26ScenicGrade(r.c,L,'top',r);return r};
+const wd26TopRestoreBefore=w12top;w12top=function(L,r){const v=wd26TopRestoreBefore(L,r);if(wd26Valid(L)&&v?.c)wd26ScenicGrade(v.c,L,'top',v);return v};
+const wd26SideBefore=buildSide;buildSide=function(L){const r=wd26SideBefore(L);if(wd26Valid(L)&&r?.c)wd26ScenicGrade(r.c,L,'platform',r);return r};
+const wd26PlatformBefore=w12platforms;w12platforms=function(L,g,gy){const c=wd26PlatformBefore(L,g,gy);return wd26ScenicGrade(c,L,'platform')};
+const wd26SceneBefore=sideScene;sideScene=function(){const c=wd26SceneBefore();return wd26Valid(LVD)?wd26ScenicGrade(c,LVD,'back'):c};
+// Art overlap: use a graded COPY only for foreground canopies; the original
+// source is shared by other biomes, cutscenes and village. Original painter
+// still decides the actor occlusion and fades it naturally.
+function wd26ForegroundImage(im,L){if(!im||!im.width||!im.height)return im;let m=WD26_SPRITES.get(im);if(!m){m=new Map();WD26_SPRITES.set(im,m)}let reg=region23(L.i);if(m.has(reg))return m.get(reg);
+ const [c,x]=w12canvas(im.width,im.height);x.drawImage(im,0,0);let q=x.getImageData(0,0,c.width,c.height),p=wd26Profile(L.i);for(let i=0;i<q.data.length;i+=4)if(q.data[i+3])wd26Color(q.data,i,p,p[0]-.035,.018);x.putImageData(q,0,0);m.set(reg,c);return c;
+}
+const wd26ForegroundBefore=drawForeground12;
+drawForeground12=function(t){if(!wd26Valid(LVD)||LVD.v!=='t')return wd26ForegroundBefore(t);
+ const objs=LV?._w12?.objs||LV?.c?._w12?.objs||[],rest=[];for(let o of objs){if(!w12visible(o,t))continue;let under=P.y<o.foot&&P.x>o.x-4&&P.x<o.x+o.w+4&&P.y>o.y+6||enemies.some(e=>e.hp>0&&e.y<o.foot&&e.x>o.x&&e.x<o.x+o.w&&e.y>o.y+8);if(!under)continue;const im=o.im,sh=wd26ForegroundImage(im,LVD);if(sh!==im){rest.push([o,im]);o.im=sh;}}
+ try{return wd26ForegroundBefore(t)}finally{for(let [o,im] of rest)o.im=im;}
+};
+// Local pools of real lamps, memorial lights and cold reflected crystals.
+// Cached gradients are composited BELOW portals, drops, enemies, telegraphs
+// and players. No global scene filter, no new moving white/cyan noise.
+const WD26_LIGHTS=new WeakMap(),WD26_GLOWS=new Map();
+function wd26Glow(rgb,r){const k=rgb.join(',')+':'+r;if(WD26_GLOWS.has(k))return WD26_GLOWS.get(k);const [c,x]=w12canvas(r*2,r*2),g=x.createRadialGradient(r,r*.85,0,r,r*.85,r*.9);g.addColorStop(0,wd26RGB(rgb,.30));g.addColorStop(.30,wd26RGB(rgb,.175));g.addColorStop(.65,wd26RGB(rgb,.060));g.addColorStop(1,wd26RGB(rgb,0));x.fillStyle=g;x.fillRect(0,0,c.width,c.height);WD26_GLOWS.set(k,c);return c;}
+function wd26LightList(){let prior=WD26_LIGHTS.get(LV);if(prior)return prior;const p=wd26Profile(LVD.i),reg=region23(LVD.i),ans=[];
+ const add=(x,y,r,rgb=p[4])=>{if(Number.isFinite(x)&&Number.isFinite(y)&&!ans.some(z=>Math.hypot(z.x-x,z.y-y)<44))ans.push({x,y,r,rgb})};
+ if(LVD.v==='t'){
+  const fx=LV?._w12?.fx||LV?.c?._w12?.fx||[];for(const z of fx)if(z.k==='torch'||z.k==='lamp')add(z.x,z.y-9,38,[225,162,94]);else if(reg===5&&z.k==='ember'&&z.z%3===0)add(z.x,z.y-6,29,[237,125,59]);
+  for(const z of world22Landmarks())if(['memorial','vigil','tomb','mirror','frozen','reliquary','stained','orrery','telescope','herbgarden','apothecary'].includes(z.kind))add(z.x,z.y,35);
+ }else{
+  // Side scenery lamps are recessed; support them with broad quiet reflected
+  // light in the already rendered wall, not an intrusive fog over terrain.
+  for(const z of world22Landmarks())add(z.x,z.y,36);
+ }
+ WD26_LIGHTS.set(LV,ans);return ans;
+}
+const wd26DecorBefore=drawWorldDecor;
+drawWorldDecor=function(t){if(!wd26Valid(LVD)||!LV)return wd26DecorBefore(t);
+ cx.save();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';for(let l of wd26LightList()){
+  if(l.x+l.r<cam.x||l.x-l.r>cam.x+W||l.y+l.r<cam.y||l.y-l.r>cam.y+H)continue;
+  cx.drawImage(wd26Glow(l.rgb,l.r),Math.round(l.x-l.r),Math.round(l.y-l.r));
+ }cx.restore();return wd26DecorBefore(t);
+};
+// The moody historical scenery uses its own set raster behind the cast. This
+// avoids ever grading eyes, hands, subtitles, or the hopeful final daylight.
+const wd26CinemaSetBefore=c25Set;
+c25Set=function(scene,variant){const a=wd26CinemaSetBefore(scene,variant);if(!a?.im||WD26_SET_DONE.has(a.im))return a;WD26_SET_DONE.add(a.im);
+ if(['capitalDawn','dawn','chronicle'].includes(scene))return a; // actual dawn is a payoff
+ let idx={forest:0,swamp:2,desert:3,ice:4,sky:6,cavern:7,abyss:8,memory:8,palace:9,capital:9,cycle:9,monastery:10,lazar:11,observatory:12,forge:5,refugeCamp:0}[scene]??1,p=WD26_PROFILES[idx],x=a.im.getContext('2d'),q=x.getImageData(0,0,a.im.width,a.im.height),w=a.im.width,h=a.im.height;
+ // Keep the actual scene lighting and only deepen scenery contrast; interior
+ // walls and recessed floor edges recede, character scale remains unchanged.
+ for(let y=0;y<h;y++)for(let u=0,i=y*w*4;u<w;u++,i+=4)if(q.data[i+3]){const edge=Math.abs(u-w*.5)/(w*.5),high=wd26Clamp(1-y/(h*.60),0,1);wd26Color(q.data,i,p,.89-edge*.045-high*.045,.012+high*.019);}
+ x.putImageData(q,0,0);return a;
+};
+
+// Emberford XXVI — the Last Hearth remembers. Native world-scale scene art;
+// the story's existing phases, collision tiles, service coordinates and homes
+// never change. The three covenants contribute their own memorial tokens.
+const V26HOUSE=new Map(),V26GRADE=new WeakMap(),V26ROOM=new Map();
+const v26houseBase=v22house,v26groundBase=v22ground,v26wellBase=v22well,v26gardenBase=vg16flowers,v26plantBase=v22smallPlanter;
+function v26Mood(phase,end){
+ if(end==='dawn')return {f:.99,s:.89,r:4,g:2,b:-2,lit:1,late:0};
+ if(end==='chronicle')return {f:.96,s:.82,r:3,g:3,b:0,lit:1,late:0};
+ if(end==='cycle')return {f:.72,s:.63,r:0,g:1,b:8,lit:.65,late:1};
+ const f=[.77,.82,.86,.92,.95,.94,.85,.77,.71,.67,.64][cl(phase|0,0,10)],s=[.77,.79,.80,.85,.88,.86,.79,.72,.66,.59,.56][cl(phase|0,0,10)];
+ return {f,s,r:phase>=7?-1:1,g:0,b:phase>=7?9:4,lit:phase>=7?.55:1,late:phase>=7?phase-6:0};
+}
+function v26GradeRaster(im,phase,end){
+ let key=phase+'|'+end,old=V26GRADE.get(im);if(old?.has(key))return old.get(key);
+ const [out,x]=w12canvas(im.width,im.height);x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,im.width,im.height),a=d.data,m=v26Mood(phase,end);
+ for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;let r=a[i],g=a[i+1],b=a[i+2],Y=.26*r+.56*g+.18*b;
+  // Preserve the little islands of orange lamplight, not all orange roofs.
+  const hot=r>156&&g>104&&r>g+18&&g>b+28?Math.min(.64,(r-146)/160+(g-100)/230):0;
+  let v=m.f+(1-m.f)*hot*.52,cs=m.s+(1-m.s)*hot;
+  const shade=1-Math.min(1,Y/220);
+  a[i]=Math.round((Y+(r-Y)*cs)*v+m.r*shade);a[i+1]=Math.round((Y+(g-Y)*cs)*v+m.g*shade);a[i+2]=Math.round((Y+(b-Y)*cs)*v+m.b*(.35+.65*shade)*(1-hot));
+ }
+ x.putImageData(d,0,0);
+ if(!old){old=new Map();V26GRADE.set(im,old)}old.set(key,out);return out;
+}
+// Bent, overlapping reclaimed planks used only on the house art. Never
+// remove a usable service door, and never place a new collision obstacle.
+function v26Plank(x,a,b,c,d,shade=0,w=4){
+ V22L(x,'#302c29',a,b+1,c,d+1,w+1);
+ V22L(x,shade?'#6c5345':'#92745a',a,b,c,d,w);
+ V22L(x,shade?'#8f7562':'#ba9b73',a,b-1,c,d-1,1);
+ V22Q(x,'#504236',a,b,1,1);V22Q(x,'#504236',c,d,1,1);
+}
+function v26Banner(x,a,b,w,h,color,trim,torn=0,style=0){
+ const pts=[[a,b],[a+w,b],[a+w,b+h-5],[a+w-3,b+h-5+torn],[a+w/2,b+h],[a+w/2-3,b+h-(torn?6:1)],[a,b+h-5]];
+ V22L(x,'#352e2a',a-3,b-1,a+w+3,b-1,3);V22L(x,'#9b7955',a-3,b-2,a+w+3,b-2,1);
+ V22P(x,'#30292a',pts);V22P(x,color,[[a+1,b+1],[a+w-1,b+1],[a+w-1,b+h-6],[a+w/2,b+h-2],[a+1,b+h-6]]);
+ V22L(x,trim,a+2,b+2,a+2,b+h-6);V22L(x,trim,a+w-3,b+2,a+w-3,b+h-7);
+ V22L(x,'#5b4140',a+w/2,b+1,a+w/2,b+h-3);
+ // Embroidered ember, or inverted crown in the cycle. No rasterized text.
+ if(style===1){V22Q(x,trim,a+w/2-3,b+6,7,2);V22Q(x,trim,a+w/2-3,b+3,1,4);V22Q(x,trim,a+w/2,b+2,1,5);V22Q(x,trim,a+w/2+3,b+3,1,4)}
+ else {V22P(x,trim,[[a+w/2,b+3],[a+w/2+3,b+8],[a+w/2,b+13],[a+w/2-3,b+8]]);V22Q(x,'#f3d9a1',a+w/2-1,b+7,2,3)}
+ if(torn){V22P(x,'#352c2c',[[a+w-1,b+9],[a+w-6,b+13],[a+w-1,b+13]]);V22Q(x,'#30292a',a+3,b+h-7,1,5)}
+}
+function v26PatchRoof(x,im,phase,end,num,tw){
+ const w=im.width,h=im.height,foot=h-5,eave=h-(tw>=5?49:35),ridge=eave-(tw>=5?22:17),back=ridge-(tw>=5?30:23),peak=Math.round(w*(num===0?.46:num===3?.55:.50));
+ const late=!end&&phase>=7;
+ // Large missing tile groups, rather than confetti flecks. Early damage is
+ // gradually re-tiled: slate shadows become recognizable warm repair patches.
+ const need=end==='dawn'||end==='chronicle'?0:end==='cycle'?1:late?Math.min(3,phase-5):phase<2+(num%4)?2:0;
+ for(let j=0;j<need;j++){let side=(j+num)%2?-1:1,off=12+(j%2)*8,y=back+16+(j*9)%21;
+  let a=peak+side*off,b=y+Math.round(off*.30);
+  const pts=[[a-6,b-4],[a+6,b-4],[a+9,b+3],[a+4,b+5],[a-7,b+4],[a-9,b]];
+  V22P(x,'#302b2a',pts);
+  V22L(x,'#685143',a-7,b-1,a+7,b-1,2);V22L(x,'#4e3e34',a-5,b+3,a+7,b+3,2);
+  if(!late&&phase>1){V22P(x,'#716154',[[a-5,b-3],[a+5,b-3],[a+6,b+1],[a-6,b+1]]);V22L(x,'#9b8268',a-5,b-3,a+4,b-3,1)}
+  else if(late){V22L(x,'#786753',a-4,b-2,a+5,b+1,1);V22L(x,'#443933',a+2,b-3,a-2,b+4,1)}
+ }
+ // Keep all added marks confined to the roof silhouette.
+}
+v22house=function(k,phase,end,tw=5){
+ const key=[k,phase,end,tw].join('|');if(V26HOUSE.has(key))return V26HOUSE.get(key);
+ const im=v26houseBase(k,phase,end,tw),[c,x]=w12canvas(im.width,im.height);x.drawImage(im,0,0);c._foot={...im._foot};c._chimney=im._chimney?{...im._chimney}:undefined;
+ const n=Object.keys(V22STYLE).indexOf(k),isShop=n<4,w=c.width,h=c.height,foot=h-5,eave=h-(tw>=5?49:35),A=8,B=w-9,mid=Math.round((A+B)/2),late=phase>=7&&!end;
+ v26PatchRoof(x,im,phase,end,n,tw);
+ const closed=!end?(late&&(!isShop||phase>=9)):end==='cycle'&&!isShop;
+ // Shutters on unused windows; shops remain clearly accessible and active.
+ if(closed){
+  const wx=[tw>=4?A+11:A+7,tw>=4?B-24:B-15],wy=eave+(tw>=4?8:7),ww=tw>=4?11:7,hh=tw>=4?13:9;
+  for(let i=0;i<wx.length;i++){if(isShop&&i===1)continue;
+   V22Q(x,'#302a29',wx[i]-1,wy-1,ww+2,hh+2);V22Q(x,'#51453a',wx[i],wy,ww,hh);
+   for(let j=1;j<ww;j+=3){V22Q(x,'#77604b',wx[i]+j,wy+1,2,hh-2);V22Q(x,'#3f352c',wx[i]+j+2,wy+1,1,hh-2)}
+   v26Plank(x,wx[i]-2,wy+2,wx[i]+ww+1,wy+hh-2,1,3);
+  }
+  if(!isShop){let dy=foot-(tw>=5?32:25),dw=tw>=5?15:11,dl=mid-(dw>>1);
+   v26Plank(x,dl-1,dy+12,dl+dw+1,dy+18,1,4);if(phase>=9||end==='cycle')v26Plank(x,dl-1,dy+20,dl+dw+1,dy+12,1,3);
+  }
+ }else if(!end&&phase<3&&n>1){
+  const a=tw>=4?A+11:A+7,wy=eave+8;
+  v26Plank(x,a-1,wy+3,a+(tw>=4?12:8),wy+9,0,3);
+ }
+ // Warm embroidered refuge heraldry appears as the village rebuilds. In the
+ // final night cloth is torn, faded crimson, or changed to the crown's sign.
+ if((phase>=3||end)&&(n<4||n%2===0)){
+  let colors=late?['#554149','#674448']:end==='cycle'?['#58313f','#655044']:end==='dawn'?['#617950','#bda36a']:end==='chronicle'?['#506c77','#bba078']:['#7c4944','#cfae79'];
+  v26Banner(x,mid-6,eave-15,12,16,colors[0],colors[1],late?2:0,end==='cycle'?1:0);
+ }
+ // Patched limestone seams indicate repairs; in late phases plaster splits
+ // in larger, directional cracks with shadow behind (not random pixel noise).
+ if(late&&!isShop){const a=A+7,b=eave+3;
+  V22L(x,'#493b34',a,b,a+3,b+10,1);V22L(x,'#493b34',a+3,b+10,a+1,b+17,1);V22L(x,'#54423a',a+1,b+17,a+7,b+21,1);
+  V22L(x,'#a3947d',a+1,b,a+4,b+10,1);
+  V22P(x,'#51483c',[[B-8,foot-16],[B-2,foot-18],[B-2,foot-9],[B-8,foot-11]]);
+ }
+ V26HOUSE.set(key,c);return c;
+};
+// Gardens have their own progression: fresh seedlings, flourishing gardens,
+// dormant cut stems and empty boxes. The existing bed borders are kept.
+let V26BAKING=null;
+vg16flowers=function(x,p,a,b,w,h,z){
+ const m=V26BAKING;if(!m)return v26gardenBase(x,p,a,b,w,h,z);
+ a=Math.round(a);b=Math.round(b);let phase=m.phase,end=m.end,dead=!end&&phase>=7||end==='cycle';
+ if(!dead&&phase>=3||end==='dawn'||end==='chronicle')return v26gardenBase(x,p,a,b,w,h,z);
+ V22P(x,'#433c32',[[a+1,b],[a+w-3,b],[a+w,b+3],[a+w-1,b+h-2],[a+w-3,b+h],[a+1,b+h],[a,b+h-2],[a,b+2]]);
+ V22Q(x,dead?'#5c5644':'#6d5943',a+2,b+2,w-4,h-4);V22Q(x,'#877154',a+2,b+1,w-5,1);
+ for(let j=3;j<h-4;j+=5)for(let i=4;i<w-3;i+=6){
+   let u=a+i,v=b+j,seed=w12hash(u,v,z);
+   if(dead){V22Q(x,'#4e4838',u-2,v,5,2);if(seed%3===0){V22Q(x,'#92866b',u,v-3,1,4);V22L(x,'#74684f',u,v-1,u+2,v-3);}}
+   else{V22Q(x,'#354535',u-2,v-1,4,3);V22Q(x,'#627051',u-1,v-2,3,2);if(phase>=2)V22Q(x,'#c4ac7b',u,v-3,2,1);}
+ }
+ for(let i=0;i<w-2;i+=5)vg16stone(x,a+i,b+h-2,5,3,w12hash(a+i,b,z),['#3e463f','#697364','#7b806b','#949a7c','#a3a586']);
+};
+v22smallPlanter=function(x,p,a,b,z,phase){
+ if(!V26BAKING||V26BAKING.end==='dawn'||V26BAKING.end==='chronicle'||phase<7&&V26BAKING.end!=='cycle')return v26plantBase(x,p,a,b,z,phase);
+ a=Math.round(a);b=Math.round(b);V22Q(x,'#342b28',a,b-4,18,8);V22Q(x,'#705540',a+1,b-2,16,5);V22Q(x,'#9d8260',a+1,b-3,16,2);
+ for(let i=3;i<17;i+=4){V22Q(x,'#443a2d',a+i,b-2,1,5);V22Q(x,'#8e8063',a+i,b-7,1,4);V22L(x,'#625947',a+i,b-4,a+i+2,b-6)}
+};
+function v26Crack(x,a,b,seed,extent=14){
+ let pts=[[a,b],[a+4,b-2],[a+7,b+2],[a+10,b+1],[a+extent,b+4+(seed%2)]];
+ for(let i=1;i<pts.length;i++){let p=pts[i-1],q=pts[i];V22L(x,'#463f38',p[0],p[1],q[0],q[1],2);V22L(x,'#938571',p[0],p[1]+1,q[0],q[1]+1);}
+ V22L(x,'#52483c',a+7,b+2,a+5,b+5,1);
+}
+v22ground=function(x,w,h,artPath,g,phase,end){
+ const p=v26groundBase(x,w,h,artPath,g,phase,end),late=phase>=7&&!end||end==='cycle',seed=6199;
+ // Larger connected water/ash patches in the places where mud has always
+ // been. No new pits or gameplay hazards; cobbled walkable lanes stay legible.
+ let loc=[[17,10],[23,11],[18,18],[22,20],[17,25],[23,25],[8,11],[31,12],[8,25],[31,26],[20,5],[20,29]];
+ for(let j=0;j<loc.length;j++){
+  const [a,b]=loc[j];let u=a*TS+5,v=b*TS+7;
+  if(g[b*w+a])continue;
+  if(late||(!end&&phase<=2)&&j%3===0){V22O(x,'#665c4d',u,v,10,4);V22O(x,late?'#35494b':'#4c5652',u-1,v-1,8,2);V22Q(x,late?'#647477':'#7a8b7f',u-6,v-2,8,1);if(late&&j%2===0&&artPath.has(b*w+a))v26Crack(x,u-2,v+5,j,13)}
+  else if((phase>=4||end)&&j%3===0){V22P(x,'#756b58',[[u-8,v+2],[u-7,v-2],[u+6,v-3],[u+10,v],[u+7,v+3]]);vg16stone(x,u-5,v-2,11,4,w12hash(a,b,seed),['#7c6d57','#aa9879','#c0ab8a','#c9b797','#d5c2a1'])}
+ }
+ // Dead moss and narrow brambles hug road edges, never block the visible
+ // path. Early chapters instead have short sparse grass in these verges.
+ if(late)for(let j=0;j<20;j++){let a=j%2?18:22,b=5+Math.floor(j/2)*2;if(g[b*w+a])continue;let u=a*TS+8,v=b*TS+10;
+  if(j<5+(phase-6)*4||end==='cycle'){V22Q(x,'#454e3b',u-5,v+1,12,3);V22L(x,'#514638',u-4,v+2,u+3,v-4,1);V22L(x,'#8b7f59',u+1,v-3,u+5,v-7,1);V22L(x,'#756b4b',u-3,v-1,u-4,v-5,1);}
+ }
+ return p;
+};
+v22well=function(x,p,a,b,phase,end){
+ v26wellBase(x,p,a,b,phase,end);
+ const late=phase>=7&&!end||end==='cycle';
+ if(late){
+  // The roofed communal well is visibly unusable: a nailed cover replaces
+  // open water. The bucket remains beneath the beam and collider is the same.
+  V22O(x,'#39322b',a,b-5,18,8);
+  for(let j=0;j<5;j++){let y=b-11+j*2,w=[22,29,34,29,22][j];V22Q(x,'#6d5742',a-w/2,y,w,2);V22Q(x,'#94795b',a-w/2+1,y,w-2,1);}
+  v26Plank(x,a-11,b-9,a+13,b-1,1,3);V22Q(x,'#a5a08a',a-6,b-17,12,7);V22Q(x,'#55483b',a-5,b-16,9,5);V22Q(x,'#b49d7e',a-4,b-15,7,1);V22Q(x,'#b49d7e',a-3,b-13,5,1);
+ }else if(phase>=4||end){
+  // Fresh carved repair and an embroidered blue or gold cloth on the beam.
+  v26Banner(x,a+11,b-30,10,17,end==='chronicle'?'#537487':'#8c5445','#ceb68a',0,0);
+  V22Q(x,'#e1bd81',a-18,b-29,3,2);V22Q(x,'#d7ad71',a+15,b-29,3,2);
+ }else {
+  v26Plank(x,a-24,b-30,a-13,b-24,0,2);V22Q(x,'#635343',a-10,b-41,9,4);
+ }
+};
+function v26Candle(x,a,b,lit=true,high=false){
+ const h=high?5:3;V22O(x,'#42382f',a,b+1,4,2);V22Q(x,'#5b5143',a-3,b,6,2);V22Q(x,'#c3b39a',a-1,b-h,3,h);V22Q(x,'#e3cfaa',a-1,b-h,1,h);
+ if(lit){V22Q(x,'#a15e39',a,b-h-3,2,3);V22Q(x,'#efbb6e',a,b-h-2,2,2);V22Q(x,'#ffe8ab',a,b-h-2,1,1);}
+ else V22Q(x,'#322c2a',a,b-h-1,1,1);
+}
+function v26Memorial(x,a,b,count,end,phase){
+ // A low collection of remembrance stones laid flat on the paving, not
+ // tall blockers. The carved name lines use native raster shapes.
+ const late=phase>=7&&!end||end==='cycle';
+ for(let j=0;j<count;j++){let u=a+(j%7)*7,v=b+Math.floor(j/7)*9;
+  V22P(x,'#383d38',[[u-3,v-3],[u+2,v-3],[u+3,v+2],[u-3,v+3]]);
+  V22Q(x,end==='chronicle'?'#9ca8a0':'#8d8a76',u-2,v-2,4,4);V22Q(x,'#bdb39a',u-2,v-2,4,1);
+  V22Q(x,'#4a4b41',u-1,v,2,1);
+  if(phase>=4)v26Candle(x,u+2,v+3,!late||j%3!==0,j%3===0);
+ }
+}
+function v26StallCloth(x,a,b,end,phase){
+ // Actual abandoned stall silhouette reuses old post/booth anchor.
+ V22Q(x,'#372e2a',a,b-22,3,24);V22Q(x,'#372e2a',a+27,b-22,3,24);V22Q(x,'#8f7758',a+1,b-22,1,24);
+ V22P(x,'#3a3431',[[a-3,b-23],[a+24,b-23],[a+31,b-13],[a+16,b-16],[a-4,b-15]]);
+ V22P(x,'#665e57',[[a-2,b-22],[a+24,b-22],[a+29,b-14],[a+16,b-17],[a-3,b-16]]);
+ V22L(x,'#8e8171',a-2,b-21,a+23,b-21,1);V22L(x,'#493e38',a+3,b-19,a+8,b-15,1);
+ V22Q(x,'#40352d',a+2,b-8,25,8);V22Q(x,'#695541',a+3,b-7,23,5);V22Q(x,'#91795a',a+3,b-7,23,1);
+ if(phase>=8||end==='cycle'){v26Plank(x,a,b-5,a+29,b-12,1,3);V22Q(x,'#918370',a+12,b-13,5,4);}
+}
+// Folded blankets, abandoned satchels and bundles on the old seats.
+// The placement stays on the existing bench and cannot block a road.
+function v26BenchStory(x,a,b,phase,end,j){
+ a=Math.round(a);b=Math.round(b);
+ if(end==='dawn'||end==='chronicle'){
+  V22Q(x,'#43372e',a+1,b-5,10,5);V22Q(x,end==='chronicle'?'#668393':'#829064',a+2,b-4,8,3);
+  V22Q(x,'#c7c1a2',a+2,b-4,7,1);
+  if(end==='chronicle'){V22Q(x,'#4f4739',a+16,b-7,7,5);V22Q(x,'#c9b994',a+17,b-6,5,3);V22Q(x,'#8e8067',a+18,b-5,3,1)}
+  return;
+ }
+ if(phase<7||end==='cycle')return;
+ if(j%2===0){
+  // A scarf over the seat, slumped and hanging down the front edge.
+  V22P(x,'#382e30',[[a+1,b-7],[a+12,b-6],[a+14,b-3],[a+13,b+2],[a+9,b+4],[a+6,b+1],[a+1,b+1]]);
+  V22P(x,'#76545a',[[a+2,b-6],[a+11,b-5],[a+12,b-2],[a+11,b+1],[a+8,b+2],[a+6,b],[a+2,b]]);
+  V22L(x,'#b39a8b',a+3,b-5,a+10,b-4,1);V22Q(x,'#554047',a+10,b-2,2,4);
+ }else {
+  // A little travel bag abandoned at the end of the seat.
+  V22P(x,'#342c28',[[a+12,b-7],[a+20,b-7],[a+23,b-5],[a+23,b+1],[a+11,b+1],[a+10,b-4]]);
+  V22Q(x,'#6b513d',a+12,b-5,10,5);V22Q(x,'#a17c53',a+12,b-5,9,1);
+  V22Q(x,'#48382e',a+16,b-5,2,5);V22Q(x,'#c3a36a',a+16,b-3,2,2);
+ }
+ if(phase>=9){V22L(x,'#554338',a+11,b+3,a+22,b+5,2);V22L(x,'#9b7955',a+11,b+2,a+21,b+4,1);}
+}
+function v26AbandonedCart(x,a,b){
+ a=Math.round(a);b=Math.round(b);
+ // Low, broken handcart at the old stall's side; wheel and load perspective
+ // are hand-rastered. Decorative objects occupy the same verges.
+ V22O(x,'#302c29',a+5,b+3,17,5);
+ V22P(x,'#342a27',[[a-11,b-12],[a+13,b-12],[a+17,b-3],[a+15,b],[a-9,b]]);
+ V22P(x,'#725844',[[a-9,b-11],[a+12,b-11],[a+14,b-4],[a-8,b-4]]);
+ V22Q(x,'#9d805e',a-8,b-10,20,1);V22Q(x,'#46382e',a-9,b-3,24,3);V22Q(x,'#a08766',a-9,b-3,24,1);
+ for(let u of [a-6,a+12]){V22O(x,'#332c29',u,b+1,5,6);V22O(x,'#81684d',u,b,4,5);V22O(x,'#42362e',u,b,2,3);V22Q(x,'#a48c63',u-1,b-1,2,2);}
+ V22L(x,'#4d3e31',a+14,b-3,a+22,b+5,3);V22L(x,'#9b825c',a+14,b-4,a+22,b+4,1);
+ // A collapsed empty canvas cover.
+ V22P(x,'#7c7568',[[a-9,b-10],[a+1,b-14],[a+7,b-9],[a+14,b-8],[a+8,b-5],[a-7,b-6]]);
+ V22L(x,'#b0a58d',a-6,b-10,a+1,b-12,1);V22L(x,'#534d46',a+1,b-12,a+3,b-7,1);
+}
+const v26BGPrev=villageBG9;
+let v26LastStamp='',V26Cache=new WeakMap();
+function v26SealCount(next){let n=story23SealCount();if((testRun14||testMode14)&&Number.isInteger(next))n=Math.max(n,STORY23_ORDER.indexOf(story23VillagePrevious(next))+1);return cl(n|0,0,13);}
+villageBG9=function(w,h,g,path,next){
+ const phase=village22Phase(next),end=village22End(),n=v26SealCount(next),stamp=[phase,end,n].join('|');
+ // The old engine caches by original ten art phases; the covenants also
+ // update the new memorial without changing plot flags or old phase logic.
+ if(v26LastStamp!==stamp){v22MapCache=null;v26LastStamp=stamp}
+ let base;V26BAKING={phase,end,n};try{base=v26BGPrev(w,h,g,path,next)}finally{V26BAKING=null}
+ if(V26Cache.has(base))return V26Cache.get(base);
+ const [src,x]=w12canvas(base.width,base.height);x.drawImage(base,0,0);
+ const late=phase>=7&&!end,cycle=end==='cycle';
+ // Memorial terraces at the well and road fork: they are decorative, low
+ // and placed outside the main three-tile passage. Count equals actual seals.
+ if(phase>=1&&!cycle)v26Memorial(x,17*TS+7,14*TS+7,Math.max(1,n),end,phase);
+ if(late||cycle){
+  for(const a of [15.1,25.7])v26StallCloth(x,Math.round(a*TS),Math.round(29.5*TS),end,phase);
+  for(let j=0;j<4;j++){let a=(j<2?17.1:23.1)*TS+(j%2)*7,b=22*TS+3;v26Candle(x,a,b,j===0||phase===7,j===0);}
+  const gold=phase>=9?'#aa9872':'#dbc398';
+  // Large wreaths left by the missing households, with distinct cloth ribbon.
+  for(let j=0;j<3;j++){let a=18*TS+7+j*7,b=19*TS-7;V22O(x,'#3b4638',a,b,5,3);V22O(x,'#6d7957',a,b-1,4,2);V22O(x,'#655749',a,b,2,1);V22Q(x,gold,a-1,b+1,2,3);}
+ }
+ if(phase>=7||end==='dawn'||end==='chronicle'){
+   for(const [j,[a,b]] of [[8,16],[30,18],[17.1,22],[23,22],[17.1,31.9],[23.4,31.9]].entries())v26BenchStory(x,a*TS-9,b*TS,phase,end,j);
+ }
+ if(late&&phase>=8){v26AbandonedCart(x,14*TS,30.1*TS);if(phase>=10)v26AbandonedCart(x,27.7*TS,30.1*TS);}
+ // Final endings do not silently restore the old identical village: dawn
+ // houses are rebuilt, chronicle has fresh blue name-ribbons, the cycle
+ // bears the crown's crimson sign and keeps shuttered homes.
+ if(end==='dawn'||end==='chronicle'){
+  for(let j=0;j<6;j++){let a=(j<3?17.6:22.3)*TS,b=(7+j%3*3)*TS;V22Q(x,'#655643',a,b-10,2,11);V22P(x,end==='chronicle'?'#637f8d':'#7c925c',[[a+2,b-10],[a+10,b-10],[a+8,b-6],[a+10,b-3],[a+2,b-3]]);V22Q(x,'#cfc29a',a+3,b-9,5,1);}
+ }
+ const c=v26GradeRaster(src,phase,end);
+ c._v22={...base._v22,stamp26:stamp,sealCount26:n};
+ c._w12={...base._w12,objs:base._w12.objs.map(o=>({...o,im:v26GradeRaster(o.im,phase,end)})),fx:base._w12.fx.map(f=>({...f}))};
+ V26Cache.set(base,c);return c;
+};
+// Rebuild on new covenants too; use the authoritative base grid and preserve
+// every existing item, door, service, shrine, player position and free cell.
+const v26RefreshPrev=village22Refresh;
+village22Refresh=function(){
+ if(!LV||!LVD?.vil||LVD.int||!LV.c?._v22)return false;
+ const m=LV.c._v22,stamp=[village22Phase(),village22End(),v26SealCount(LVD.next)].join('|');
+ if(m.stamp26===stamp)return false;
+ if(m.phase!==village22Phase()||m.ending!==village22End())return v26RefreshPrev();
+ if(!m.baseGrid)return false;const g=m.baseGrid.slice(),art=villageBG9(LV.w,LV.h,g,LVD.path||LV.path||new Set(),LVD.next);
+ if(LV.shrine18)g[LV.shrine18.tile]=1;LV.g=g;LV.c=art;LV.free=[];for(let i=0;i<g.length;i++)if(!g[i])LV.free.push([i%LV.w,Math.floor(i/LV.w)]);return true;
+};
+// Interiors use their original handcrafted furniture and collision model.
+// Late candles, faded colors and more cold shadows distinguish the rooms
+// without hiding counter access, NPC faces or the forge.
+const v26RoomPrev=v18room;
+v18room=function(k){
+ const m=v26RoomPrev(k),phase=village22Phase(),end=village22End(),key=[k,phase,end].join('|');
+ if(V26ROOM.has(key))return V26ROOM.get(key);
+ let [src,x]=w12canvas(m.im.width,m.im.height);x.drawImage(m.im,0,0);
+ if((phase>=7&&!end)||end==='cycle'){
+   // Mourning pennants on the existing solid north wall, away from aisles.
+   v26Banner(x,Math.round(src.width/2)-5,5,10,18,'#5c4149','#b09976',2,end==='cycle'?1:0);
+   const p=m.counter;v26Candle(x,p[0]+5,p[1]+6,true,true);
+ }else if(end==='chronicle'||end==='dawn'){
+   v26Banner(x,Math.round(src.width/2)-5,5,10,18,end==='chronicle'?'#506e82':'#708b56','#d8be82',0,0);
+ }
+ const im=v26GradeRaster(src,Math.max(2,phase-1),end),out={...m,im};V26ROOM.set(key,out);return out;
+};
+const v26DecorPrev=drawWorldDecor;
+drawWorldDecor=function(t){
+ const r=v26DecorPrev(t);
+ if(!LV||!LVD?.vil)return r;
+ const phase=village22Phase(),end=village22End(),m=LV.c?._v22;
+ if(!LVD.int&&m&&m.stamp26!==[phase,end,v26SealCount(LVD.next)].join('|'))village22Refresh();
+ // Native, world-anchored local lamplight. No shaking, flickering overlays
+ // or full-screen darkening; characters and interface retain clear colors.
+ const spots=LVD.int?LV._vg18?.lights?.map(([x,y,k])=>({x,y,k}))||[]:LV.c?._v22?.fx?.filter(a=>a.k==='lamp16'||a.k==='candle22')||[];
+ cx.save();
+ for(const a of spots){if(a.x<cam.x-35||a.x>cam.x+W+35||a.y<cam.y-35||a.y>cam.y+H+35)continue;
+  const radius=a.k==='forge'?28:a.k==='candle22'?10:20,grad=cx.createRadialGradient(a.x,a.y,1,a.x,a.y,radius);
+  grad.addColorStop(0,'rgba(244,178,90,.16)');grad.addColorStop(.42,'rgba(225,151,72,.07)');grad.addColorStop(1,'rgba(219,133,61,0)');
+  cx.fillStyle=grad;cx.fillRect(a.x-radius,a.y-radius,radius*2,radius*2);
+ }cx.restore();return r;
+};
+const v26ShrinePrev=shrine18Draw;
+shrine18Draw=function(t){
+ if(!LV?.shrine18||!LVD?.vil||LVD.int)return v26ShrinePrev(t);
+ const {x,y}=LV.shrine18,phase=village22Phase(),end=village22End(),late=phase>=7&&!end||end==='cycle';
+ // Remembrance wreath and growing candles around the same tiny statue's
+ // foundation, in front of existing walkable space. Keep statue readable.
+ if(phase>=3||end){V22O(cx,'#35392e',x,y+8,15,4);V22O(cx,late?'#555746':'#527050',x,y+7,13,3);V22Q(cx,end==='chronicle'?'#8eb4bb':'#b8a277',x-3,y+8,6,1)}
+ v26ShrinePrev(t);
+ if(phase>=3||end){const n=phase>=8||end?5:phase>=5?3:2;
+  for(let j=0;j<n;j++){let a=x-12+j*6,b=y+10+((j%2)*2);v26Candle(cx,a,b,end!=='cycle'&&(!late||j===0||j===n-1),j===0||j===n-1);}
+ }
 };
 
 let last=0;let renderFault='';function showFault(e){renderFault=String(e&&e.stack||e||'Неизвестная ошибка');const box=document.getElementById('fatal'),txt=document.getElementById('fatalText');if(box&&txt){txt.textContent=renderFault.slice(0,1800);box.style.display='block'}}function loop(t){const dt=last?Math.min(.075,Math.max(0,(t-last)/1000||0)):.016;last=t;try{if(cinema22Active())cinema22Frame(t);else{if(ST==='play')runFrame21(dt);if(cinema22Active())cinema22Frame(t);else draw(t)}}catch(e){showFault(e)}requestAnimationFrame(loop)}
